@@ -106,6 +106,7 @@ export const ca = {
         id: 'calculators',
         title: 'Calculadores',
         text: 'Explora eines per estimar la petjada de persones i organitzacions.',
+        href: '/calculadora',
       },
       {
         id: 'campus',

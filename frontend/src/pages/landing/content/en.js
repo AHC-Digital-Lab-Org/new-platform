@@ -106,6 +106,7 @@ export const en = {
         id: 'calculators',
         title: 'Calculators',
         text: 'Explore tools to estimate the footprint of people and organisations.',
+        href: '/calculadora',
       },
       {
         id: 'campus',

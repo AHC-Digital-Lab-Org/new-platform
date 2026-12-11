@@ -67,10 +67,15 @@ describe('HomePage', () => {
     expect(window.localStorage.getItem('ahc-landing-language')).toBe('en');
   });
 
-  it('has at most three primary navigation links and exposes contact and login', () => {
+  it('has four primary navigation links and exposes contact and login', () => {
     renderHome();
     const navigation = screen.getByRole('navigation', { name: es.header.navLabel });
-    expect(navigation.querySelectorAll('a')).toHaveLength(3);
+    expect([...navigation.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/',
+      '/ecogestos',
+      '/chatbot',
+      '/calculadora',
+    ]);
     const contactLink = screen.getByRole('link', {
       name: es.header.contactLabel,
     });

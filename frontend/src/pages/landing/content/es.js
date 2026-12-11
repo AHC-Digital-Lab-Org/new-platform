@@ -106,6 +106,7 @@ export const es = {
         id: 'calculators',
         title: 'Calculadoras',
         text: 'Explora herramientas para estimar la huella de personas y organizaciones.',
+        href: '/calculadora',
       },
       {
         id: 'campus',
