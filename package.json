@@ -15,6 +15,7 @@
     "build": "npm run build -w frontend",
     "start": "npm run start -w backend",
     "test": "npm test -w backend && npm test -w frontend",
+    "lint": "eslint .",
     "db:migrate": "npm run db:migrate -w backend",
     "db:deploy": "npm run db:deploy -w backend",
     "db:seed": "npm run db:seed -w backend",
@@ -26,5 +27,12 @@
     "prisma@6.19.3": true,
     "@prisma/client@6.19.3": true,
     "@scarf/scarf": false
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0"
   }
 }

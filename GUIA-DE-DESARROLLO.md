@@ -91,9 +91,12 @@ helpers existentes, como `useSubmit`, para estados de carga y error.
   como el resto del repositorio. Usa nombres del dominio consistentes con los
   contratos actuales.
 
-El repositorio no define actualmente una configuración de ESLint, Prettier ni
-EditorConfig. No dependas de que un formateador automático imponga estas
-convenciones; conserva el estilo local de los archivos que edites.
+El repositorio usa ESLint (`eslint.config.js` en la raíz). Ejecuta
+`npm run lint` antes de abrir un pull request: los errores deben quedar en
+cero; los avisos de `react-hooks/set-state-in-effect` y
+`react-refresh/only-export-components` señalan deuda existente que conviene
+reducir al tocar esos archivos. No hay Prettier ni EditorConfig: conserva el
+estilo local de los archivos que edites.
 
 ## Funciones, datos y errores
 
