@@ -22,7 +22,8 @@ const content = {
     href: '/',
   },
   502: {
-    title: 'Ecogestos no está disponible ahora',
+    title: 'El servicio no está disponible ahora',
+    serviceTitle: '{service} no está disponible ahora',
     description:
       'El servicio no puede responder en este momento. Inténtalo de nuevo dentro de unos instantes.',
     action: 'Volver al inicio',
@@ -32,9 +33,11 @@ const content = {
   },
 };
 
-export default function ErrorStatusPage({ status, onRetry }) {
+export default function ErrorStatusPage({ status, onRetry, service }) {
   const { t } = useAuthLocale();
   const page = content[status];
+  const title =
+    service && page.serviceTitle ? t(page.serviceTitle, { service }) : t(page.title);
 
   return (
     <section
@@ -52,7 +55,7 @@ export default function ErrorStatusPage({ status, onRetry }) {
           AHC · {status}
         </p>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">
-          {t(page.title)}
+          {title}
         </h1>
         <p className="mx-auto mt-3 max-w-lg text-base text-brand-title sm:text-lg">
           {t(page.description)}

@@ -13,6 +13,7 @@ export default function ProductsPage() {
     return (
       <ErrorStatusPage
         status={502}
+        service="Ecogestos"
         onRetry={() => setRetry((current) => current + 1)}
       />
     );

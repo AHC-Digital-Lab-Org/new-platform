@@ -49,7 +49,7 @@ describe('ForbiddenPage', () => {
     const onRetry = vi.fn();
     render(
       <MemoryRouter>
-        <ErrorStatusPage status={502} onRetry={onRetry} />
+        <ErrorStatusPage status={502} onRetry={onRetry} service="Ecogestos" />
       </MemoryRouter>,
     );
 
@@ -60,5 +60,17 @@ describe('ForbiddenPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Intentar de nuevo' }));
     expect(onRetry).toHaveBeenCalledOnce();
     expect(screen.getByRole('link', { name: 'Ir a la página de inicio' }).getAttribute('href')).toBe('/');
+  });
+
+  it('usa un título genérico cuando no se indica el servicio', () => {
+    render(
+      <MemoryRouter>
+        <ErrorStatusPage status={502} onRetry={() => {}} />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByRole('heading', { name: 'El servicio no está disponible ahora' }),
+    ).toBeTruthy();
   });
 });
