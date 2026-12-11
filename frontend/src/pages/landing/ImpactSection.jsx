@@ -16,11 +16,11 @@ export default function ImpactSection({ content, language }) {
         <p className="mt-2 text-white/85">{content.note}</p>
         <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
           {content.labels.map((label, index) => (
-            <div key={label}>
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="mt-1 text-sm text-white/85">{label}</dt>
               <dd className="text-3xl font-black sm:text-4xl">
                 {format.format(IMPACT_VALUES[index])}
               </dd>
-              <dt className="mt-1 text-sm text-white/85">{label}</dt>
             </div>
           ))}
         </dl>

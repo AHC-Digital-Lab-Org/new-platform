@@ -80,6 +80,7 @@ export default function ContactLinks({
           ) : (
             <span
               key={network}
+              role="img"
               aria-label={`${label} · ${comingSoonLabel}`}
               title={`${label} · ${comingSoonLabel}`}
               className="inline-flex size-6 items-center justify-center rounded-full text-current/45"

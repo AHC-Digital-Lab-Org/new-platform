@@ -149,6 +149,22 @@ describe('HomePage', () => {
     expect(screen.getByText(es.footer.rights)).toBeTruthy();
   });
 
+  it('labels each impact figure with a term that precedes its value', () => {
+    renderHome();
+    const list = screen.getByRole('heading', { name: es.impact.title }).parentElement.querySelector('dl');
+    const groups = [...list.children];
+    expect(groups).toHaveLength(es.impact.labels.length);
+    for (const group of groups) {
+      expect([...group.children].map((child) => child.tagName)).toEqual(['DT', 'DD']);
+    }
+  });
+
+  it('exposes coming-soon social icons as labelled images', () => {
+    renderHome();
+    const icon = screen.getAllByRole('img', { name: `Instagram · ${es.footer.socialComingSoon}` });
+    expect(icon.length).toBeGreaterThan(0);
+  });
+
   it('shows the chart placeholder and names the planned chart library', () => {
     renderHome();
 
