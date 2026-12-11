@@ -204,18 +204,36 @@ const GESTOS = [
   },
 ];
 
+const ahorroAplicando = (gestos, entrada, resultados, general) => {
+  const { modulo } = gestos[0];
+  const datos = gestos.reduce((actuales, gesto) => gesto.transformar(actuales), entrada[modulo]);
+  return resultados[modulo].totalKg - calcularModulo(modulo, datos, general).totalKg;
+};
+
 const calcularGestos = (entrada, resultados, general) => GESTOS
   .filter((gesto) => entrada[gesto.modulo] && gesto.aplica(entrada[gesto.modulo]))
-  .map((gesto) => {
-    const datos = entrada[gesto.modulo];
-    const actual = resultados[gesto.modulo];
-    const ahorroKg = gesto.calcularAhorro
-      ? gesto.calcularAhorro(datos, actual, general)
-      : actual.totalKg - calcularModulo(gesto.modulo, gesto.transformar(datos), general).totalKg;
-    return { id: gesto.id, modulo: gesto.modulo, titulo: gesto.titulo, descripcion: gesto.descripcion, ahorroKg };
-  })
-  .filter((gesto) => gesto.ahorroKg >= 1)
+  .map((gesto) => ({
+    gesto,
+    ahorroKg: gesto.calcularAhorro
+      ? gesto.calcularAhorro(entrada[gesto.modulo], resultados[gesto.modulo], general)
+      : ahorroAplicando([gesto], entrada, resultados, general),
+  }))
+  .filter(({ ahorroKg }) => ahorroKg >= 1)
   .sort((a, b) => b.ahorroKg - a.ahorroKg);
+
+// Todos los grupos de 2 o más elementos de la lista (hay como mucho 3 gestos por módulo).
+const grupos = (lista) => lista
+  .reduce((acumulados, elemento) => [...acumulados, ...acumulados.map((grupo) => [...grupo, elemento])], [[]])
+  .filter((grupo) => grupo.length >= 2);
+
+// Dos gestos del mismo módulo pueden tocar los mismos datos (compartir el coche y pasar km al autobús):
+// su ahorro conjunto no es la suma de los ahorros sueltos. Se recalcula el módulo con todos aplicados.
+const calcularGestosCombinados = (calculados, entrada, resultados, general) => MODULOS.flatMap((modulo) => grupos(
+  calculados.filter(({ gesto }) => gesto.modulo === modulo && gesto.transformar).map(({ gesto }) => gesto),
+).map((grupo) => ({
+  ids: grupo.map(({ id }) => id),
+  ahorroKg: ahorroAplicando(grupo, entrada, resultados, general),
+})));
 
 /** Calcula todos los módulos enviados, el total, la comparación nacional, los planetas y los gestos. */
 export const calcularHuella = (entrada) => {
@@ -228,6 +246,7 @@ export const calcularHuella = (entrada) => {
   const totalKg = calculados.reduce((suma, resultado) => suma + resultado.totalKg, 0);
   const incertidumbreKg = Math.sqrt(calculados.reduce((suma, resultado) => suma + resultado.incertidumbreKg ** 2, 0));
   const compensacionFotovoltaicaKg = resultados.vivienda?.compensacionFotovoltaicaKg ?? 0;
+  const gestos = calcularGestos(entrada, resultados, general);
 
   return {
     modulos: resultados,
@@ -239,7 +258,8 @@ export const calcularHuella = (entrada) => {
     factorElectrico: resolverFactorElectrico(general).aplicado,
     comparacion: compararConReferenciaNacional(general.pais, totalKg),
     planetas: calcularPlanetas(totalKg),
-    gestos: calcularGestos(entrada, resultados, general),
+    gestos: gestos.map(({ gesto: { id, modulo, titulo, descripcion }, ahorroKg }) => ({ id, modulo, titulo, descripcion, ahorroKg })),
+    gestosCombinados: calcularGestosCombinados(gestos, entrada, resultados, general),
   };
 };
 
