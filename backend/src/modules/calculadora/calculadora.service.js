@@ -27,9 +27,12 @@ const INCERTIDUMBRE_FACTOR_PERSONALIZADO = 0.15;
 
 // Factor de red del país (Ember) o el de MITECO como respaldo. El personalizado solo sustituye al
 // consumo eléctrico; los excedentes fotovoltaicos siguen usando el de red, como en la calculadora AHC.
+// `pais` es texto libre: sin Object.hasOwn, valores como 'constructor' devolverían propiedades del prototipo.
+const buscarPais = (catalogo, pais) => (Object.hasOwn(catalogo, pais) ? catalogo[pais] : undefined);
+
 export const resolverFactorElectrico = ({ pais, factorElectricoPersonalizado }) => {
   const base = factores.vivienda.factores.electricidad;
-  const datoPais = electricidadPaises.countries[pais];
+  const datoPais = buscarPais(electricidadPaises.countries, pais);
   const red = datoPais
     ? {
       valor: datoPais.kgCO2e_kWh,
@@ -81,7 +84,7 @@ export const calcularModulo = (modulo, datos, general, ruta = `body.${modulo}`) 
 };
 
 const compararConReferenciaNacional = (pais, totalKg) => {
-  const referencia = referenciasNacionales.countries[pais];
+  const referencia = buscarPais(referenciasNacionales.countries, pais);
   if (!referencia) return null;
   const referenciaKg = referencia.tCO2_persona_anio * 1000;
   return {

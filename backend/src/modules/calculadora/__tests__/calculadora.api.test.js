@@ -75,6 +75,28 @@ describe('POST /calculadora/calcular', () => {
   });
 });
 
+describe('POST /calculadora/calcular — país no reconocido', () => {
+  test.each(['constructor', '__proto__', 'hasOwnProperty', 'atlantida'])(
+    'con pais=%s usa el factor de respaldo y no inventa una comparación',
+    async (pais) => {
+      const respuesta = await post('/calcular', {
+        general: { pais },
+        vivienda: entradaCompleta.vivienda,
+      });
+      const cuerpo = await respuesta.json();
+      const referencia = await (await post('/calcular', {
+        general: { pais: 'atlantida' },
+        vivienda: entradaCompleta.vivienda,
+      })).json();
+
+      expect(respuesta.status).toBe(200);
+      expect(cuerpo).toEqual(referencia);
+      expect(cuerpo.comparacion).toBeNull();
+      expect(JSON.stringify(cuerpo)).not.toContain('undefined');
+    },
+  );
+});
+
 describe('POST /calculadora/calcular/:modulo', () => {
   test('calcula solo el módulo indicado', async () => {
     const res = await post('/calcular/transporte', { datos: { moto: { km: 1000, tipo: 'moto_pequena' } } });
