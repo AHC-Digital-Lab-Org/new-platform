@@ -63,6 +63,8 @@ No se traen `cities.json` (7,6 MB) ni `model_registry.json` (documentación meto
 - Vuelos: se aceptan aeropuertos IATA, kilómetros u horas (no ciudades, para no cargar `cities.json`).
 - Gestos («Tu granito de arena»): se recalcula el módulo con un cambio sencillo (compartir coche, menos carne,
   10 % menos de luz…). El ahorro sale de la misma metodología; no añade factores nuevos.
+  Como dos gestos del mismo módulo pueden tocar los mismos datos, `gestosCombinados` da el ahorro de cada grupo
+  de gestos de un módulo aplicados a la vez; el frontend lo usa en lugar de sumar.
 
 ## Pruebas
 

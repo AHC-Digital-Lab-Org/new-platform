@@ -82,6 +82,10 @@ const validarDatosModulo = (req, _res, next) => {
  *                 comparacion: { type: object, nullable: true }
  *                 planetas: { type: object }
  *                 gestos: { type: array, items: { type: object } }
+ *                 gestosCombinados:
+ *                   type: array
+ *                   description: Ahorro conjunto de cada grupo de gestos del mismo módulo; no siempre es la suma de sus ahorros.
+ *                   items: { type: object, properties: { ids: { type: array, items: { type: string } }, ahorroKg: { type: number } } }
  *       400:
  *         description: Datos no válidos
  *         content:
