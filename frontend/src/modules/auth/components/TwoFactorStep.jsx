@@ -5,6 +5,7 @@ import { useSubmit } from '@/shared/hooks/useSubmit.js';
 import { loginTwoFactor } from '../api.js';
 import { authErrorMessage, formatWait } from '../errors.js';
 import { normalizeSecondFactor } from '../validation.js';
+import { useAuthLocale } from '../locale.js';
 
 export default function TwoFactorStep({
   twoFactorToken,
@@ -12,6 +13,7 @@ export default function TwoFactorStep({
   onExpired,
   onBack,
 }) {
+  const { language, t } = useAuthLocale();
   const action = useCallback(
     (code) => loginTwoFactor({ twoFactorToken, code }),
     [twoFactorToken],
@@ -32,7 +34,7 @@ export default function TwoFactorStep({
 
     const normalized = normalizeSecondFactor(code);
     if (normalized.length < 6) {
-      setFieldError('Introduce el código de 6 dígitos o un código de recuperación.');
+      setFieldError(t('Introduce el código de 6 dígitos o un código de recuperación.'));
       codeRef.current?.focus();
       return;
     }
@@ -61,12 +63,10 @@ export default function TwoFactorStep({
         tabIndex={-1}
         className="text-2xl font-bold outline-none"
       >
-        Verificación en dos pasos
+        {t('Verificación en dos pasos')}
       </h1>
       <p className="mt-2 text-slate-600">
-        Abre tu app de autenticación e introduce el código de 6 dígitos. Si no
-        tienes acceso a ella, usa uno de tus códigos de recuperación (cada uno
-        solo sirve una vez).
+        {t('Abre tu app de autenticación e introduce el código de 6 dígitos. Si no tienes acceso a ella, usa uno de tus códigos de recuperación (cada uno solo sirve una vez).')}
       </p>
       <form
         onSubmit={onSubmit}
@@ -74,14 +74,14 @@ export default function TwoFactorStep({
         className="mt-4 space-y-4 rounded-lg border bg-white p-6 shadow-sm"
       >
         <FormField
-          label="Código"
+          label={t('Código')}
           name="code"
           autoComplete="one-time-code"
           autoCapitalize="none"
           spellCheck={false}
           maxLength={40}
           required
-          hint="Ejemplo: 123456 o abcd-efgh-jkmn"
+          hint={t('Ejemplo: 123456 o abcd-efgh-jkmn')}
           value={code}
           onChange={(event) => {
             setCode(event.target.value);
@@ -90,17 +90,17 @@ export default function TwoFactorStep({
           error={fieldError}
           ref={codeRef}
         />
-        <FormError message={authErrorMessage(error)} />
+        <FormError message={authErrorMessage(error, language)} />
         <button
           type="submit"
           disabled={loading || secondsLeft > 0}
           className="w-full rounded-md bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50"
         >
           {loading
-            ? 'Verificando…'
+            ? t('Verificando…')
             : secondsLeft > 0
-              ? `Espera ${formatWait(secondsLeft)}`
-              : 'Verificar'}
+              ? t('Espera {wait}', { wait: formatWait(secondsLeft) })
+              : t('Verificar')}
         </button>
       </form>
       <p className="mt-4 text-center text-sm text-slate-600">
@@ -109,7 +109,7 @@ export default function TwoFactorStep({
           onClick={onBack}
           className="text-emerald-700 underline"
         >
-          Volver e iniciar sesión con otra cuenta
+          {t('Volver e iniciar sesión con otra cuenta')}
         </button>
       </p>
     </section>

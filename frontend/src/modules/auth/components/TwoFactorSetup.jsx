@@ -5,10 +5,12 @@ import { useSubmit } from '@/shared/hooks/useSubmit.js';
 import { twoFactorEnable } from '../api.js';
 import { authErrorMessage, formatWait } from '../errors.js';
 import { normalizeSecondFactor } from '../validation.js';
+import { useAuthLocale } from '../locale.js';
 
 const groupSecret = (secret) => secret.match(/.{1,4}/g)?.join(' ') ?? secret;
 
 export default function TwoFactorSetup({ setup, onEnabled, onCancel }) {
+  const { language, t } = useAuthLocale();
   const { submit, loading, error, clearError, secondsLeft } =
     useSubmit(twoFactorEnable);
   const [code, setCode] = useState('');
@@ -26,7 +28,7 @@ export default function TwoFactorSetup({ setup, onEnabled, onCancel }) {
 
     const normalized = normalizeSecondFactor(code);
     if (!/^\d{6}$/.test(normalized)) {
-      setFieldError('Introduce el código de 6 dígitos que muestra tu app.');
+      setFieldError(t('Introduce el código de 6 dígitos que muestra tu app.'));
       codeRef.current?.focus();
       return;
     }
@@ -46,8 +48,8 @@ export default function TwoFactorSetup({ setup, onEnabled, onCancel }) {
 
   const message =
     error?.code === 'INVALID_TWO_FACTOR_CODE'
-      ? 'Código incorrecto. Comprueba que has añadido esta cuenta en tu app y escribe el código actual.'
-      : authErrorMessage(error);
+      ? t('Código incorrecto. Comprueba que has añadido esta cuenta en tu app y escribe el código actual.')
+      : authErrorMessage(error, language);
 
   return (
     <div className="space-y-4 rounded-lg border bg-white p-6 shadow-sm">
@@ -56,30 +58,29 @@ export default function TwoFactorSetup({ setup, onEnabled, onCancel }) {
         tabIndex={-1}
         className="text-lg font-semibold outline-none"
       >
-        Activar la verificación en dos pasos
+        {t('Activar la verificación en dos pasos')}
       </h3>
       <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700">
         <li>
-          Instala una app de autenticación (por ejemplo Aegis, Google
-          Authenticator o Microsoft Authenticator).
+          {t('Instala una app de autenticación (por ejemplo Aegis, Google Authenticator o Microsoft Authenticator).')}
         </li>
-        <li>Escanea este código QR con la app, o introduce la clave a mano.</li>
-        <li>Escribe aquí el código de 6 dígitos que te muestre.</li>
+        <li>{t('Escanea este código QR con la app, o introduce la clave a mano.')}</li>
+        <li>{t('Escribe aquí el código de 6 dígitos que te muestre.')}</li>
       </ol>
       <img
         src={setup.qrCode}
-        alt="Código QR para configurar tu app de autenticación"
+        alt={t('Código QR para configurar tu app de autenticación')}
         className="size-48 rounded-md border"
       />
       <p className="text-sm text-slate-700">
-        ¿No puedes escanearlo? Clave manual:{' '}
+        {t('¿No puedes escanearlo? Clave manual:')}{' '}
         <code className="select-all break-all font-mono font-semibold">
           {groupSecret(setup.secret)}
         </code>
       </p>
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <FormField
-          label="Código de 6 dígitos"
+          label={t('Código de 6 dígitos')}
           name="code"
           inputMode="numeric"
           autoComplete="one-time-code"
@@ -103,8 +104,8 @@ export default function TwoFactorSetup({ setup, onEnabled, onCancel }) {
             {loading
               ? 'Activando…'
               : secondsLeft > 0
-                ? `Espera ${formatWait(secondsLeft)}`
-                : 'Activar'}
+                ? t('Espera {wait}', { wait: formatWait(secondsLeft) })
+                : t('Activar')}
           </button>
           <button
             type="button"
@@ -112,7 +113,7 @@ export default function TwoFactorSetup({ setup, onEnabled, onCancel }) {
             disabled={loading}
             className="text-slate-700 underline"
           >
-            Cancelar
+            {t('Cancelar')}
           </button>
         </div>
       </form>

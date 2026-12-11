@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { verifyEmail } from '../api.js';
 import { authErrorMessage } from '../errors.js';
+import { useAuthLocale } from '../locale.js';
 
 export default function VerifyEmailPage() {
+  const { language, t } = useAuthLocale();
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token');
   const started = useRef(false);
@@ -41,10 +43,10 @@ export default function VerifyEmailPage() {
   const invalidLink =
     status === 'missing' || error?.code === 'INVALID_VERIFICATION_TOKEN';
   const titles = {
-    verifying: 'Verificando tu email…',
-    success: 'Email verificado',
-    missing: 'Enlace incompleto',
-    error: 'No se pudo verificar el email',
+    verifying: t('Verificando tu email…'),
+    success: t('Email verificado'),
+    missing: t('Enlace incompleto'),
+    error: t('No se pudo verificar el email'),
   };
 
   return (
@@ -53,21 +55,20 @@ export default function VerifyEmailPage() {
         {titles[status]}
       </h1>
       <div role="status" className="mt-3 text-slate-600">
-        {status === 'verifying' && <p>Un momento, estamos comprobando el enlace.</p>}
+        {status === 'verifying' && <p>{t('Un momento, estamos comprobando el enlace.')}</p>}
         {status === 'success' && (
-          <p>Tu cuenta está verificada. Ya puedes iniciar sesión.</p>
+          <p>{t('Tu cuenta está verificada. Ya puedes iniciar sesión.')}</p>
         )}
         {status === 'missing' && (
           <p>
-            Al enlace le falta el código de verificación. Abre el enlace completo
-            del correo.
+            {t('Al enlace le falta el código de verificación. Abre el enlace completo del correo.')}
           </p>
         )}
         {status === 'error' && (
           <p>
             {invalidLink
-              ? 'El enlace no es válido o ha caducado. Si ya verificaste tu email, puedes iniciar sesión directamente.'
-              : authErrorMessage(error)}
+              ? t('El enlace no es válido o ha caducado. Si ya verificaste tu email, puedes iniciar sesión directamente.')
+              : authErrorMessage(error, language)}
           </p>
         )}
       </div>
@@ -78,7 +79,7 @@ export default function VerifyEmailPage() {
             to="/login"
             className="rounded-md bg-emerald-700 px-4 py-2 font-medium text-white"
           >
-            Iniciar sesión
+            {t('Iniciar sesión')}
           </Link>
         )}
         {status === 'error' && !invalidLink && (
@@ -87,16 +88,16 @@ export default function VerifyEmailPage() {
             onClick={verify}
             className="rounded-md bg-emerald-700 px-4 py-2 font-medium text-white"
           >
-            Reintentar
+            {t('Reintentar')}
           </button>
         )}
         {invalidLink && (
           <>
             <Link to="/resend-verification" className="text-emerald-700 underline">
-              Solicitar un enlace nuevo
+              {t('Solicitar un enlace nuevo')}
             </Link>
             <Link to="/login" className="text-emerald-700 underline">
-              Iniciar sesión
+              {t('Iniciar sesión')}
             </Link>
           </>
         )}

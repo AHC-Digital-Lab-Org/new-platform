@@ -16,6 +16,7 @@ import {
 import { authErrorMessage, formatWait } from '../errors.js';
 import SearchableSelect from '../components/SearchableSelect.jsx';
 import { MAX_PASSWORD_BYTES, passwordByteLength } from '../validation.js';
+import { useAuthLocale } from '../locale.js';
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
@@ -32,30 +33,30 @@ const INITIAL = {
   comunicaciones: false,
 };
 
-function validate(form, countryCode, citySelected) {
+function validate(form, countryCode, citySelected, t) {
   const errors = {};
   const alias = form.alias.trim();
   if (alias.length < 3 || alias.length > 30) {
-    errors.alias = 'El alias debe tener entre 3 y 30 caracteres.';
+    errors.alias = t('El alias debe tener entre 3 y 30 caracteres.');
   } else if (!isAliasAllowed(alias)) {
-    errors.alias = ALIAS_POLICY_MESSAGE;
+    errors.alias = t(ALIAS_POLICY_MESSAGE);
   }
-  if (!EMAIL_RE.test(form.email.trim())) errors.email = 'Introduce un email válido.';
+  if (!EMAIL_RE.test(form.email.trim())) errors.email = t('Introduce un email válido.');
   if (form.password.length < 8) {
-    errors.password = 'La contraseña debe tener al menos 8 caracteres.';
+    errors.password = t('La contraseña debe tener al menos {count} caracteres.', { count: '8' });
   } else if (passwordByteLength(form.password) > MAX_PASSWORD_BYTES) {
-    errors.password = 'La contraseña no puede superar 72 bytes.';
+    errors.password = t('La contraseña no puede superar 72 bytes.');
   }
-  if (form.confirm !== form.password) errors.confirm = 'Las contraseñas no coinciden.';
-  if (!form.terminos) errors.terminos = 'Debes aceptar los términos de uso.';
+  if (form.confirm !== form.password) errors.confirm = t('Las contraseñas no coinciden.');
+  if (!form.terminos) errors.terminos = t('Debes aceptar los términos de uso.');
   if (!form.privacidad) {
-    errors.privacidad = 'Debes aceptar la política de privacidad.';
+    errors.privacidad = t('Debes aceptar la política de privacidad.');
   }
   if (form.pais && !countryCode) {
-    errors.pais = 'Selecciona un país de la lista.';
+    errors.pais = t('Selecciona un país de la lista.');
   }
   if (form.ciudad && (!countryCode || !citySelected)) {
-    errors.ciudad = 'Selecciona una ciudad de la lista del país elegido.';
+    errors.ciudad = t('Selecciona una ciudad de la lista del país elegido.');
   }
   return errors;
 }
@@ -88,6 +89,7 @@ function Check({ label, error, ref, ...props }) {
 }
 
 export default function RegisterPage() {
+  const { language, t } = useAuthLocale();
   const { isAuthenticated } = useAuth();
   const { submit, loading, error, clearError, secondsLeft } = useSubmit(register);
   const [form, setForm] = useState(INITIAL);
@@ -119,14 +121,14 @@ export default function RegisterPage() {
       })
       .catch((requestError) => {
         if (active) {
-          setLocationError(authErrorMessage(requestError));
+          setLocationError(authErrorMessage(requestError, language));
           setCountriesLoading(false);
         }
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [language]);
 
   useEffect(() => {
     if (!countryCode || form.ciudad.trim().length < 1) {
@@ -149,7 +151,7 @@ export default function RegisterPage() {
           }
         })
         .catch((requestError) => {
-          if (active) setLocationError(authErrorMessage(requestError));
+          if (active) setLocationError(authErrorMessage(requestError, language));
         })
         .finally(() => {
           if (active) setCitiesLoading(false);
@@ -160,7 +162,7 @@ export default function RegisterPage() {
       active = false;
       clearTimeout(timeout);
     };
-  }, [countryCode, form.ciudad]);
+  }, [countryCode, form.ciudad, language]);
 
   if (isAuthenticated) return <Navigate to="/" replace />;
 
@@ -178,7 +180,7 @@ export default function RegisterPage() {
     event.preventDefault();
     if (loading || secondsLeft > 0) return;
 
-    const errors = validate(form, countryCode, citySelected);
+    const errors = validate(form, countryCode, citySelected, t);
     setFieldErrors(errors);
     const firstError = Object.keys(errors)[0];
     if (firstError) {
@@ -210,25 +212,23 @@ export default function RegisterPage() {
     return (
       <section className="mx-auto max-w-lg rounded-lg border bg-white p-6 shadow-sm">
         <h1 ref={doneHeading} tabIndex={-1} className="text-2xl font-bold outline-none">
-          Revisa tu correo
+          {t('Revisa tu correo')}
         </h1>
         <p role="status" className="mt-3 text-slate-600">
-          Hemos creado tu cuenta y enviado un enlace de verificación a{' '}
-          <strong>{doneEmail}</strong>. Tienes que verificar tu email antes de
-          poder iniciar sesión.
+          {t('Hemos creado tu cuenta y enviado un enlace de verificación a {email}. Tienes que verificar tu email antes de poder iniciar sesión.', { email: doneEmail })}
         </p>
         <p className="mt-4 text-sm text-slate-600">
-          ¿No te ha llegado?{' '}
+          {t('¿No te ha llegado?')}{' '}
           <Link
             to="/resend-verification"
             state={{ email: doneEmail }}
             className="text-emerald-700 underline"
           >
-            Reenviar el correo
+            {t('Reenviar el correo')}
           </Link>
         </p>
         <Link to="/login" className="mt-4 inline-block text-emerald-700 underline">
-          Ir a iniciar sesión
+          {t('Ir a iniciar sesión')}
         </Link>
       </section>
     );
@@ -250,34 +250,34 @@ export default function RegisterPage() {
 
   return (
     <section className="mx-auto max-w-lg">
-      <h1 className="text-2xl font-bold">Crear cuenta</h1>
+      <h1 className="text-2xl font-bold">{t('Crear cuenta')}</h1>
       <p className="mt-1 text-sm text-slate-500">
-        Los campos marcados con * son obligatorios.
+        {t('Los campos marcados con * son obligatorios.')}
       </p>
       <form
         onSubmit={onSubmit}
         noValidate
         className="mt-4 space-y-4 rounded-lg border bg-white p-6 shadow-sm"
       >
-        {text('alias', 'Alias', {
+        {text('alias', t('Alias'), {
           required: true,
           autoComplete: 'username',
-          hint: 'Entre 3 y 30 caracteres.',
+          hint: t('Entre 3 y 30 caracteres.'),
         })}
-        {text('email', 'Email', {
+        {text('email', t('Email'), {
           required: true,
           type: 'email',
           autoComplete: 'email',
         })}
         <div className="relative">
-          {text('password', 'Contraseña', {
+          {text('password', t('Contraseña'), {
             required: true,
             type: showPassword ? 'text' : 'password',
             autoComplete: 'new-password',
             onPaste: (event) => event.preventDefault(),
             className: 'pr-20',
             maxLength: MAX_PASSWORD_BYTES,
-            hint: 'Mínimo 8 caracteres y máximo 72 bytes.',
+            hint: t('Mínimo {count} caracteres y máximo 72 bytes.', { count: '8' }),
           })}
           <button
             type="button"
@@ -285,25 +285,25 @@ export default function RegisterPage() {
             aria-pressed={showPassword}
             className="absolute right-2 top-8 rounded px-2 py-1 text-sm text-emerald-700 underline"
           >
-            {showPassword ? 'Ocultar' : 'Mostrar'}
+            {showPassword ? t('Ocultar') : t('Mostrar')}
           </button>
         </div>
-        {text('confirm', 'Repite la contraseña', {
+        {text('confirm', t('Repite la contraseña'), {
           required: true,
           type: showPassword ? 'text' : 'password',
           autoComplete: 'new-password',
           onPaste: (event) => event.preventDefault(),
         })}
-        {text('nombre', 'Nombre', { autoComplete: 'name' })}
+        {text('nombre', t('Nombre'), { autoComplete: 'name' })}
         <SearchableSelect
-          label="País"
+          label={t('País')}
           value={form.pais}
           options={countryOptions.map(({ name }) => name)}
-          placeholder="Busca un país"
+          placeholder={t('Busca un país')}
           hint={
             countriesLoading
-              ? 'Cargando países…'
-              : 'Escribe para buscar y selecciona un país de la lista.'
+              ? t('Cargando países…')
+              : t('Escribe para buscar y selecciona un país de la lista.')
           }
           error={fieldErrors.pais}
           disabled={countriesLoading || countryOptions.length === 0}
@@ -334,11 +334,11 @@ export default function RegisterPage() {
           }}
         />
         <SearchableSelect
-          label="Ciudad"
+          label={t('Ciudad')}
           value={form.ciudad}
           options={cityOptions}
-          placeholder={countryCode ? 'Busca una ciudad' : 'Primero elige un país'}
-          hint="Escribe para buscar entre las ciudades del país seleccionado."
+          placeholder={countryCode ? t('Busca una ciudad') : t('Primero elige un país')}
+          hint={t('Escribe para buscar entre las ciudades del país seleccionado.')}
           error={fieldErrors.ciudad}
           disabled={!countryCode}
           loading={citiesLoading}
@@ -366,9 +366,9 @@ export default function RegisterPage() {
         {locationError && <FormError message={locationError} />}
 
         <fieldset className="space-y-3">
-          <legend className="text-sm font-medium">Consentimientos</legend>
+          <legend className="text-sm font-medium">{t('Consentimientos')}</legend>
           <Check
-            label="Acepto los términos de uso *"
+            label={t('Acepto los términos de uso *')}
             checked={form.terminos}
             onChange={setField('terminos')}
             error={fieldErrors.terminos}
@@ -377,7 +377,7 @@ export default function RegisterPage() {
             }}
           />
           <Check
-            label="He leído y acepto la política de privacidad *"
+            label={t('He leído y acepto la política de privacidad *')}
             checked={form.privacidad}
             onChange={setField('privacidad')}
             error={fieldErrors.privacidad}
@@ -386,29 +386,29 @@ export default function RegisterPage() {
             }}
           />
           <Check
-            label="Quiero recibir comunicaciones de la organización (opcional)"
+            label={t('Quiero recibir comunicaciones de la organización (opcional)')}
             checked={form.comunicaciones}
             onChange={setField('comunicaciones')}
           />
         </fieldset>
 
-        <FormError message={authErrorMessage(error)} />
+        <FormError message={authErrorMessage(error, language)} />
         <button
           type="submit"
           disabled={loading || secondsLeft > 0}
           className="w-full rounded-md bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50"
         >
           {loading
-            ? 'Creando cuenta…'
+            ? t('Creando cuenta…')
             : secondsLeft > 0
-              ? `Espera ${formatWait(secondsLeft)}`
-              : 'Crear cuenta'}
+              ? t('Espera {wait}', { wait: formatWait(secondsLeft) })
+              : t('Crear cuenta')}
         </button>
       </form>
       <p className="mt-4 text-center text-sm text-slate-600">
-        ¿Ya tienes cuenta?{' '}
+        {t('¿Ya tienes cuenta?')}{' '}
         <Link to="/login" className="text-emerald-700 underline">
-          Iniciar sesión
+          {t('Iniciar sesión')}
         </Link>
       </p>
     </section>

@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { useAuthLocale } from '../locale.js';
 
 const MAX_RESULTS = 25;
 
@@ -21,6 +22,7 @@ export default function SearchableSelect({
   onChange,
   onSelect,
 }) {
+  const { t } = useAuthLocale();
   const id = useId();
   const listId = `${id}-options`;
   const hintId = `${id}-hint`;
@@ -117,7 +119,7 @@ export default function SearchableSelect({
         <ul
           id={listId}
           role="listbox"
-          aria-label={`Opciones de ${label.toLocaleLowerCase()}`}
+          aria-label={t('Opciones de {label}', { label: label.toLocaleLowerCase() })}
           className="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md border border-slate-300 bg-white py-1 shadow-lg"
         >
           {results.map((option, index) => (
@@ -137,12 +139,12 @@ export default function SearchableSelect({
       )}
       {open && focused && value.trim() && loading && (
         <p className="mt-1 text-sm text-slate-500" role="status">
-          Buscando…
+          {t('Buscando…')}
         </p>
       )}
       {open && focused && value.trim() && !loading && results.length === 0 && (
         <p className="mt-1 text-sm text-slate-500" role="status">
-          No encontramos coincidencias.
+          {t('No encontramos coincidencias.')}
         </p>
       )}
     </div>
