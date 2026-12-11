@@ -1,11 +1,26 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { getProduct } from '../api.js';
 import { formatPrice } from '../format.js';
 import { useFetch } from '@/shared/hooks/useFetch.js';
+import ErrorStatusPage from '@/pages/ErrorStatusPage.jsx';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
-  const { data: product, error, loading } = useFetch(() => getProduct(id), [id]);
+  const [retry, setRetry] = useState(0);
+  const { data: product, error, loading } = useFetch(
+    () => getProduct(id),
+    [id, retry],
+  );
+
+  if (!loading && error?.status === 502) {
+    return (
+      <ErrorStatusPage
+        status={502}
+        onRetry={() => setRetry((current) => current + 1)}
+      />
+    );
+  }
 
   return (
     <section>
