@@ -74,7 +74,7 @@ beforeEach(() => {
   auth.listeners.clear();
   auth.login.mockReset();
   auth.applySession.mockReset();
-  auth.applySession.mockImplementation((token, user) => {
+  auth.applySession.mockImplementation(() => {
     auth.authenticated = true;
     for (const listener of auth.listeners) listener();
   });
