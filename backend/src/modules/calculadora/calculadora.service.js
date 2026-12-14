@@ -260,7 +260,7 @@ export const obtenerCatalogo = () => ({
     )),
     combustiblesEnchufable: vehiculos.coches.combustibles_termicos_enchufable
       .map(({ id, etiqueta, consumo_orientativo: consumoOrientativo }) => ({ id, etiqueta, consumoOrientativo })),
-    motos: vehiculos.motos.tipos,
+    motos: vehiculos.motos.tipos.map(({ id, etiqueta }) => ({ id, etiqueta })),
     modosPublicos: opciones(MODOS_PUBLICOS),
     tiposTren: opciones(TIPOS_TREN),
   },

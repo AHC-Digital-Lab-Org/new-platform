@@ -111,10 +111,10 @@ export default function ResultadosPage() {
       {error && (
         <p className="mt-6 rounded-2xl bg-(--c-alerta)/8 p-4 text-(--c-alerta)" role="alert">
           {error.status === 400
-            ? 'Hay algún dato que no se puede calcular. Vuelve al apartado correspondiente y revisa los campos marcados en rojo.'
+            ? 'Algún dato no cuadra. Vuelve al paso que corresponda y revisa los campos en rojo.'
             : error.status === 429
-              ? 'Demasiados cálculos seguidos. Espera un minuto y recarga la página.'
-              : 'No se ha podido conectar con el servidor de cálculo. Recarga la página en unos segundos.'}
+              ? 'Vas muy rápido. Espera un minuto y recarga la página.'
+              : 'No hemos podido hacer el cálculo. Recarga la página en unos segundos.'}
         </p>
       )}
 
@@ -128,12 +128,12 @@ export default function ResultadosPage() {
                 <span className="text-lg text-(--c-tinta-suave)">toneladas de CO₂e</span>
               </p>
               <p className="mt-4 text-sm text-(--c-tinta-suave)">
-                Margen orientativo: entre {formatearToneladas(Math.max(0, resultado.totalKg - resultado.incertidumbreKg))} y {formatearToneladas(resultado.totalKg + resultado.incertidumbreKg)} t,
-                según la precisión de los datos y de los factores.
+                Como muchos datos son aproximados, tu huella real estará más o menos entre {formatearToneladas(Math.max(0, resultado.totalKg - resultado.incertidumbreKg))}
+                y {formatearToneladas(resultado.totalKg + resultado.incertidumbreKg)} toneladas.
               </p>
               {resultado.compensacionFotovoltaicaKg > 0 && (
                 <p className="mt-3 text-sm text-(--c-tinta-suave)">
-                  Tus placas solares evitan unos {formatearKg(resultado.compensacionFotovoltaicaKg)} kg al año en la red: neto orientativo {formatearToneladas(resultado.netoOrientativoKg)} t.
+                  Tus placas solares evitan unos {formatearKg(resultado.compensacionFotovoltaicaKg)} kg al año. Si lo descuentas, te quedarían unas {formatearToneladas(resultado.netoOrientativoKg)} toneladas.
                 </p>
               )}
             </div>
@@ -152,9 +152,9 @@ export default function ResultadosPage() {
               <div className="mt-5"><ResultadoGrafico modulos={resultado.modulos} totalKg={resultado.totalKg} /></div>
               {pendientes.length > 0 && (
                 <p className="no-imprimir mt-4 text-sm text-(--c-tinta-suave)">
-                  Faltan datos de {pendientes.map(({ id, etiqueta }, i) => (
+                  Te falta rellenar {pendientes.map(({ id, etiqueta }, i) => (
                     <span key={id}>{i > 0 && (i === pendientes.length - 1 ? ' y ' : ', ')}<Link to={rutaDe(id)} className="font-medium text-(--c-bosque) underline underline-offset-2">{etiqueta.toLowerCase()}</Link></span>
-                  ))}: tu huella real será mayor.
+                  ))}, así que tu huella real es mayor.
                 </p>
               )}
             </section>
@@ -165,8 +165,8 @@ export default function ResultadosPage() {
               </div>
               {resultado.comparacion && (
                 <p className="mt-4 text-xs text-(--c-tinta-suave)">
-                  * Emisiones territoriales de CO₂ por persona en {resultado.comparacion.anio} ({resultado.comparacion.fuente}).
-                  Es una referencia orientativa: no equivale exactamente a una huella personal de consumo.
+                  * Es el CO₂ que se emitió dentro del país por habitante en {resultado.comparacion.anio}, según {resultado.comparacion.fuente}.
+                  Sirve como referencia, pero no se mide igual que tu huella personal.
                 </p>
               )}
             </section>
@@ -185,10 +185,10 @@ export default function ResultadosPage() {
           <section className="mt-12 border-t border-(--c-linea) pt-6 text-sm text-(--c-tinta-suave)" aria-labelledby="titulo-metodo">
             <h2 id="titulo-metodo" className="font-semibold text-(--c-tinta)">Cómo lo calculamos</h2>
             <p className="mt-2 max-w-prose">
-              Metodología y factores de la calculadora de la Asociación Huella de Carbono (versión 1.2).
-              Electricidad: {resultado.factorElectrico.origen === 'personalizado' ? 'factor indicado por ti' : resultado.factorElectrico.fuente}.
-              El indicador de planetas compara tu huella con 2,5 t CO₂e por persona y año (IGES, 2019) y es orientativo.
-              Es una herramienta de sensibilización: no sustituye una auditoría ni un inventario conforme a norma.
+              Usamos el método y los datos de la calculadora de la Asociación Huella de Carbono, versión 1.2.
+              Para la electricidad, {resultado.factorElectrico.origen === 'personalizado' ? 'usamos el dato que nos diste' : `usamos los datos de ${resultado.factorElectrico.fuente}`}.
+              Los planetas comparan tu huella con 2,5 toneladas por persona al año, el límite que propuso el instituto IGES en 2019.
+              Es una herramienta para tomar conciencia, no una auditoría oficial.
             </p>
           </section>
 

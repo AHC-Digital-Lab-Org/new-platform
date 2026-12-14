@@ -29,9 +29,9 @@ export function CampoNumero({ etiqueta, ayuda, valor, onCambio, unidad, placehol
   const error = Number.isNaN(numero)
     ? 'Escribe solo un número, por ejemplo 1200 o 1,5.'
     : numero < min
-      ? `El valor no puede ser menor que ${min}.`
+      ? `Pon un número igual o mayor que ${min}.`
       : max !== undefined && numero > max
-        ? `El valor máximo es ${max.toLocaleString('es-ES')}.`
+        ? `Es demasiado alto: el máximo es ${max.toLocaleString('es-ES')}.`
         : null;
   const descripcion = [ayuda && `${id}-ayuda`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
 
