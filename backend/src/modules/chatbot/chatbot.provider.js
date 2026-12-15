@@ -3,6 +3,8 @@ import { env } from '#infrastructure/config/env.js';
 
 const TEMPERATURE = 0.2;
 const MAX_OUTPUT_TOKENS = 1024;
+// Gemini no admite plazos inferiores a 10 s.
+export const TIMEOUT_MS = 20_000;
 
 let client;
 const getClient = () =>
@@ -16,6 +18,7 @@ export const generate = async ({ systemInstruction, contents }) => {
       systemInstruction,
       temperature: TEMPERATURE,
       maxOutputTokens: MAX_OUTPUT_TOKENS,
+      httpOptions: { timeout: TIMEOUT_MS },
     },
   });
   return (response.text ?? '').trim();
