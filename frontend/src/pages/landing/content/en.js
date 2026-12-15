@@ -1,3 +1,5 @@
+import { LINKS } from '../facts.js';
+
 export const en = {
   code: 'en',
   documentTitle: 'Carbon Footprint Association',
@@ -16,13 +18,10 @@ export const en = {
     text: 'We are an NGO supporting people, companies and institutions to measure and reduce their carbon footprint and restore nature.',
     badge: 'Partner of the European Climate Pact',
     primaryCta: { label: 'Get started', href: '/register' },
-    imageLabel: 'Placeholder for an image of volunteers planting a tree',
   },
   impact: {
     title: 'Our impact',
     note: 'Figures from the Association’s activity since 2022.',
-    chartsTitle: 'Chart area reserved',
-    chartsNote: 'Interactive impact visualisations coming soon.',
     labels: [
       'Trees planted',
       'm² restored',
@@ -59,7 +58,6 @@ export const en = {
     author: 'Daniel Vázquez Sanz',
     role: 'Secretary and volunteer · Carbon Footprint Association',
     date: 'Mid-year update · 30 June 2026',
-    portraitLabel: 'Placeholder for Daniel Vázquez Sanz’s profile photo',
   },
   audiences: {
     id: 'a-quien',
@@ -82,7 +80,7 @@ export const en = {
         id: 'volunteers',
         title: 'Volunteering',
         text: 'Help people and organisations move towards decarbonisation.',
-        cta: { label: 'Become a volunteer', href: '/register' },
+        cta: { label: 'Become a volunteer', href: LINKS.volunteering },
       },
     ],
   },
@@ -112,7 +110,7 @@ export const en = {
         id: 'campus',
         title: 'Campus',
         text: 'Access online training on sustainability and carbon footprints.',
-        href: 'https://www.campushuelladecarbono.org/',
+        href: LINKS.campus,
         linkLabel: 'Open the Campus',
       },
       {
@@ -140,7 +138,6 @@ export const en = {
     addressLabel: 'Address',
     support: 'Get in touch if you have questions about the Association.',
     pact: 'Part of the European Climate Pact community since 2026.',
-    pactLogoLabel: 'Placeholder for the European Climate Pact logo',
     rights: '© 2021–2026 Carbon Footprint Association',
     legalLabel: 'Legal notice',
     privacyLabel: 'Privacy policy',

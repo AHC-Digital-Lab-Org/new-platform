@@ -183,14 +183,22 @@ describe('HomePage', () => {
     }
   });
 
-  it('shows the chart placeholder', () => {
+  it('shows no placeholders for missing images or charts', () => {
     renderHome();
+    expect(document.body.textContent).not.toMatch(/Espacio reservado/);
+    expect(screen.queryByRole('complementary', { name: /gráficas/ })).toBeNull();
+    expect(screen.queryAllByRole('img')).toHaveLength(0);
+  });
 
-    expect(
-      screen.getByRole('complementary', {
-        name: es.impact.chartsTitle,
-      }),
-    ).toBeTruthy();
+  it('sends volunteers to Hacesfalta and keeps the other calls to action on register', () => {
+    renderHome();
+    const href = (name) => screen.getByRole('link', { name }).getAttribute('href');
+    expect(href(es.audiences.items[2].cta.label)).toBe(
+      'https://www.hacesfalta.org/oportunidades/Default.aspx?fCategorias=&clave=asociacion+huella+de+carbono',
+    );
+    for (const label of [es.hero.primaryCta.label, es.audiences.items[0].cta.label, es.closing.cta.label]) {
+      expect(href(label)).toBe('/register');
+    }
   });
 
   it('places the attributed story before the closing call to action and keeps the full text collapsed', () => {
@@ -199,11 +207,6 @@ describe('HomePage', () => {
     const story = document.getElementById('historia-impacto');
     expect(story).toBeTruthy();
     expect(story.querySelector('article')).toBeTruthy();
-    expect(
-      screen.getByRole('img', {
-        name: es.impactStory.portraitLabel,
-      }),
-    ).toBeTruthy();
     expect(screen.getByText(es.impactStory.shortSummary)).toBeTruthy();
     expect(screen.getByText(es.impactStory.restorationNote)).toBeTruthy();
     const details = screen.getByText(es.impactStory.restorationNote).closest('details');

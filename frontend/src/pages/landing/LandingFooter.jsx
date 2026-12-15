@@ -1,11 +1,10 @@
 import { CONTACT, LINKS } from './facts.js';
-import Placeholder from './Placeholder.jsx';
 import ContactLinks from './ContactLinks.jsx';
 
 export default function LandingFooter({ content }) {
   return (
     <footer id="contacto" className="bg-ink py-5 text-white sm:py-6">
-      <div className="mx-auto grid max-w-6xl gap-3 px-4 sm:grid-cols-[1.1fr_1fr] sm:gap-5 md:grid-cols-[1.15fr_1fr_auto] md:items-start">
+      <div className="mx-auto grid max-w-6xl gap-3 px-4 sm:grid-cols-[1.1fr_1fr] sm:gap-5 md:items-start">
         <div>
           <h2 className="text-base font-bold">{content.contactTitle}</h2>
           <ContactLinks
@@ -32,10 +31,6 @@ export default function LandingFooter({ content }) {
             </a>
           </p>
         </div>
-        <Placeholder
-          label={content.pactLogoLabel}
-          className="flex h-12 w-28 justify-self-start rounded-lg border-white/40 bg-white/10 p-1 text-[10px] leading-tight text-white/80 sm:col-span-2 md:col-span-1 md:w-32"
-        />
       </div>
       {/* El margen inferior evita que el botón flotante tape el final de la página. */}
       <div className="mx-auto mt-3 flex max-w-6xl flex-wrap gap-x-4 gap-y-1 border-t border-white/15 px-4 pb-16 pt-2 text-[11px] text-white/65 sm:mt-4 sm:text-xs">

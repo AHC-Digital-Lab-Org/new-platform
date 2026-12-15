@@ -1,3 +1,5 @@
+import { LINKS } from '../facts.js';
+
 export const ca = {
   code: 'ca',
   documentTitle: 'Associació Petjada de Carboni',
@@ -16,13 +18,10 @@ export const ca = {
     text: 'Som una ONG que acompanya persones, empreses i institucions per mesurar i reduir la seva petjada de carboni i restaurar la natura.',
     badge: 'Soci del Pacte Europeu pel Clima',
     primaryCta: { label: 'Comença ara', href: '/register' },
-    imageLabel: 'Espai reservat per a una imatge de voluntaris plantant un arbre',
   },
   impact: {
     title: 'El nostre impacte',
     note: 'Dades de l’activitat de l’Associació des del 2022.',
-    chartsTitle: 'Espai reservat per a gràfiques',
-    chartsNote: 'Visualitzacions interactives de l’impacte, pròximament.',
     labels: [
       'Arbres plantats',
       'm² restaurats',
@@ -59,7 +58,6 @@ export const ca = {
     author: 'Daniel Vázquez Sanz',
     role: 'Secretari i voluntari · Associació Petjada de Carboni',
     date: 'Actualització de mig any · 30 de juny del 2026',
-    portraitLabel: 'Espai reservat per a la foto de perfil de Daniel Vázquez Sanz',
   },
   audiences: {
     id: 'a-quien',
@@ -82,7 +80,7 @@ export const ca = {
         id: 'volunteers',
         title: 'Voluntariat',
         text: 'Ajuda altres persones i organitzacions a avançar cap a la descarbonització.',
-        cta: { label: 'Participa com a voluntari', href: '/register' },
+        cta: { label: 'Participa com a voluntari', href: LINKS.volunteering },
       },
     ],
   },
@@ -112,7 +110,7 @@ export const ca = {
         id: 'campus',
         title: 'Campus',
         text: 'Accedeix a formació en línia per aprendre sobre sostenibilitat i petjada de carboni.',
-        href: 'https://www.campushuelladecarbono.org/',
+        href: LINKS.campus,
         linkLabel: 'Obre el Campus',
       },
       {
@@ -140,7 +138,6 @@ export const ca = {
     addressLabel: 'Adreça',
     support: 'Escriu-nos si tens dubtes sobre l’Associació.',
     pact: 'Part de la comunitat del Pacte Europeu pel Clima des del 2026.',
-    pactLogoLabel: 'Espai reservat per al logotip del Pacte Europeu pel Clima',
     rights: '© 2021–2026 Associació Petjada de Carboni',
     legalLabel: 'Avís legal',
     privacyLabel: 'Política de privacitat',

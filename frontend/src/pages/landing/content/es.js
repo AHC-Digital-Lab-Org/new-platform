@@ -1,3 +1,5 @@
+import { LINKS } from '../facts.js';
+
 export const es = {
   code: 'es',
   documentTitle: 'Asociación Huella de Carbono',
@@ -16,13 +18,10 @@ export const es = {
     text: 'Somos una ONG que acompaña a personas, empresas e instituciones para medir y reducir su huella de carbono y restaurar la naturaleza.',
     badge: 'Socio del Pacto Europeo por el Clima',
     primaryCta: { label: 'Empieza ahora', href: '/register' },
-    imageLabel: 'Espacio reservado para una imagen de voluntarios plantando un árbol',
   },
   impact: {
     title: 'Nuestro impacto',
     note: 'Datos de la actividad de la Asociación desde 2022.',
-    chartsTitle: 'Espacio reservado para gráficas',
-    chartsNote: 'Visualizaciones interactivas de impacto, próximamente.',
     labels: [
       'Árboles plantados',
       'm² restaurados',
@@ -59,7 +58,6 @@ export const es = {
     author: 'Daniel Vázquez Sanz',
     role: 'Secretario y voluntario · Asociación Huella de Carbono',
     date: 'Actualización de mitad de año · 30 de junio de 2026',
-    portraitLabel: 'Espacio reservado para la foto de perfil de Daniel Vázquez Sanz',
   },
   audiences: {
     id: 'a-quien',
@@ -82,7 +80,7 @@ export const es = {
         id: 'volunteers',
         title: 'Voluntariado',
         text: 'Ayuda a otras personas y organizaciones a avanzar hacia la descarbonización.',
-        cta: { label: 'Participa como voluntario', href: '/register' },
+        cta: { label: 'Participa como voluntario', href: LINKS.volunteering },
       },
     ],
   },
@@ -112,7 +110,7 @@ export const es = {
         id: 'campus',
         title: 'Campus',
         text: 'Accede a formación online para aprender sobre sostenibilidad y huella de carbono.',
-        href: 'https://www.campushuelladecarbono.org/',
+        href: LINKS.campus,
         linkLabel: 'Abrir el Campus',
       },
       {
@@ -140,7 +138,6 @@ export const es = {
     addressLabel: 'Dirección',
     support: 'Escríbenos para resolver tus dudas sobre la Asociación.',
     pact: 'Parte de la comunidad del Pacto Europeo por el Clima desde 2026.',
-    pactLogoLabel: 'Espacio reservado para el logotipo del Pacto Europeo por el Clima',
     rights: '© 2021–2026 Asociación Huella de Carbono',
     legalLabel: 'Aviso legal',
     privacyLabel: 'Política de privacidad',

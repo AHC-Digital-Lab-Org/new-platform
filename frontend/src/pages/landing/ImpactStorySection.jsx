@@ -1,4 +1,3 @@
-import Placeholder from './Placeholder.jsx';
 import SmartLink from './SmartLink.jsx';
 
 function HighlightedText({ text, stats }) {
@@ -94,12 +93,7 @@ export default function ImpactStorySection({ content }) {
               </details>
             </div>
 
-            <aside className="flex min-w-0 items-center gap-3 border-t border-line pt-4 lg:min-w-56 lg:flex-col lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0 lg:text-center">
-              <Placeholder
-                label={content.portraitLabel}
-                hideLabel
-                className="size-16 shrink-0 rounded-full border-brand-title/30 bg-soft p-2 text-[10px] leading-tight text-brand-title sm:size-20"
-              />
+            <aside className="min-w-0 border-t border-line pt-4 lg:min-w-56 lg:flex-col lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0 lg:text-center">
               <div>
                 <p className="text-sm font-bold text-ink sm:text-base">
                   {content.author}

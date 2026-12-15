@@ -16,6 +16,8 @@ export const CONTACT = {
 export const LINKS = {
   campus: 'https://www.campushuelladecarbono.org/',
   climatePact: 'https://climate-pact.europa.eu/asociacion-huella-de-carbono_en',
+  volunteering:
+    'https://www.hacesfalta.org/oportunidades/Default.aspx?fCategorias=&clave=asociacion+huella+de+carbono',
   // Las páginas legales siguen publicadas solo en la web original.
   legal: 'https://www.asociacionhuelladecarbono.org/aviso-legal/',
   privacy: 'https://www.asociacionhuelladecarbono.org/politica-de-privacidad/',
