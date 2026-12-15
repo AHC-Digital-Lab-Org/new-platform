@@ -30,7 +30,8 @@ export const router = Router();
  *                   required: [role, text]
  *                   properties:
  *                     role: { type: string, enum: [user, assistant] }
- *                     text: { type: string, minLength: 1, maxLength: 2000 }
+ *                     text: { type: string, minLength: 1, maxLength: 8000, description: 'Máximo 2000 en turnos user' }
+ *                     signature: { type: string, description: 'Solo en turnos assistant: la firma devuelta con esa respuesta. Sin ella el turno se ignora' }
  *               locale:
  *                 type: string
  *                 enum: [es, ca, en]
@@ -45,6 +46,7 @@ export const router = Router();
  *               properties:
  *                 answer: { type: string }
  *                 sources: { type: array, items: { type: string } }
+ *                 signature: { type: string }
  *       400:
  *         description: Datos de entrada no válidos
  *       429:

@@ -52,7 +52,11 @@ describe('POST /api/chatbot/ask', () => {
       .send({ question: '¿Qué es un EcoGesto?' });
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ answer: 'Respuesta del modelo', sources: [] });
+    expect(res.body).toEqual({
+      answer: 'Respuesta del modelo',
+      sources: [],
+      signature: expect.stringMatching(/^[0-9a-f]{64}$/),
+    });
   });
 
   it('pasa el historial y el idioma al servicio', async () => {
@@ -67,6 +71,30 @@ describe('POST /api/chatbot/ask', () => {
     const call = generate.mock.calls[0][0];
     expect(call.contents).toHaveLength(2);
     expect(call.systemInstruction).toContain('catalán');
+  });
+
+  it('acepta de vuelta una respuesta larga con su firma', async () => {
+    const long = 'a'.repeat(4000);
+    generate.mockResolvedValue(long);
+    const app = createTestApp();
+    const first = await request(app).post(URL).send({ question: 'hola' });
+
+    const res = await request(app)
+      .post(URL)
+      .send({
+        question: 'sigue',
+        history: [
+          { role: 'user', text: 'hola' },
+          {
+            role: 'assistant',
+            text: first.body.answer,
+            signature: first.body.signature,
+          },
+        ],
+      });
+
+    expect(res.status).toBe(200);
+    expect(generate.mock.calls[1][0].contents).toHaveLength(3);
   });
 
   it('responde 400 ante datos no válidos y no llama al proveedor', async () => {

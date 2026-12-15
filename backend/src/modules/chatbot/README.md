@@ -15,17 +15,17 @@ Los commits B1–B5 están implementados. El backend valida las consultas, manti
   "question": "¿Qué es un EcoGesto?",
   "history": [
     { "role": "user", "text": "Hola" },
-    { "role": "assistant", "text": "¡Hola! ¿En qué te ayudo?" }
+    { "role": "assistant", "text": "¡Hola! ¿En qué te ayudo?", "signature": "<firma recibida>" }
   ],
   "locale": "es"
 }
 ```
 
 - `question`: texto obligatorio, recortado y de 1 a 2000 caracteres.
-- `history`: opcional; hasta 10 turnos, cada uno de hasta 2000 caracteres. Los únicos roles permitidos son `user` y `assistant`. Si se omite, el backend usa `[]`.
+- `history`: opcional; hasta 10 turnos, cada uno de hasta 2000 caracteres (8000 los del asistente). Los únicos roles permitidos son `user` y `assistant`. Cada turno `assistant` debe incluir la `signature` recibida con esa respuesta; sin firma válida no se envía al modelo (así el cliente no puede inventar turnos del asistente). Si se omite, el backend usa `[]`.
 - `locale`: opcional; `es`, `ca` o `en`. Se usa como indicación para los mensajes breves o ambiguos.
 - Los objetos de entrada rechazan propiedades adicionales.
-- Respuesta correcta: `{ "answer": "...", "sources": [] }`. Las fuentes reales y RAG están fuera del alcance actual.
+- Respuesta correcta: `{ "answer": "...", "sources": [], "signature": "..." }`. Las fuentes reales y RAG están fuera del alcance actual.
 
 ### Errores
 
@@ -55,7 +55,8 @@ GEMINI_MODEL=gemini-3.1-flash-lite
 - `chatbot.schema.js`: validación Zod del cuerpo.
 - `chatbot.controller.js` y `chatbot.routes.js`: endpoint, validación y OpenAPI.
 - `chatbot.service.js`: prompt, traducción de roles y mapeo de errores.
-- `chatbot.provider.js`: único módulo que importa `@google/genai`; configura temperatura `0.2` y máximo `1024` tokens.
+- `chatbot.provider.js`: único módulo que importa `@google/genai`; configura temperatura `0.2`, máximo `1024` tokens y un plazo de 20 s.
+- `chatbot.signature.js`: firma HMAC de las respuestas, con una clave derivada de `JWT_SECRET`.
 - `system-prompt.md`: instrucciones y base de conocimiento.
 - `__tests__/`: pruebas de esquema, servicio y API, incluyendo límite por IP.
 

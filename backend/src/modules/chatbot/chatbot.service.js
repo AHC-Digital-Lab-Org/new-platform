@@ -3,6 +3,7 @@ import { env } from '#infrastructure/config/env.js';
 import { logger } from '#infrastructure/logger/logger.js';
 import { AppError } from '#shared/errors/index.js';
 import { generate } from './chatbot.provider.js';
+import { isSigned, sign } from './chatbot.signature.js';
 
 const SYSTEM_PROMPT = readFileSync(
   new URL('./system-prompt.md', import.meta.url),
@@ -18,10 +19,13 @@ const buildSystemInstruction = (locale) =>
     : SYSTEM_PROMPT;
 
 const buildContents = (question, history) => [
-  ...history.map(({ role, text }) => ({
-    role: MODEL_ROLES[role],
-    parts: [{ text }],
-  })),
+  // Los turnos del asistente sin firma válida no los escribió este servidor.
+  ...history
+    .filter((turn) => turn.role === 'user' || isSigned(turn))
+    .map(({ role, text }) => ({
+      role: MODEL_ROLES[role],
+      parts: [{ text }],
+    })),
   { role: 'user', parts: [{ text: question }] },
 ];
 
@@ -75,5 +79,5 @@ export const ask = async (question, { history = [], locale } = {}) => {
     );
   }
 
-  return { answer, sources: [] };
+  return { answer, sources: [], signature: sign(answer) };
 };
