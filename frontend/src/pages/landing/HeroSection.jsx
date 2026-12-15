@@ -3,7 +3,7 @@ import SmartLink from './SmartLink.jsx';
 
 export default function HeroSection({ content }) {
   return (
-    <section id="inicio" aria-labelledby="hero-title" className="scroll-mt-24 bg-sage">
+    <section id="inicio" aria-labelledby="hero-title" className="bg-sage">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2 lg:py-24">
         <div>
           <p className="inline-block rounded-full bg-soft px-3 py-1 text-sm font-semibold text-brand-dark">

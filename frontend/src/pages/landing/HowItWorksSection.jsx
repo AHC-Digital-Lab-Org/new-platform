@@ -3,7 +3,7 @@ export default function HowItWorksSection({ content }) {
     <section
       id={content.id}
       aria-labelledby="how-title"
-      className="scroll-mt-24 py-16"
+      className="py-16"
     >
       <div className="mx-auto max-w-6xl px-4">
         <h2 id="how-title" className="text-3xl font-bold text-brand-title">

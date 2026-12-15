@@ -31,7 +31,7 @@ export const useLandingLanguage = () => {
   useEffect(
     () => () => {
       document.documentElement.lang = DEFAULT_LANGUAGE;
-      document.title = 'Web Platform';
+      document.title = getContent(DEFAULT_LANGUAGE).documentTitle;
     },
     [],
   );

@@ -7,7 +7,7 @@ export default function ImpactSection({ content, language }) {
     <section
       id="impacto"
       aria-labelledby="impact-title"
-      className="scroll-mt-24 bg-brand-dark py-14 text-white"
+      className="bg-brand-dark py-14 text-white"
     >
       <div className="mx-auto max-w-6xl px-4">
         <h2 id="impact-title" className="text-3xl font-bold">
@@ -31,11 +31,8 @@ export default function ImpactSection({ content, language }) {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="text-lg font-bold sm:text-xl">{content.chartsTitle}</h3>
-              <p className="mt-1 text-sm text-white/75">{content.chartsNote}</p>
+              <p className="mt-1 text-sm text-white/85">{content.chartsNote}</p>
             </div>
-            <span className="w-fit rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-white/85">
-              {content.chartLibrary}
-            </span>
           </div>
           <div
             aria-hidden="true"

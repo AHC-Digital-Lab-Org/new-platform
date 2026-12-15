@@ -5,7 +5,7 @@ export default function ToolsSection({ content }) {
     <section
       id={content.id}
       aria-labelledby="tools-title"
-      className="scroll-mt-24 bg-soft py-16"
+      className="bg-soft py-16"
     >
       <div className="mx-auto max-w-6xl px-4">
         <h2 id="tools-title" className="text-3xl font-bold text-brand-title">
@@ -22,8 +22,8 @@ export default function ToolsSection({ content }) {
                   href={item.href}
                   className="mt-4 inline-block text-sm font-semibold text-brand-dark underline"
                 >
-                  {content.linkLabel}
-                  <span className="sr-only">: {item.title}</span>
+                  {item.linkLabel ?? content.linkLabel}
+                  {!item.linkLabel && <span className="sr-only">: {item.title}</span>}
                 </SmartLink>
               )}
             </li>

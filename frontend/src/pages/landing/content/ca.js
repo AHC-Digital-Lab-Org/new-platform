@@ -8,6 +8,7 @@ export const ca = {
     languageLabel: 'Idioma',
     contactLabel: 'Contacte',
     login: 'Inicia la sessió',
+    calculator: 'Calculadora',
     home: 'Inici',
   },
   hero: {
@@ -22,7 +23,6 @@ export const ca = {
     note: 'Dades de l’activitat de l’Associació des del 2022.',
     chartsTitle: 'Espai reservat per a gràfiques',
     chartsNote: 'Visualitzacions interactives de l’impacte, pròximament.',
-    chartLibrary: 'Preparat per a Chart.js',
     labels: [
       'Arbres plantats',
       'm² restaurats',
@@ -112,6 +112,8 @@ export const ca = {
         id: 'campus',
         title: 'Campus',
         text: 'Accedeix a formació en línia per aprendre sobre sostenibilitat i petjada de carboni.',
+        href: 'https://www.campushuelladecarbono.org/',
+        linkLabel: 'Obre el Campus',
       },
       {
         id: 'ecogestos',
@@ -139,7 +141,9 @@ export const ca = {
     support: 'Escriu-nos si tens dubtes sobre l’Associació.',
     pact: 'Part de la comunitat del Pacte Europeu pel Clima des del 2026.',
     pactLogoLabel: 'Espai reservat per al logotip del Pacte Europeu pel Clima',
-    socialComingSoon: 'aviat',
     rights: '© 2021–2026 Associació Petjada de Carboni',
+    legalLabel: 'Avís legal',
+    privacyLabel: 'Política de privacitat',
+    cookiesLabel: 'Galetes',
   },
 };

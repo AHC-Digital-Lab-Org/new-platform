@@ -24,13 +24,13 @@ export default function ImpactStorySection({ content }) {
     <section
       id={content.id}
       aria-labelledby="impact-story-title"
-      className="scroll-mt-24 bg-paper px-4 py-8 sm:py-10"
+      className="bg-paper px-4 py-8 sm:py-10"
     >
       <div className="mx-auto max-w-6xl">
         <article className="overflow-hidden rounded-3xl border border-line bg-white shadow-lg shadow-brand-title/10">
           <div className="grid min-w-0 gap-5 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8 lg:p-9">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">
                 {content.eyebrow}
               </p>
               <h2
@@ -97,6 +97,7 @@ export default function ImpactStorySection({ content }) {
             <aside className="flex min-w-0 items-center gap-3 border-t border-line pt-4 lg:min-w-56 lg:flex-col lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0 lg:text-center">
               <Placeholder
                 label={content.portraitLabel}
+                hideLabel
                 className="size-16 shrink-0 rounded-full border-brand-title/30 bg-soft p-2 text-[10px] leading-tight text-brand-title sm:size-20"
               />
               <div>
@@ -106,7 +107,7 @@ export default function ImpactStorySection({ content }) {
                 <p className="mt-0.5 text-xs leading-5 text-brand-title">
                   {content.role}
                 </p>
-                <p className="mt-1 text-[11px] leading-4 text-ink/60">
+                <p className="mt-1 text-[11px] leading-4 text-ink/75">
                   {content.date}
                 </p>
               </div>

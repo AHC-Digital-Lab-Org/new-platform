@@ -5,7 +5,7 @@ export default function AudienceSection({ content }) {
     <section
       id={content.id}
       aria-labelledby="audiences-title"
-      className="scroll-mt-24 bg-soft py-16"
+      className="bg-soft py-16"
     >
       <div className="mx-auto max-w-6xl px-4">
         <h2 id="audiences-title" className="text-3xl font-bold text-brand-title">

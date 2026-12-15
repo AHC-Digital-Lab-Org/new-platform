@@ -8,6 +8,7 @@ export const en = {
     languageLabel: 'Language',
     contactLabel: 'Contact',
     login: 'Log in',
+    calculator: 'Calculator',
     home: 'Home',
   },
   hero: {
@@ -22,7 +23,6 @@ export const en = {
     note: 'Figures from the Association’s activity since 2022.',
     chartsTitle: 'Chart area reserved',
     chartsNote: 'Interactive impact visualisations coming soon.',
-    chartLibrary: 'Ready for Chart.js',
     labels: [
       'Trees planted',
       'm² restored',
@@ -112,6 +112,8 @@ export const en = {
         id: 'campus',
         title: 'Campus',
         text: 'Access online training on sustainability and carbon footprints.',
+        href: 'https://www.campushuelladecarbono.org/',
+        linkLabel: 'Open the Campus',
       },
       {
         id: 'ecogestos',
@@ -139,7 +141,9 @@ export const en = {
     support: 'Get in touch if you have questions about the Association.',
     pact: 'Part of the European Climate Pact community since 2026.',
     pactLogoLabel: 'Placeholder for the European Climate Pact logo',
-    socialComingSoon: 'coming soon',
     rights: '© 2021–2026 Carbon Footprint Association',
+    legalLabel: 'Legal notice',
+    privacyLabel: 'Privacy policy',
+    cookiesLabel: 'Cookies',
   },
 };

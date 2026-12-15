@@ -42,7 +42,6 @@ function ContactIcon({ type, className = 'size-3.5' }) {
 export default function ContactLinks({
   className = '',
   linkClassName = '',
-  comingSoonLabel,
 }) {
   return (
     <div className={`flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 ${className}`}>
@@ -64,31 +63,19 @@ export default function ContactLinks({
         <span className="truncate">{CONTACT.email}</span>
       </a>
       <span className="flex items-center gap-2 border-l border-current/20 pl-3">
-        {CONTACT.social.map(({ label, href, network }) =>
-          href ? (
-            <a
-              key={network}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              title={label}
-              className={`inline-flex size-6 items-center justify-center rounded-full transition hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${linkClassName}`}
-            >
-              <ContactIcon type={network} className="size-3.5" />
-            </a>
-          ) : (
-            <span
-              key={network}
-              role="img"
-              aria-label={`${label} · ${comingSoonLabel}`}
-              title={`${label} · ${comingSoonLabel}`}
-              className="inline-flex size-6 items-center justify-center rounded-full text-current/45"
-            >
-              <ContactIcon type={network} className="size-3.5" />
-            </span>
-          ),
-        )}
+        {CONTACT.social.map(({ label, href, network }) => (
+          <a
+            key={network}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            title={label}
+            className={`inline-flex size-6 items-center justify-center rounded-full transition hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${linkClassName}`}
+          >
+            <ContactIcon type={network} className="size-3.5" />
+          </a>
+        ))}
       </span>
     </div>
   );

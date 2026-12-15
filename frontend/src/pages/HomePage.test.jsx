@@ -76,31 +76,55 @@ describe('HomePage', () => {
       '/chatbot',
       '/calculadora',
     ]);
-    const contactLink = screen.getByRole('link', {
-      name: es.header.contactLabel,
-    });
+    const contactButton = screen.getByRole('button', { name: es.header.contactLabel });
     const loginLink = screen.getByRole('link', { name: es.header.login });
-    expect(contactLink.getAttribute('href')).toBe(
-      'mailto:info@asociacionhuelladecarbono.org',
-    );
     expect(loginLink.getAttribute('href')).toBe('/login');
-    const header = screen.getByRole('banner');
-    expect(header.querySelectorAll('a[href^="tel:"]')).toHaveLength(2);
-    expect([...header.querySelectorAll('a[aria-label]')].map((link) => link.getAttribute('href'))).toContain(
-      'https://www.facebook.com/asohuecar',
+    for (const region of [screen.getByRole('banner'), screen.getByRole('contentinfo')]) {
+      expect(region.querySelectorAll('a[href^="tel:"]')).toHaveLength(2);
+      const hrefs = [...region.querySelectorAll('a[aria-label]')].map((link) => link.getAttribute('href'));
+      expect(hrefs).toEqual(expect.arrayContaining([
+        'https://www.facebook.com/asohuecar',
+        'https://www.linkedin.com/company/asociacionhuelladecarbono/',
+        'https://www.instagram.com/asociacionhuelladecarbono/',
+        'https://x.com/A_HuellaCarbono',
+      ]));
+    }
+    expect(contactButton.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('opens the contact menu and closes it with Escape, restoring focus', () => {
+    renderHome();
+    const button = screen.getByRole('button', { name: es.header.contactLabel });
+
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(
+      document.querySelector('#contact-menu a[href="mailto:info@asociacionhuelladecarbono.org"]'),
+    ).toBeTruthy();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(document.getElementById('contact-menu')).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('closes the contact menu on an outside click', () => {
+    renderHome();
+    fireEvent.click(screen.getByRole('button', { name: es.header.contactLabel }));
+    fireEvent.pointerDown(document.body);
+    expect(document.getElementById('contact-menu')).toBeNull();
+  });
+
+  it('offers a floating assistant button and links the Campus and legal pages', () => {
+    renderHome();
+    expect(
+      screen.getByRole('link', { name: es.tools.items[3].title }).getAttribute('href'),
+    ).toBe('/chatbot');
+    expect(screen.getByRole('link', { name: 'Abrir el Campus' }).getAttribute('href')).toBe(
+      'https://www.campushuelladecarbono.org/',
     );
-    expect([...header.querySelectorAll('a[aria-label]')].map((link) => link.getAttribute('href'))).toContain(
-      'https://www.linkedin.com/company/82264006',
+    expect(screen.getByRole('link', { name: es.footer.privacyLabel }).getAttribute('href')).toBe(
+      'https://www.asociacionhuelladecarbono.org/politica-de-privacidad/',
     );
-    expect(header.querySelectorAll('a[href^="https://"]')).toHaveLength(2);
-    expect(header.querySelectorAll('a[href*="instagram"], a[href*="twitter"], a[href*="x.com"]')).toHaveLength(0);
-    expect(header.querySelector('[aria-label="Instagram · próximamente"]')).toBeTruthy();
-    expect(header.querySelector('[aria-label="X · próximamente"]')).toBeTruthy();
-    const footer = screen.getByRole('contentinfo');
-    expect(footer.querySelectorAll('a[href^="tel:"]')).toHaveLength(2);
-    expect(footer.querySelectorAll('a[href^="https://"]')).toHaveLength(2);
-    expect(footer.querySelector('[aria-label="Instagram · próximamente"]')).toBeTruthy();
-    expect(footer.querySelector('[aria-label="X · próximamente"]')).toBeTruthy();
   });
 
   it('uses the single shared navbar with module links instead of section tabs', () => {
@@ -159,22 +183,13 @@ describe('HomePage', () => {
     }
   });
 
-  it('exposes coming-soon social icons as labelled images', () => {
-    renderHome();
-    const icon = screen.getAllByRole('img', { name: `Instagram · ${es.footer.socialComingSoon}` });
-    expect(icon.length).toBeGreaterThan(0);
-  });
-
-  it('shows the chart placeholder and names the planned chart library', () => {
+  it('shows the chart placeholder', () => {
     renderHome();
 
     expect(
       screen.getByRole('complementary', {
         name: es.impact.chartsTitle,
       }),
-    ).toBeTruthy();
-    expect(
-      screen.getByText(es.impact.chartLibrary),
     ).toBeTruthy();
   });
 

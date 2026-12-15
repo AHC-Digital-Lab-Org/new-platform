@@ -45,7 +45,20 @@
 
   html {
     min-width: 320px;
-    scroll-padding-top: 6rem;
+    /* Altura aproximada de la cabecera fija en cada tramo. */
+    scroll-padding-top: 7.5rem;
+  }
+
+  @media (width >= 40rem) {
+    html {
+      scroll-padding-top: 9.5rem;
+    }
+  }
+
+  @media (width >= 80rem) {
+    html {
+      scroll-padding-top: 7rem;
+    }
   }
 
   body {

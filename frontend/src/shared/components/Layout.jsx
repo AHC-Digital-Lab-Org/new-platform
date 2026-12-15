@@ -1,7 +1,6 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '@/modules/auth/AuthContext.jsx';
-import { CONTACT } from '@/pages/landing/facts.js';
 import {
   getContent,
   LANGUAGES,
@@ -10,9 +9,10 @@ import { useLandingLanguage } from '@/pages/landing/useLandingLanguage.js';
 import { authText } from '@/modules/auth/locale.js';
 import LandingFooter from '@/pages/landing/LandingFooter.jsx';
 import ContactLinks from '@/pages/landing/ContactLinks.jsx';
+import ContactMenu from './ContactMenu.jsx';
 
 const navLinkClass = ({ isActive }) =>
-  `rounded-lg px-2 py-2 text-sm font-semibold transition-colors sm:px-3 ${
+  `rounded-lg px-2 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:!-outline-offset-2 focus-visible:outline-white sm:px-3 ${
     isActive
       ? 'bg-white/20 text-white'
       : 'text-white/90 hover:bg-white/10 hover:text-white'
@@ -26,6 +26,11 @@ export default function Layout() {
   const [language, setLanguage] = useLandingLanguage();
   const content = getContent(language);
   const isHome = pathname === '/';
+
+  useEffect(() => {
+    // Sin esto, al cambiar de página se conserva el scroll de la anterior.
+    document.documentElement.scrollTo?.({ top: 0, behavior: 'instant' });
+  }, [pathname]);
 
   const onLogout = () => {
     logout();
@@ -47,18 +52,17 @@ export default function Layout() {
         {content.header.skipLink}
       </a>
       <header className="sticky top-0 z-20 border-b border-brand-dark/20 bg-brand-title text-white shadow-sm">
-        <div className="border-b border-white/10 bg-brand-dark/25">
+        <div className="hidden border-b border-white/10 bg-brand-dark/25 sm:block">
           <ContactLinks
             className="mx-auto max-w-6xl px-3 py-1.5 text-[10px] sm:gap-x-5 sm:px-4 sm:text-xs"
             linkClassName="text-white/85 transition hover:text-white"
-            comingSoonLabel={content.footer.socialComingSoon}
           />
         </div>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 sm:gap-x-5 sm:px-4 sm:py-3">
+        <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 sm:gap-x-5 sm:px-4 sm:py-3">
           <Link
             to="/"
             aria-label={content.brandName}
-            className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none"
+            className="flex min-w-0 flex-1 items-center gap-2 xl:flex-none"
           >
             <span
               aria-hidden="true"
@@ -66,14 +70,14 @@ export default function Layout() {
             >
               AHC
             </span>
-            <span className="max-w-32 text-xs font-bold leading-tight sm:max-w-48 sm:text-sm">
+            <span className="max-w-32 max-[379px]:hidden text-xs font-bold leading-tight sm:max-w-48 sm:text-sm">
               {content.brandName}
             </span>
           </Link>
 
           <nav
             aria-label={content.header.navLabel}
-            className="order-3 -mx-1 flex w-full items-center gap-1 overflow-x-auto whitespace-nowrap pb-0.5 sm:order-none sm:ml-auto sm:mx-0 sm:w-auto sm:overflow-visible"
+            className="order-3 -mx-1 flex w-full items-center gap-1 overflow-x-auto whitespace-nowrap pb-0.5 xl:order-none xl:ml-auto xl:mx-0 xl:w-auto xl:overflow-visible"
           >
             <NavLink to="/" end className={navLinkClass}>
               {content.header.home}
@@ -85,32 +89,12 @@ export default function Layout() {
               Chatbot
             </NavLink>
             <NavLink to="/calculadora" className={navLinkClass}>
-              Calculadora
+              {content.header.calculator}
             </NavLink>
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1 sm:ml-0 sm:gap-2">
-            <a
-              href={`mailto:${CONTACT.email}`}
-              aria-label={content.header.contactLabel}
-              title={content.header.contactLabel}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white sm:h-auto sm:w-auto sm:px-2 sm:py-2"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                className="h-5 w-5"
-              >
-                <path d="M4 6h16v12H4z" />
-                <path d="m4 7 8 6 8-6" />
-              </svg>
-              <span className="ml-1 hidden text-sm font-medium sm:inline">
-                {content.header.contactLabel}
-              </span>
-            </a>
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 xl:ml-0">
+            <ContactMenu key={pathname} label={content.header.contactLabel} />
 
             <label className="sr-only" htmlFor="site-language">
               {content.header.languageLabel}
@@ -211,6 +195,26 @@ export default function Layout() {
         <Outlet context={{ language, setLanguage }} />
       </main>
       {!isHome && <LandingFooter content={content.footer} />}
+      {pathname !== '/chatbot' && (
+        <Link
+          to="/chatbot"
+          aria-label={content.tools.items.find((item) => item.id === 'assistant').title}
+          title={content.tools.items.find((item) => item.id === 'assistant').title}
+          className="fixed bottom-4 right-4 z-30 flex size-14 items-center justify-center rounded-full border-2 border-white bg-brand-dark text-white shadow-lg hover:bg-ink focus-visible:outline-2 focus-visible:outline-brand-dark"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+            className="size-7"
+          >
+            <path d="M4 5h16v11H9l-5 4z" />
+          </svg>
+        </Link>
+      )}
     </div>
   );
 }
