@@ -11,8 +11,10 @@ export default function ReauthForm({
   submitLabel,
   loadingLabel,
   danger = false,
+  requireCode = true,
   action,
   onSuccess,
+  onError,
   onCancel,
 }) {
   const { submit, loading, error, clearError, secondsLeft } = useSubmit(action);
@@ -40,7 +42,7 @@ export default function ReauthForm({
     const code = normalizeSecondFactor(form.code);
     const errors = {};
     if (!form.password) errors.password = 'Introduce tu contraseña.';
-    if (code.length < 6) {
+    if (requireCode && code.length < 6) {
       errors.code =
         'Introduce el código de 6 dígitos o un código de recuperación.';
     }
@@ -52,7 +54,11 @@ export default function ReauthForm({
     }
 
     clearError();
-    const result = await submit({ password: form.password, code });
+    const result = await submit(
+      requireCode
+        ? { password: form.password, code }
+        : { password: form.password },
+    );
     if (result.ok) {
       onSuccess(result.data);
       return;
@@ -64,6 +70,8 @@ export default function ReauthForm({
       setFieldErrors({ code: 'Código incorrecto.' });
       setForm((current) => ({ ...current, code: '' }));
       refs.current.code?.focus();
+    } else {
+      onError?.(result.error);
     }
   };
 
@@ -98,22 +106,24 @@ export default function ReauthForm({
           refs.current.password = element;
         }}
       />
-      <FormField
-        label="Código de verificación o de recuperación"
-        name="code"
-        autoComplete="one-time-code"
-        autoCapitalize="none"
-        spellCheck={false}
-        maxLength={40}
-        required
-        hint="Si usas un código de recuperación, quedará gastado."
-        value={form.code}
-        onChange={set('code')}
-        error={fieldErrors.code}
-        ref={(element) => {
-          refs.current.code = element;
-        }}
-      />
+      {requireCode && (
+        <FormField
+          label="Código de verificación o de recuperación"
+          name="code"
+          autoComplete="one-time-code"
+          autoCapitalize="none"
+          spellCheck={false}
+          maxLength={40}
+          required
+          hint="Si usas un código de recuperación, quedará gastado."
+          value={form.code}
+          onChange={set('code')}
+          error={fieldErrors.code}
+          ref={(element) => {
+            refs.current.code = element;
+          }}
+        />
+      )}
       <FormError message={fieldLevel ? '' : authErrorMessage(error)} />
       <div className="flex flex-wrap items-center gap-3">
         <button

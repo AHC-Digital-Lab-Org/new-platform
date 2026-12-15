@@ -118,7 +118,8 @@ describe('Auth endpoint — 2FA setup', () => {
 
     const response = await request(app)
       .post('/api/auth/2fa/setup')
-      .set('Authorization', `Bearer ${sessionToken()}`);
+      .set('Authorization', `Bearer ${sessionToken()}`)
+      .send({ password: 'password123' });
 
     expect(response.status).toBe(200);
     expect(update).toHaveBeenCalledWith({
@@ -142,6 +143,31 @@ describe('Auth endpoint — 2FA setup', () => {
     });
   });
 
+  it('no crea el secreto con una contraseña incorrecta', async () => {
+    compare.mockResolvedValue(false);
+
+    const response = await request(app)
+      .post('/api/auth/2fa/setup')
+      .set('Authorization', `Bearer ${sessionToken()}`)
+      .send({ password: 'mala' });
+
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('INVALID_PASSWORD');
+    expect(compare).toHaveBeenCalledWith('mala', 'hashed-password');
+    expect(generateSecret).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it('responde 400 sin contraseña', async () => {
+    const response = await request(app)
+      .post('/api/auth/2fa/setup')
+      .set('Authorization', `Bearer ${sessionToken()}`);
+
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('VALIDATION_ERROR');
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it('responde 401 sin token', async () => {
     const response = await request(app).post('/api/auth/2fa/setup');
 
@@ -154,7 +180,8 @@ describe('Auth endpoint — 2FA setup', () => {
 
     const response = await request(app)
       .post('/api/auth/2fa/setup')
-      .set('Authorization', `Bearer ${sessionToken()}`);
+      .set('Authorization', `Bearer ${sessionToken()}`)
+      .send({ password: 'password123' });
 
     expect(response.status).toBe(409);
     expect(response.body.error.code).toBe('TWO_FACTOR_ALREADY_ENABLED');
@@ -169,6 +196,7 @@ describe('Auth endpoint — 2FA enable', () => {
       ...baseUser,
       totpSecret: 'SECRET123',
       twoFactorOn: true,
+      tokenVersion: 1,
     });
 
     const response = await request(app)
@@ -185,11 +213,12 @@ describe('Auth endpoint — 2FA enable', () => {
     ]);
     expect(update).toHaveBeenCalledWith({
       where: { id: 'user-1' },
-      data: { twoFactorOn: true },
+      data: { twoFactorOn: true, tokenVersion: { increment: 1 } },
     });
     expect(response.body.recoveryCodes).toHaveLength(10);
     expect(response.body.user.twoFactorOn).toBe(true);
     expect(response.body.user).not.toHaveProperty('totpSecret');
+    expect(jwt.verify(response.body.token, env.jwtSecret).v).toBe(1);
   });
 
   it('responde 400 si no se ha iniciado el setup', async () => {

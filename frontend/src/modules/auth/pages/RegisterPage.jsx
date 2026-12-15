@@ -268,6 +268,7 @@ export default function RegisterPage() {
           required: true,
           type: 'email',
           autoComplete: 'email',
+          maxLength: 191,
         })}
         <div className="relative">
           {text('password', 'Contraseña', {
@@ -294,7 +295,7 @@ export default function RegisterPage() {
           autoComplete: 'new-password',
           onPaste: (event) => event.preventDefault(),
         })}
-        {text('nombre', 'Nombre', { autoComplete: 'name' })}
+        {text('nombre', 'Nombre', { autoComplete: 'name', maxLength: 191 })}
         <SearchableSelect
           label="País"
           value={form.pais}

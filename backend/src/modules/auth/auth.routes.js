@@ -23,6 +23,7 @@ import {
   loginSchema,
   verifyEmailSchema,
   resendVerificationSchema,
+  twoFactorSetupSchema,
   twoFactorCodeSchema,
   twoFactorLoginSchema,
   twoFactorDisableSchema,
@@ -106,14 +107,18 @@ router.get(
  *             properties:
  *               alias:
  *                 type: string
+ *                 minLength: 3
+ *                 maxLength: 30
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 191
  *               password:
  *                 type: string
  *                 minLength: 8
  *               nombre:
  *                 type: string
+ *                 maxLength: 191
  *               ciudad:
  *                 type: string
  *               pais:
@@ -159,6 +164,7 @@ router.post(
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 191
  *               password:
  *                 type: string
  *     responses:
@@ -247,6 +253,7 @@ router.post(
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 191
  *     responses:
  *       200:
  *         description: Respuesta genérica (no revela si el email existe)
@@ -272,15 +279,37 @@ router.post(
  *     summary: Inicia la configuración del 2FA (devuelve secreto y QR)
  *     security:
  *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - password
+ *             properties:
+ *               password:
+ *                 type: string
+ *                 description: Contraseña actual de la cuenta
  *     responses:
  *       200:
  *         description: Devuelve `secret`, `otpauthUrl` y `qrCode` (data URL). El 2FA aún no está activo
+ *       400:
+ *         description: Contraseña incorrecta (`INVALID_PASSWORD`) o datos inválidos
  *       401:
  *         description: Token ausente, inválido o expirado
  *       409:
  *         description: El 2FA ya está activado
+ *       429:
+ *         description: Demasiados intentos (`TOO_MANY_REQUESTS`). Mira la cabecera `Retry-After`
  */
-router.post('/2fa/setup', authenticate, authController.twoFactorSetup);
+router.post(
+  '/2fa/setup',
+  authenticate,
+  twoFactorManageLimiter,
+  validate({ body: twoFactorSetupSchema }),
+  authController.twoFactorSetup,
+);
 
 /**
  * @openapi
@@ -305,7 +334,7 @@ router.post('/2fa/setup', authenticate, authController.twoFactorSetup);
  *                 example: "123456"
  *     responses:
  *       200:
- *         description: 2FA activado. Devuelve `user` y `recoveryCodes` (10 códigos de un solo uso, se muestran solo esta vez)
+ *         description: 2FA activado y demás sesiones revocadas. Devuelve `token` (nuevo, sustituye al anterior), `user` y `recoveryCodes` (10 códigos de un solo uso, se muestran solo esta vez)
  *       400:
  *         description: Código incorrecto, datos inválidos o setup sin iniciar
  *       401:
@@ -469,6 +498,7 @@ router.post(
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 191
  *     responses:
  *       200:
  *         description: Respuesta genérica (no revela si el email existe)

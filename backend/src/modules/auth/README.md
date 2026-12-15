@@ -79,8 +79,8 @@ sequenceDiagram
    dummy para reducir la diferencia de tiempo observable.
 4. El JWT de sesión contiene `sub`, rol (`tipo`) y versión de sesión (`v`).
    `authenticate` valida firma, versión y que la cuenta siga activa en la BD.
-5. Cambiar o restablecer la contraseña incrementa `tokenVersion`; cerrar todas
-   las sesiones también la incrementa. Los JWT con una versión anterior se
+5. Cambiar o restablecer la contraseña incrementa `tokenVersion`; activar el
+   2FA y cerrar todas las sesiones también la incrementan. Los JWT con una versión anterior se
    rechazan.
 
 ## Endpoints
@@ -101,8 +101,8 @@ disponible en `/api/docs`.
 | `POST /reset-password` | No | Cambiar contraseña con token de recuperación |
 | `POST /change-password` | Bearer JWT | Cambiar contraseña autenticado; devuelve JWT nuevo |
 | `POST /logout-all` | Bearer JWT | Revocar las sesiones incrementando la versión |
-| `POST /2fa/setup` | Bearer JWT | Crear secreto TOTP y QR para configurar una app |
-| `POST /2fa/enable` | Bearer JWT | Confirmar TOTP, activar 2FA y crear códigos de recuperación |
+| `POST /2fa/setup` | Bearer JWT + contraseña | Crear secreto TOTP y QR para configurar una app |
+| `POST /2fa/enable` | Bearer JWT | Confirmar TOTP, activar 2FA, crear códigos de recuperación, revocar las demás sesiones y devolver JWT nuevo |
 | `POST /2fa/login` | Token temporal 2FA | Completar login con TOTP o código de recuperación |
 | `POST /2fa/disable` | Bearer JWT | Desactivar 2FA tras reautenticar con contraseña y código |
 | `POST /2fa/recovery-codes` | Bearer JWT | Regenerar códigos tras reautenticación; invalida los anteriores |
@@ -122,6 +122,9 @@ acepta:
   }
 }
 ```
+
+`email` y `nombre` admiten como máximo 191 caracteres (el tamaño de sus
+columnas) y `alias` entre 3 y 30. Los valores más largos se rechazan con `400`.
 
 El objeto de consentimientos es estricto: no acepta campos adicionales. El
 servidor genera `fecha` y agrega `versionPolitica` usando
@@ -173,6 +176,9 @@ sesión se entrega después de validar el segundo factor.
   queda invalidado tras cerrar todas las sesiones o cambiar la contraseña. Los
   códigos de recuperación se muestran al generarlos, solo se almacenan como
   hashes y cada código se consume una vez.
+- **Alta del 2FA:** iniciar la configuración exige la contraseña actual, para
+  que un JWT robado no baste para vincular el autenticador de otra persona.
+  Restablecer la contraseña **no** desactiva el 2FA.
 - **Consentimiento:** las aceptaciones obligatorias, la fecha del servidor y
   la versión de política quedan en el JSON `consentimientos` de la cuenta.
 - **Errores HTTP:** JSON mal formado responde `400`, payload demasiado grande
@@ -199,7 +205,7 @@ Los límites siguientes usan el store en memoria predeterminado de
 | Login | 10 por 15 minutos por IP+email y 10 por 15 minutos por email; los éxitos no consumen el límite |
 | Verificación / recuperación de contraseña | 5 por hora por IP y por email |
 | Login 2FA | 20 por 15 minutos por IP y 5 por 15 minutos por usuario, aunque solicite tokens 2FA nuevos |
-| Administración 2FA | 5 por 15 minutos por usuario |
+| Administración 2FA (`setup`, `enable`, `disable`, `recovery-codes`) | 5 intentos fallidos por 15 minutos por usuario, contador común |
 | Restablecimiento de contraseña | 10 por 15 minutos por IP; los éxitos no consumen el límite |
 | Cambio de contraseña | 5 por 15 minutos por usuario |
 | Catálogo de ubicaciones | 60 por minuto por IP |

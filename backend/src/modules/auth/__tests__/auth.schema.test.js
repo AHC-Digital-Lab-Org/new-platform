@@ -63,4 +63,17 @@ describe('Auth schemas', () => {
       }).success,
     ).toBe(false);
   });
+
+  it('limita email, nombre y alias al tamaño de sus columnas', () => {
+    const email = (length) =>
+      `${'a'.repeat(64)}@${'b'.repeat(63)}.${'c'.repeat(length - 133)}.com`;
+    const parse = (extra) =>
+      registerSchema.safeParse({ ...validRegistration, ...extra }).success;
+
+    expect(parse({ email: email(191) })).toBe(true);
+    expect(parse({ email: email(192) })).toBe(false);
+    expect(parse({ nombre: 'a'.repeat(191) })).toBe(true);
+    expect(parse({ nombre: 'a'.repeat(192) })).toBe(false);
+    expect(parse({ alias: 'a'.repeat(31) })).toBe(false);
+  });
 });

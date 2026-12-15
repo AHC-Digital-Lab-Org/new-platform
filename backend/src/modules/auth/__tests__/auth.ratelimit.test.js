@@ -303,4 +303,23 @@ describe('Auth — rate limiting', () => {
     const otherUser = await send('user-2');
     expect(otherUser.status).toBe(400);
   });
+
+  it('2fa/setup: bloquea tras 5 contraseñas incorrectas', async () => {
+    findUnique.mockResolvedValue(baseUser);
+    compare.mockResolvedValue(false);
+
+    const send = () =>
+      request(app)
+        .post('/api/auth/2fa/setup')
+        .set('Authorization', `Bearer ${sessionToken('user-setup')}`)
+        .send({ password: 'mala' });
+
+    for (let i = 0; i < 5; i++) {
+      expect((await send()).status).toBe(400);
+    }
+
+    const blocked = await send();
+    expect(blocked.status).toBe(429);
+    expect(compare).toHaveBeenCalledTimes(5);
+  });
 });

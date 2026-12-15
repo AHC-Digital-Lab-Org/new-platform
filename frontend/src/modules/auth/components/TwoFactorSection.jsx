@@ -1,6 +1,4 @@
 import { useRef, useState } from 'react';
-import FormError from '@/shared/components/FormError.jsx';
-import { useSubmit } from '@/shared/hooks/useSubmit.js';
 import { useAuth } from '../AuthContext.jsx';
 import {
   me,
@@ -8,16 +6,15 @@ import {
   twoFactorDisable,
   twoFactorSetup,
 } from '../api.js';
-import { authErrorMessage, formatWait } from '../errors.js';
+import { authErrorMessage } from '../errors.js';
 import ReauthForm from './ReauthForm.jsx';
 import RecoveryCodes from './RecoveryCodes.jsx';
 import TwoFactorSetup from './TwoFactorSetup.jsx';
 
 export default function TwoFactorSection() {
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, applySession } = useAuth();
   const [view, setView] = useState({ name: 'idle' });
   const [notice, setNotice] = useState('');
-  const start = useSubmit(twoFactorSetup);
   const heading = useRef(null);
 
   const backToIdle = (message = '') => {
@@ -35,16 +32,6 @@ export default function TwoFactorSection() {
     }
   };
 
-  const startSetup = async () => {
-    setNotice('');
-    const result = await start.submit();
-    if (result.ok) {
-      setView({ name: 'setup', setup: result.data });
-    } else if (result.error.code === 'TWO_FACTOR_ALREADY_ENABLED') {
-      await refreshUser();
-    }
-  };
-
   if (view.name === 'codes') {
     const enabled = view.kind === 'enabled';
     return (
@@ -59,10 +46,33 @@ export default function TwoFactorSection() {
           onDone={() =>
             backToIdle(
               enabled
-                ? 'Verificación en dos pasos activada.'
+                ? 'Verificación en dos pasos activada. Se han cerrado tus otras sesiones abiertas.'
                 : 'Códigos de recuperación nuevos guardados. Los anteriores ya no funcionan.',
             )
           }
+        />
+      </section>
+    );
+  }
+
+  if (view.name === 'confirm-password') {
+    return (
+      <section>
+        <ReauthForm
+          title="Confirma tu contraseña"
+          description="Para activar la verificación en dos pasos necesitamos comprobar que eres tú."
+          submitLabel="Continuar"
+          loadingLabel="Preparando…"
+          requireCode={false}
+          action={twoFactorSetup}
+          onCancel={() => backToIdle()}
+          onSuccess={(setup) => setView({ name: 'setup', setup })}
+          onError={(error) => {
+            if (error.code === 'TWO_FACTOR_ALREADY_ENABLED') {
+              backToIdle();
+              refreshUser();
+            }
+          }}
         />
       </section>
     );
@@ -74,8 +84,8 @@ export default function TwoFactorSection() {
         <TwoFactorSetup
           setup={view.setup}
           onCancel={() => backToIdle()}
-          onEnabled={({ user: updated, recoveryCodes }) => {
-            updateUser(updated);
+          onEnabled={({ token, user: updated, recoveryCodes }) => {
+            applySession(token, updated);
             setView({ name: 'codes', codes: recoveryCodes, kind: 'enabled' });
           }}
         />
@@ -173,18 +183,15 @@ export default function TwoFactorSection() {
             seguridad: además de la contraseña, se pedirá un código que genera
             tu móvil.
           </p>
-          <FormError message={authErrorMessage(start.error)} />
           <button
             type="button"
-            onClick={startSetup}
-            disabled={start.loading || start.secondsLeft > 0}
-            className="rounded-md bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50"
+            onClick={() => {
+              setNotice('');
+              setView({ name: 'confirm-password' });
+            }}
+            className="rounded-md bg-emerald-700 px-4 py-2 font-medium text-white"
           >
-            {start.loading
-              ? 'Preparando…'
-              : start.secondsLeft > 0
-                ? `Espera ${formatWait(start.secondsLeft)}`
-                : 'Activar verificación en dos pasos'}
+            Activar verificación en dos pasos
           </button>
         </>
       )}

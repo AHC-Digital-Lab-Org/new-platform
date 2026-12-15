@@ -42,18 +42,21 @@ export const resendVerification = async (req, res) => {
 };
 
 export const twoFactorSetup = async (req, res) => {
-  const setup = await authService.setupTwoFactor(req.auth.userId);
+  const setup = await authService.setupTwoFactor(
+    req.auth.userId,
+    req.valid.body.password,
+  );
 
   return res.status(200).json(setup);
 };
 
 export const twoFactorEnable = async (req, res) => {
-  const { user, recoveryCodes } = await authService.enableTwoFactor(
+  const { token, user, recoveryCodes } = await authService.enableTwoFactor(
     req.auth.userId,
     req.valid.body.code,
   );
 
-  return res.status(200).json({ user, recoveryCodes });
+  return res.status(200).json({ token, user, recoveryCodes });
 };
 
 export const twoFactorDisable = async (req, res) => {

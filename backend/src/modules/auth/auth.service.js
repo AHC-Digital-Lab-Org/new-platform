@@ -135,6 +135,15 @@ const verifySecondFactor = async (user, code) => {
   return count === 1 ? 'recovery' : null;
 };
 
+const assertPassword = async (user, password) => {
+  const passwordOk = user.passwordHash
+    ? await bcrypt.compare(password, user.passwordHash)
+    : false;
+  if (!passwordOk) {
+    throw new AppError(400, 'INVALID_PASSWORD', 'Contraseña incorrecta');
+  }
+};
+
 const assertReauthenticated = async (user, { password, code }) => {
   if (!user.twoFactorOn || !user.totpSecret) {
     throw new AppError(
@@ -144,12 +153,7 @@ const assertReauthenticated = async (user, { password, code }) => {
     );
   }
 
-  const passwordOk = user.passwordHash
-    ? await bcrypt.compare(password, user.passwordHash)
-    : false;
-  if (!passwordOk) {
-    throw new AppError(400, 'INVALID_PASSWORD', 'Contraseña incorrecta');
-  }
+  await assertPassword(user, password);
 
   if (!(await verifySecondFactor(user, code))) {
     throw new AppError(400, 'INVALID_TWO_FACTOR_CODE', 'Código incorrecto');
@@ -374,7 +378,7 @@ export const resendVerification = (email) => {
   });
 };
 
-export const setupTwoFactor = async (userId) => {
+export const setupTwoFactor = async (userId, password) => {
   const user = await findUserOrFail(userId);
 
   if (user.twoFactorOn) {
@@ -384,6 +388,8 @@ export const setupTwoFactor = async (userId) => {
       'El 2FA ya está activado',
     );
   }
+
+  await assertPassword(user, password);
 
   const secret = authenticator.generateSecret();
 
@@ -423,12 +429,17 @@ export const enableTwoFactor = async (userId, code) => {
   const [updated] = await prisma.$transaction([
     prisma.user.update({
       where: { id: userId },
-      data: { twoFactorOn: true },
+      // Revoca las sesiones abiertas sin segundo factor.
+      data: { twoFactorOn: true, tokenVersion: { increment: 1 } },
     }),
     ...ops,
   ]);
 
-  return { user: sanitizeUser(updated), recoveryCodes: codes };
+  return {
+    token: signToken(updated),
+    user: sanitizeUser(updated),
+    recoveryCodes: codes,
+  };
 };
 
 export const disableTwoFactor = async (userId, credentials) => {
