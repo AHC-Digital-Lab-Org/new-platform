@@ -74,6 +74,6 @@ Para comprobar la validación con el backend activo, envía un cuerpo con un rol
 ## Pendiente
 
 - Revisar con la AHC la exactitud y vigencia de los datos del prompt, incluidos teléfonos, correos y la referencia MITECO.
-- Añadir y ejecutar los casos de prueba manuales en [`casos-de-prueba.md`](./casos-de-prueba.md).
+- Ejecutar los casos de prueba manuales en [`casos-de-prueba.md`](./casos-de-prueba.md).
 - Probar una consulta real con una clave local, sin incluirla en commits ni logs.
 - RAG y fuentes reales, streaming, persistencia de conversaciones e idiomas adicionales quedan fuera de alcance.
