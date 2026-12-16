@@ -2,19 +2,19 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
 
 const {
-  findFirst,
   findUnique,
+  findReservation,
+  reserve,
   create,
-  update,
   hash,
   compare,
   sign,
   sendMail,
 } = vi.hoisted(() => ({
-  findFirst: vi.fn(),
   findUnique: vi.fn(),
+  findReservation: vi.fn(),
+  reserve: vi.fn(),
   create: vi.fn(),
-  update: vi.fn(),
   hash: vi.fn(),
   compare: vi.fn(),
   sign: vi.fn(),
@@ -22,7 +22,10 @@ const {
 }));
 
 vi.mock('#infrastructure/database/prisma.js', () => ({
-  prisma: { user: { findFirst, findUnique, create, update } },
+  prisma: {
+    user: { findUnique, create },
+    aliasReservation: { findUnique: findReservation, create: reserve },
+  },
 }));
 
 vi.mock('#infrastructure/mail/mailer.js', () => ({ sendMail }));
@@ -42,48 +45,40 @@ const validConsent = {
   comunicaciones: false,
 };
 
+const newUser = {
+  alias: 'usuario',
+  email: 'usuario@example.com',
+  password: 'password123',
+  consentimientos: validConsent,
+};
+
+// Simula las dos búsquedas del registro: por alias y por email.
+const withAccounts = ({ email: emailOwner, alias: aliasOwner } = {}) =>
+  findUnique.mockImplementation(async ({ where }) =>
+    (where.alias ? aliasOwner : emailOwner) ?? null,
+  );
+
+const existingAccount = { id: 'existing-user', email: 'usuario@example.com' };
+
 describe('Auth service — register', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    findFirst.mockResolvedValue(null);
+    withAccounts();
+    findReservation.mockResolvedValue(null);
     hash.mockResolvedValue('hashed-password');
+    create.mockResolvedValue({ id: 'user-1', email: 'usuario@example.com' });
   });
 
-  it('registra usuario correctamente', async () => {
-    create.mockResolvedValue({
-      id: 'user-1',
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      nombre: 'Usuario',
-      ciudad: 'Bogotá D.C.',
-      pais: 'Colombia',
-      passwordHash: 'hashed-password',
-      tipoUsuario: 'usuario_registrado',
-      estado: 'pendiente_verificacion',
-      emailVerificado: false,
-      totpSecret: null,
-      twoFactorOn: false,
-      consentimientos: {
-        ...validConsent,
-        fecha: '2026-01-01T00:00:00.000Z',
-        versionPolitica: 'v1',
-      },
-    });
-    const user = await register({
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      password: 'password123',
-      nombre: 'Usuario',
-      ciudad: 'Bogotá D.C.',
-      pais: 'Colombia',
-      consentimientos: validConsent,
-    });
+  it('crea la cuenta pendiente de verificación y no devuelve datos de ella', async () => {
+    await expect(
+      register({
+        ...newUser,
+        nombre: 'Usuario',
+        ciudad: 'Bogotá D.C.',
+        pais: 'Colombia',
+      }),
+    ).resolves.toBeUndefined();
 
-    expect(findFirst).toHaveBeenCalledWith({
-      where: {
-        OR: [{ email: 'usuario@example.com' }, { alias: 'usuario' }],
-      },
-    });
     expect(hash).toHaveBeenCalledWith('password123', 10);
     expect(create).toHaveBeenCalledWith({
       data: expect.objectContaining({
@@ -104,96 +99,52 @@ describe('Auth service — register', () => {
         estado: 'pendiente_verificacion',
       }),
     });
-    expect(user).not.toHaveProperty('passwordHash');
-    expect(user).not.toHaveProperty('totpSecret');
-    expect(user.alias).toBe('usuario');
+    expect(reserve).not.toHaveBeenCalled();
   });
 
-  it('rechaza email duplicado', async () => {
-    findFirst.mockResolvedValue({
-      id: 'existing-user',
-      email: 'usuario@example.com',
-      alias: 'otro-alias',
-    });
+  it('con un email ya registrado no crea nada, reserva el alias y avisa al titular', async () => {
+    withAccounts({ email: existingAccount });
 
-    await expect(
-      register({
-        alias: 'usuario',
-        email: 'usuario@example.com',
-        password: 'password123',
-        consentimientos: validConsent,
-      }),
-    ).rejects.toMatchObject({
-      status: 409,
-      code: 'USER_ALREADY_EXISTS',
-      message: 'El email ya está en uso',
-    });
+    await expect(register(newUser)).resolves.toBeUndefined();
 
-    expect(hash).not.toHaveBeenCalled();
+    expect(hash).toHaveBeenCalledWith('password123', 10);
     expect(create).not.toHaveBeenCalled();
+    expect(reserve).toHaveBeenCalledWith({ data: { alias: 'usuario' } });
+    const mail = sendMail.mock.calls[0][0];
+    expect(mail.to).toBe('usuario@example.com');
+    expect(mail.subject).toBe('Ya tienes una cuenta');
+    expect(mail.text).not.toContain('token=');
   });
 
-  it('rechaza alias duplicado', async () => {
-    findFirst.mockResolvedValue({
-      id: 'existing-user',
-      email: 'otro@example.com',
-      alias: 'usuario',
-    });
+  it('rechaza un alias de otra cuenta, sea cual sea el email', async () => {
+    for (const email of [undefined, existingAccount]) {
+      withAccounts({ email, alias: { id: 'other' } });
 
-    await expect(
-      register({
-        alias: 'usuario',
-        email: 'usuario@example.com',
-        password: 'password123',
-        consentimientos: validConsent,
-      }),
-    ).rejects.toMatchObject({
+      await expect(register(newUser)).rejects.toMatchObject({
+        status: 409,
+        code: 'USER_ALREADY_EXISTS',
+        message: 'El alias ya está en uso',
+      });
+    }
+
+    expect(create).not.toHaveBeenCalled();
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it('rechaza un alias reservado igual que uno con cuenta', async () => {
+    findReservation.mockResolvedValue({ alias: 'usuario' });
+
+    await expect(register(newUser)).rejects.toMatchObject({
       status: 409,
-      code: 'USER_ALREADY_EXISTS',
       message: 'El alias ya está en uso',
     });
-
-    expect(hash).not.toHaveBeenCalled();
     expect(create).not.toHaveBeenCalled();
-  });
-
-  it('nunca devuelve passwordHash ni totpSecret', async () => {
-    create.mockResolvedValue({
-      id: 'user-1',
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      passwordHash: 'hashed-password',
-      totpSecret: 'secret',
-      consentimientos: validConsent,
-    });
-    const user = await register({
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      password: 'password123',
-      consentimientos: validConsent,
-    });
-
-    expect(user).not.toHaveProperty('passwordHash');
-    expect(user).not.toHaveProperty('totpSecret');
   });
 
   it('guarda solo el hash del token y envía el correo de verificación', async () => {
-    create.mockResolvedValue({
-      id: 'user-1',
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      consentimientos: {},
-    });
+    await register(newUser);
 
-    await register({
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      password: 'password123',
-      consentimientos: validConsent,
-    });
-
-    const { where, data } = update.mock.calls[0][0];
-    expect(where).toEqual({ id: 'user-1' });
+    const { data } = create.mock.calls[0][0];
     expect(data.emailVerificationTokenHash).toMatch(/^[a-f0-9]{64}$/);
     expect(data.emailVerificationExpires).toBeInstanceOf(Date);
 
@@ -204,22 +155,9 @@ describe('Auth service — register', () => {
   });
 
   it('no falla el registro si el correo no se puede enviar', async () => {
-    create.mockResolvedValue({
-      id: 'user-1',
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      consentimientos: {},
-    });
     sendMail.mockRejectedValueOnce(new Error('SMTP caído'));
 
-    await expect(
-      register({
-        alias: 'usuario',
-        email: 'usuario@example.com',
-        password: 'password123',
-        consentimientos: validConsent,
-      }),
-    ).resolves.toHaveProperty('id', 'user-1');
+    await expect(register(newUser)).resolves.toBeUndefined();
   });
 });
 
@@ -233,8 +171,10 @@ describe('Auth endpoint — register', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    findFirst.mockResolvedValue(null);
+    withAccounts();
+    findReservation.mockResolvedValue(null);
     hash.mockResolvedValue('hashed-password');
+    create.mockResolvedValue({ id: 'user-1', email: 'usuario@example.com' });
   });
 
   it('lista países y devuelve ciudades filtradas por país y búsqueda', async () => {
@@ -255,65 +195,19 @@ describe('Auth endpoint — register', () => {
     expect(citiesResponse.body.cities.length).toBeLessThanOrEqual(25);
   });
 
-  it('registra usuario correctamente y responde 201', async () => {
-    create.mockResolvedValue({
-      id: 'user-1',
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      nombre: 'Usuario',
-      ciudad: 'Bogotá D.C.',
-      pais: 'Colombia',
-      passwordHash: 'hashed-password',
-      tipoUsuario: 'usuario_registrado',
-      estado: 'pendiente_verificacion',
-      emailVerificado: false,
-      totpSecret: null,
-      twoFactorOn: false,
-      consentimientos: {
-        ...validConsent,
-        fecha: '2026-01-01T00:00:00.000Z',
-        versionPolitica: 'v1',
-      },
-    });
-    const response = await request(app)
-      .post('/api/auth/register')
-      .send({
-        alias: 'usuario',
-        email: 'usuario@example.com',
-        password: 'password123',
-        nombre: 'Usuario',
-        ciudad: 'Bogotá D.C.',
-        pais: 'Colombia',
-        consentimientos: validConsent,
-      });
+  it('responde igual exista o no una cuenta con ese email', async () => {
+    const send = () => request(app).post('/api/auth/register').send(newUser);
 
-    expect(response.status).toBe(201);
-    expect(response.body.user).toEqual({
-      id: 'user-1',
-      alias: 'usuario',
-      email: 'usuario@example.com',
-      nombre: 'Usuario',
-      ciudad: 'Bogotá D.C.',
-      pais: 'Colombia',
-      tipoUsuario: 'usuario_registrado',
-      estado: 'pendiente_verificacion',
-      emailVerificado: false,
-      twoFactorOn: false,
-      consentimientos: {
-        ...validConsent,
-        fecha: '2026-01-01T00:00:00.000Z',
-        versionPolitica: 'v1',
-      },
-    });
-    expect(response.body.user).not.toHaveProperty('passwordHash');
-    expect(response.body.user).not.toHaveProperty('totpSecret');
-    expect(findFirst).toHaveBeenCalledWith({
-      where: {
-        OR: [{ email: 'usuario@example.com' }, { alias: 'usuario' }],
-      },
-    });
-    expect(hash).toHaveBeenCalledWith('password123', 10);
-    expect(create).toHaveBeenCalled();
+    const fresh = await send();
+    withAccounts({ email: existingAccount });
+    const repeated = await send();
+
+    expect(fresh.status).toBe(201);
+    expect(repeated.status).toBe(fresh.status);
+    expect(repeated.body).toEqual(fresh.body);
+    expect(Object.keys(fresh.body)).toEqual(['message']);
+    expect(fresh.headers['cache-control']).toBe('no-store');
+    expect(create).toHaveBeenCalledTimes(1);
   });
 
   it('rechaza datos inválidos con 400', async () => {
@@ -329,7 +223,7 @@ describe('Auth endpoint — register', () => {
     expect(response.status).toBe(400);
     expect(response.body.error.code).toBe('VALIDATION_ERROR');
     expect(response.body.error.details).toBeDefined();
-    expect(findFirst).not.toHaveBeenCalled();
+    expect(findUnique).not.toHaveBeenCalled();
     expect(hash).not.toHaveBeenCalled();
     expect(create).not.toHaveBeenCalled();
   });
@@ -352,7 +246,7 @@ describe('Auth endpoint — register', () => {
       expect(response.body.error.code).toBe('VALIDATION_ERROR');
     }
 
-    expect(findFirst).not.toHaveBeenCalled();
+    expect(findUnique).not.toHaveBeenCalled();
   });
 
   it('rechaza alias con vulgaridades antes de crear la cuenta', async () => {
@@ -367,7 +261,7 @@ describe('Auth endpoint — register', () => {
 
     expect(response.status).toBe(400);
     expect(response.body.error.code).toBe('VALIDATION_ERROR');
-    expect(findFirst).not.toHaveBeenCalled();
+    expect(findUnique).not.toHaveBeenCalled();
     expect(hash).not.toHaveBeenCalled();
     expect(create).not.toHaveBeenCalled();
   });
@@ -386,49 +280,34 @@ describe('Auth endpoint — register', () => {
 
     expect(response.status).toBe(400);
     expect(response.body.error.code).toBe('VALIDATION_ERROR');
-    expect(findFirst).not.toHaveBeenCalled();
+    expect(findUnique).not.toHaveBeenCalled();
     expect(create).not.toHaveBeenCalled();
   });
 
-  it('rechaza email duplicado con 409', async () => {
-    findFirst.mockResolvedValue({
-      id: 'existing-user',
-      email: 'usuario@example.com',
-      alias: 'otro-alias',
-    });
-    const response = await request(app)
-      .post('/api/auth/register')
-      .send({
-        alias: 'usuario',
-        email: 'usuario@example.com',
-        password: 'password123',
-        consentimientos: validConsent,
-      });
-
-    expect(response.status).toBe(409);
-    expect(response.body.error.code).toBe('USER_ALREADY_EXISTS');
-    expect(response.body.error.message).toBe('El email ya está en uso');
-    expect(hash).not.toHaveBeenCalled();
-    expect(create).not.toHaveBeenCalled();
-  });
-
-  it('devuelve 409 si hay una carrera de unicidad en la base de datos', async () => {
+  it('ante una carrera sobre el alias responde 409 de alias', async () => {
     create.mockRejectedValue({ code: 'P2002' });
 
     const response = await request(app)
       .post('/api/auth/register')
-      .send({
-        alias: 'usuario',
-        email: 'usuario@example.com',
-        password: 'password123',
-        consentimientos: validConsent,
-      });
+      .send(newUser);
 
     expect(response.status).toBe(409);
-    expect(response.body.error).toEqual({
-      code: 'CONFLICT',
-      message: 'El recurso ya existe',
-    });
+    expect(response.body.error.message).toBe('El alias ya está en uso');
+  });
+
+  it('ante una carrera sobre el email responde como un registro normal', async () => {
+    let emailLookups = 0;
+    findUnique.mockImplementation(async ({ where }) =>
+      where.email && emailLookups++ > 0 ? existingAccount : null,
+    );
+    create.mockRejectedValue({ code: 'P2002' });
+
+    const response = await request(app)
+      .post('/api/auth/register')
+      .send(newUser);
+
+    expect(response.status).toBe(201);
+    expect(reserve).toHaveBeenCalled();
   });
 });
 
@@ -511,12 +390,20 @@ describe('Auth service — login', () => {
     expect(sign).not.toHaveBeenCalled();
   });
 
-  it('rechaza si el email no está verificado', async () => {
-    findUnique.mockResolvedValue({ ...storedUser, emailVerificado: false });
+  it('un email sin verificar responde igual que unas credenciales erróneas', async () => {
+    findUnique.mockResolvedValue({
+      ...storedUser,
+      emailVerificado: false,
+      estado: 'pendiente_verificacion',
+    });
 
     await expect(
       login({ email: 'usuario@example.com', password: 'password123' }),
-    ).rejects.toMatchObject({ status: 403, code: 'EMAIL_NOT_VERIFIED' });
+    ).rejects.toMatchObject({
+      status: 401,
+      code: 'INVALID_CREDENTIALS',
+      message: 'Email o contraseña incorrectos',
+    });
 
     expect(sign).not.toHaveBeenCalled();
   });

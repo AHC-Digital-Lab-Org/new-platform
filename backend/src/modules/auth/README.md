@@ -40,10 +40,10 @@ sequenceDiagram
     F->>R: POST /api/auth/register
     R->>R: Rate-limit por IP/email y validación Zod estricta
     R->>S: Datos validados (sin fecha del cliente)
-    S->>DB: Busca duplicados, hashea contraseña y crea usuario pendiente
-    S->>DB: Guarda hash y vencimiento del token de verificación
-    S-->>F: 201 usuario saneado
-    S-)M: Envía enlace de verificación en segundo plano
+    S->>DB: Comprueba el alias, hashea contraseña y busca el email
+    S->>DB: Si es nuevo, crea usuario pendiente (hash del token); si no, reserva el alias
+    S-->>F: 201 con mensaje genérico (igual en ambos casos)
+    S-)M: Envía en segundo plano el enlace de verificación o el aviso de cuenta existente
     U->>F: Abre el enlace recibido
     F->>R: POST /api/auth/verify-email
     R->>S: Token de un solo uso
@@ -69,12 +69,13 @@ sequenceDiagram
 ### Estado y sesión
 
 1. El registro crea la cuenta con `estado: "pendiente_verificacion"` y
-   `emailVerificado: false`. Las credenciales duplicadas se comprueban antes
-   de crearla y las carreras de unicidad de Prisma (`P2002`) se responden con
-   `409 CONFLICT`.
+   `emailVerificado: false`. El registro no revela si un email ya tiene cuenta:
+   responde igual, avisa al titular por correo y reserva el alias pedido
+   (`auth_alias_reservations`). Solo un alias ocupado responde `409`.
 2. La verificación busca el hash SHA-256 del token, comprueba su vencimiento
    (24 horas) y marca la cuenta como `activo`.
 3. El login requiere contraseña válida, email verificado y estado `activo`.
+   Sin verificar responde lo mismo que unas credenciales incorrectas.
    Si el usuario no existe, también se ejecuta `bcrypt.compare` con un hash
    dummy para reducir la diferencia de tiempo observable.
 4. El JWT de sesión contiene `sub`, rol (`tipo`) y versión de sesión (`v`).
@@ -201,9 +202,11 @@ Los límites siguientes usan el store en memoria predeterminado de
 
 | Operación | Límite |
 | --- | --- |
+| Toda la API | 600 por minuto por IP |
 | Registro | 5 por hora por IP y 5 por hora por email |
+| Verificación de email (token) | 10 por 15 minutos por IP; los éxitos no consumen el límite |
 | Login | 10 por 15 minutos por IP+email y 10 por 15 minutos por email; los éxitos no consumen el límite |
-| Verificación / recuperación de contraseña | 5 por hora por IP y por email |
+| Reenvío de verificación / recuperación de contraseña | 5 por hora por IP y por email |
 | Login 2FA | 20 por 15 minutos por IP y 5 por 15 minutos por usuario, aunque solicite tokens 2FA nuevos |
 | Administración 2FA (`setup`, `enable`, `disable`, `recovery-codes`) | 5 intentos fallidos por 15 minutos por usuario, contador común |
 | Restablecimiento de contraseña | 10 por 15 minutos por IP; los éxitos no consumen el límite |
@@ -257,7 +260,7 @@ arranque local](../../../../README.md#mariadb-local-en-docker) para configurar
 
 | Área | Qué comprueban los tests | Comportamiento que se rechaza |
 | --- | --- | --- |
-| Registro y validación | Campos, consentimientos estrictos, email normalizado, límites de contraseña y conflictos de unicidad | Crear cuentas con datos inválidos o consentimiento incompleto; responder 500 ante email/alias duplicado o carrera `P2002` |
+| Registro y validación | Campos, consentimientos estrictos, email normalizado, límites de contraseña, conflictos de alias y registro no enumerativo | Crear cuentas con datos inválidos o consentimiento incompleto; responder 500 ante email/alias duplicado o carrera `P2002` |
 | Inyección en entradas | Un email con texto similar a una inyección SQL, como `' OR '1'='1`, no pasa el esquema | Tratar datos del usuario como una consulta SQL ejecutable |
 | Login y sesión | Contraseña incorrecta o cuenta inactiva, firma/expiración JWT y versión de sesión | Autenticar sin credenciales válidas, aceptar cuenta suspendida o devolver hashes/secretos |
 | Correo y tokens | Verificación/reset con token válido, desconocido, vencido o ya usado; respuesta no enumerativa | Reutilizar tokens o revelar si un email existe mediante el resultado HTTP |

@@ -146,7 +146,7 @@ export default function LoginPage() {
           }}
         />
         <FormError message={authErrorMessage(error, language)} />
-        {error?.code === 'EMAIL_NOT_VERIFIED' && (
+        {error?.code === 'INVALID_CREDENTIALS' && (
           <p className="text-sm">
             <Link
               to="/resend-verification"

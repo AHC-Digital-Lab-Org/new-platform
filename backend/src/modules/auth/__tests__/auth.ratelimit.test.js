@@ -5,9 +5,9 @@ import { env } from '#infrastructure/config/env.js';
 
 process.env.RATE_LIMIT_IN_TEST = 'true';
 
-const { findUnique, findFirst, compare, checkDelta, userUpdateMany } = vi.hoisted(() => ({
+const { findUnique, findReservation, compare, checkDelta, userUpdateMany } = vi.hoisted(() => ({
   findUnique: vi.fn(),
-  findFirst: vi.fn(),
+  findReservation: vi.fn(),
   compare: vi.fn(),
   checkDelta: vi.fn(),
   userUpdateMany: vi.fn(),
@@ -17,11 +17,11 @@ vi.mock('#infrastructure/database/prisma.js', () => ({
   prisma: {
     user: {
       findUnique,
-      findFirst,
       create: vi.fn(),
       update: vi.fn(),
       updateMany: userUpdateMany,
     },
+    aliasReservation: { findUnique: findReservation },
   },
 }));
 
@@ -124,7 +124,7 @@ describe('Auth — rate limiting', () => {
   });
 
   it('register: bloquea con 429 tras 5 peticiones', async () => {
-    findFirst.mockResolvedValue({ id: 'x', email, alias: 'otro' });
+    findReservation.mockResolvedValue({ alias: 'usuario' });
     const body = {
       alias: 'usuario',
       email,
@@ -145,15 +145,11 @@ describe('Auth — rate limiting', () => {
 
     expect(blocked.status).toBe(429);
     expect(blocked.body.error.code).toBe('TOO_MANY_REQUESTS');
-    expect(findFirst).toHaveBeenCalledTimes(5);
+    expect(findReservation).toHaveBeenCalledTimes(5);
   });
 
   it('register: limita el email incluso desde distintas IP', async () => {
-    findFirst.mockResolvedValue({
-      id: 'x',
-      email: 'objetivo@example.com',
-      alias: 'otro',
-    });
+    findReservation.mockResolvedValue({ alias: 'usuario' });
     const body = {
       alias: 'usuario',
       email: 'objetivo@example.com',
@@ -179,7 +175,7 @@ describe('Auth — rate limiting', () => {
       .send(body);
 
     expect(blocked.status).toBe(429);
-    expect(findFirst).toHaveBeenCalledTimes(5);
+    expect(findReservation).toHaveBeenCalledTimes(5);
   });
 
   it('resend-verification: bloquea con 429 tras 5 peticiones', async () => {
@@ -322,4 +318,31 @@ describe('Auth — rate limiting', () => {
     expect(blocked.status).toBe(429);
     expect(compare).toHaveBeenCalledTimes(5);
   });
+
+  it('verify-email: bloquea tras 10 tokens inválidos', async () => {
+    findUnique.mockResolvedValue(null);
+    const send = () =>
+      request(app)
+        .post('/api/auth/verify-email')
+        .set('X-Forwarded-For', '198.51.100.120')
+        .send({ token: 'no-existe' });
+
+    for (let i = 0; i < 10; i++) {
+      expect((await send()).status).toBe(400);
+    }
+
+    expect((await send()).status).toBe(429);
+    expect(findUnique).toHaveBeenCalledTimes(10);
+  });
+
+  it('toda la API tiene un límite general por IP', async () => {
+    const send = () =>
+      request(app).get('/api/health').set('X-Forwarded-For', '198.51.100.200');
+
+    for (let i = 0; i < 600; i++) {
+      expect((await send()).status).toBe(200);
+    }
+
+    expect((await send()).status).toBe(429);
+  }, 30_000);
 });

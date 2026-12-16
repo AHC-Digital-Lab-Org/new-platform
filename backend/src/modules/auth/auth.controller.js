@@ -10,9 +10,11 @@ export const locationsCities = (req, res) =>
     .json({ cities: searchCities(req.valid.query.country, req.valid.query.q) });
 
 export const register = async (req, res) => {
-  const user = await authService.register(req.valid.body);
+  await authService.register(req.valid.body);
 
-  return res.status(201).json({ user });
+  return res.status(201).json({
+    message: 'Revisa tu correo para continuar con el registro',
+  });
 };
 
 export const login = async (req, res) => {

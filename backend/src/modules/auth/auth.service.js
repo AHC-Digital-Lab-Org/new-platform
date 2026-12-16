@@ -10,6 +10,7 @@ import { sendMail } from '#infrastructure/mail/mailer.js';
 import { decryptSecret, encryptSecret } from '#shared/crypto/secret-box.js';
 import { AppError } from '#shared/errors/index.js';
 import {
+  buildAccountExistsMail,
   buildPasswordChangedMail,
   buildPasswordResetMail,
   buildVerificationMail,
@@ -192,6 +193,50 @@ const sendVerification = async (user) => {
   sendMailInBackground(user, buildVerificationMail(token), 'enviar la verificación');
 };
 
+const aliasInUse = () =>
+  new AppError(409, 'USER_ALREADY_EXISTS', 'El alias ya está en uso');
+
+const findAccountByEmail = (email) =>
+  prisma.user.findUnique({
+    where: { email },
+    select: { id: true, email: true },
+  });
+
+const isAliasTaken = async (alias) => {
+  const [user, reservation] = await Promise.all([
+    prisma.user.findUnique({ where: { alias }, select: { id: true } }),
+    prisma.aliasReservation.findUnique({ where: { alias } }),
+  ]);
+  return Boolean(user || reservation);
+};
+
+// El alias queda ocupado igual que con una cuenta nueva: si quedara libre, un
+// segundo intento con ese alias revelaría que el email ya estaba registrado.
+const reserveAlias = async (alias) => {
+  try {
+    await prisma.aliasReservation.create({ data: { alias } });
+  } catch (err) {
+    if (err.code === 'P2002') throw aliasInUse();
+    throw err;
+  }
+};
+
+const createPendingAccount = async (data) => {
+  const token = crypto.randomBytes(32).toString('hex');
+  const user = await prisma.user.create({
+    data: {
+      ...data,
+      tipoUsuario: 'usuario_registrado',
+      estado: 'pendiente_verificacion',
+      emailVerificationTokenHash: hashToken(token),
+      emailVerificationExpires: new Date(Date.now() + VERIFICATION_TTL_MS),
+    },
+  });
+
+  sendMailInBackground(user, buildVerificationMail(token), 'enviar la verificación');
+};
+
+// El resultado no distingue si el email ya tenía cuenta (registro no enumerativo).
 export const register = async ({
   alias,
   email,
@@ -201,47 +246,44 @@ export const register = async ({
   pais,
   consentimientos,
 }) => {
-  const existing = await prisma.user.findFirst({
-    where: {
-      OR: [{ email }, { alias }],
-    },
-  });
+  if (await isAliasTaken(alias)) throw aliasInUse();
 
-  if (existing) {
-    const field = existing.email === email ? 'email' : 'alias';
+  // Se calcula siempre para que ambos casos tarden lo mismo.
+  const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+  let account = await findAccountByEmail(email);
 
-    throw new AppError(
-      409,
-      'USER_ALREADY_EXISTS',
-      `El ${field} ya está en uso`,
-    );
+  if (!account) {
+    try {
+      await createPendingAccount({
+        alias,
+        email,
+        passwordHash,
+        nombre,
+        ciudad,
+        pais: pais || undefined,
+        consentimientos: {
+          terminos: true,
+          privacidad: true,
+          comunicaciones: consentimientos.comunicaciones ?? false,
+          fecha: new Date().toISOString(),
+          versionPolitica: env.consentPolicyVersion,
+        },
+      });
+      return;
+    } catch (err) {
+      if (err.code !== 'P2002') throw err;
+      // Carrera de unicidad: hay que saber qué campo chocó.
+      account = await findAccountByEmail(email);
+      if (!account) throw aliasInUse();
+    }
   }
 
-  const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-
-  const user = await prisma.user.create({
-    data: {
-      alias,
-      email,
-      passwordHash,
-      nombre,
-      ciudad,
-      pais: pais || undefined,
-      consentimientos: {
-        terminos: true,
-        privacidad: true,
-        comunicaciones: consentimientos.comunicaciones ?? false,
-        fecha: new Date().toISOString(),
-        versionPolitica: env.consentPolicyVersion,
-      },
-      tipoUsuario: 'usuario_registrado',
-      estado: 'pendiente_verificacion',
-    },
-  });
-
-  await sendVerification(user);
-
-  return sanitizeUser(user);
+  await reserveAlias(alias);
+  sendMailInBackground(
+    account,
+    buildAccountExistsMail(),
+    'enviar el aviso de registro repetido',
+  );
 };
 
 export const login = async ({ email, password }) => {
@@ -253,14 +295,10 @@ export const login = async ({ email, password }) => {
     password,
     user?.passwordHash ?? DUMMY_PASSWORD_HASH,
   );
-  if (!user || !user.passwordHash || !ok) throw invalid();
-
-  if (!user.emailVerificado) {
-    throw new AppError(
-      403,
-      'EMAIL_NOT_VERIFIED',
-      'Debes verificar tu email antes de iniciar sesión',
-    );
+  // Una cuenta sin verificar responde igual que unas credenciales erróneas: si no,
+  // bastaría registrarse con un email ajeno y probar el login para saber si existía.
+  if (!user || !user.passwordHash || !ok || !user.emailVerificado) {
+    throw invalid();
   }
 
   if (user.estado !== 'activo') {

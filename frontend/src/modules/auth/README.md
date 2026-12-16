@@ -33,7 +33,7 @@ flowchart TD
     B -- No --> A
     B -- Sí --> C[POST /auth/register]
     C --> D{Cuenta creada}
-    D -- Error 409 o validación --> A
+    D -- Alias en uso o validación --> A
     D -- Sí --> E[Mostrar confirmación y revisar email]
     E --> F[Abre enlace de verificación]
     F --> G[POST /auth/verify-email]
@@ -141,7 +141,7 @@ el cliente común.
 
 Los límites del backend también pueden responder `429`. El cliente lee
 `Retry-After`, y `errors.js` presenta el tiempo de espera al usuario. Los
-errores relevantes incluyen `INVALID_CREDENTIALS`, `EMAIL_NOT_VERIFIED`,
+errores relevantes incluyen `INVALID_CREDENTIALS` (también para emails sin verificar),
 `USER_ALREADY_EXISTS`, `INVALID_TWO_FACTOR_CODE`, `INVALID_TWO_FACTOR_TOKEN`,
 `ACCOUNT_INACTIVE`, `TOKEN_EXPIRED` y `SESSION_REVOKED`.
 
