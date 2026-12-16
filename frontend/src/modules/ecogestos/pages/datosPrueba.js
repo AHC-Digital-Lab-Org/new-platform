@@ -15,6 +15,14 @@ export const gesto = {
   evidencia: 'Captura de la ruta',
   fuente: 'estimación AHC',
   icono: 'route',
+  etiquetas: {
+    categoria: 'Movilidad y transporte',
+    subcategoria: 'Organización',
+    dificultad: 'muy fácil',
+    coste: 'sin coste',
+    periodo: 'anual',
+    perfiles: ['ciudadano', 'familia'],
+  },
 };
 
 export const planCon = (estado) => ({

@@ -26,7 +26,7 @@ const mostrar = (ruta = '/ecogestos') =>
 
 beforeEach(() => {
   useAuth.mockReturnValue({ status: 'anonymous' });
-  getCategorias.mockResolvedValue({ items: [{ nombre: 'Agua', total: 5 }] });
+  getCategorias.mockResolvedValue({ items: [{ nombre: 'Agua', etiqueta: 'Agua', total: 5 }] });
   getGestos.mockResolvedValue(pagina([gesto]));
   getPlan.mockResolvedValue({ items: [] });
 });

@@ -42,7 +42,7 @@ export function usePlanGestos() {
       marcar(codigo);
     } catch (fallo) {
       if (fallo.status === 409) marcar(codigo);
-      else setError({ codigo, message: fallo.message });
+      else setError({ codigo, message: fallo.message, status: fallo.status, code: fallo.code });
     } finally {
       setEnviando(null);
     }
