@@ -49,10 +49,10 @@ function ResultadoApartado({ modulo, nota }) {
       {error ? (
         <p role="alert" className="mt-4 rounded-xl bg-(--c-alerta)/8 p-3 text-sm text-(--c-alerta)">
           {error.status === 400
-            ? 'Con estos datos no se puede calcular. Revisa los campos marcados en rojo o vacíos.'
+            ? 'Así no podemos calcularlo. Revisa los campos en rojo.'
             : error.status === 429
-              ? 'Demasiados cálculos seguidos. Espera un minuto y cambia cualquier dato para recalcular.'
-              : 'No hay conexión con el servidor de cálculo. Se volverá a intentar al cambiar cualquier dato.'}
+              ? 'Vas muy rápido. Espera un minuto y cambia cualquier dato para volver a calcular.'
+              : 'Ahora mismo no podemos calcular. Lo intentaremos otra vez cuando cambies un dato.'}
         </p>
       ) : resultado?.partidas?.length > 0 ? (
         <ul className="mt-5 grid gap-2 text-sm">

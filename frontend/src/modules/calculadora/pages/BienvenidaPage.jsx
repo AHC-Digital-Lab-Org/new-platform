@@ -7,10 +7,10 @@ import { botonPrincipal, botonSecundario } from '../components/Paso.jsx';
 import { useRutasPasos } from '../components/StepProgress.jsx';
 
 const QUE_NECESITAS = [
-  { paso: 'vivienda', titulo: 'Tu casa', texto: 'Los kWh de luz y el gas o gasóleo del último año. Están en tus facturas.' },
-  { paso: 'transporte', titulo: 'Cómo te mueves', texto: 'Los kilómetros que haces a la semana en coche, moto, bus, metro o tren.' },
-  { paso: 'vuelos', titulo: 'Tus vuelos', texto: 'Los viajes en avión del último año: origen, destino y cuántas veces.' },
-  { paso: 'productos', titulo: 'Lo que consumes', texto: 'Cuánto gastas más o menos en comida, ropa, ocio y aparatos.' },
+  { paso: 'vivienda', titulo: 'Tu casa', texto: 'Tus facturas de luz y gas del último año.' },
+  { paso: 'transporte', titulo: 'Cómo te mueves', texto: 'Cuántos kilómetros haces más o menos a la semana.' },
+  { paso: 'vuelos', titulo: 'Tus vuelos', texto: 'Adónde volaste el último año y cuántas veces.' },
+  { paso: 'productos', titulo: 'Lo que consumes', texto: 'Lo que sueles gastar en comida, ropa y ocio.' },
 ];
 
 export default function BienvenidaPage() {
@@ -27,22 +27,22 @@ export default function BienvenidaPage() {
             ¿Cuánto pesa tu día a día en el planeta?
           </h1>
           <p className="mt-5 max-w-prose text-lg text-(--c-tinta-suave)">
-            Calcula tu huella de carbono personal en cinco pasos y descubre los pequeños gestos que más la reducen.
-            Usamos la metodología y los factores de emisión de la Asociación Huella de Carbono.
+            Responde unas preguntas sobre tu casa, cómo te mueves y lo que compras. En unos minutos sabrás cuánto CO₂ generas al año
+            y qué pequeños cambios lo reducen más.
           </p>
 
           <div className="mt-8 flex flex-wrap items-end gap-4">
             {catalogo.data ? (
               <Selector
                 etiqueta="País en el que vives"
-                ayuda="Ajusta la electricidad a su mix y te compara con su media."
+                ayuda="Así usamos la electricidad de tu país y te comparamos con su media."
                 valor={formulario.general.pais}
                 opciones={catalogo.data.paises.map(({ id, nombre }) => ({ id, etiqueta: nombre }))}
                 onCambio={(pais) => actualizar('general', { pais })}
               />
             ) : (
               <p className="text-sm text-(--c-tinta-suave)" role="status">
-                {catalogo.error ? 'No se ha podido conectar con el servidor de cálculo. Recarga la página en unos segundos.' : 'Preparando la calculadora…'}
+                {catalogo.error ? 'No hemos podido cargar la calculadora. Recarga la página en unos segundos.' : 'Preparando la calculadora…'}
               </p>
             )}
           </div>
@@ -56,7 +56,7 @@ export default function BienvenidaPage() {
             )}
           </div>
           <p className="mt-4 text-sm text-(--c-tinta-suave)">
-            Tus respuestas solo se guardan en esta pestaña del navegador y se borran al cerrarla.
+            Tus respuestas no salen de este navegador y se borran al cerrar la pestaña.
           </p>
         </div>
         <div className="h-56 bg-(--c-cielo) lg:h-full">
@@ -65,8 +65,8 @@ export default function BienvenidaPage() {
       </div>
 
       <section className="mt-12" aria-labelledby="que-necesitas">
-        <h2 id="que-necesitas" className="titular text-2xl font-semibold">Ten a mano, si puedes</h2>
-        <p className="mt-1 text-(--c-tinta-suave)">Si no tienes un dato exacto, una estimación sirve: cada paso te ayuda a calcularla.</p>
+        <h2 id="que-necesitas" className="titular text-2xl font-semibold">Te ayudará tener a mano</h2>
+        <p className="mt-1 text-(--c-tinta-suave)">Si no sabes algún dato, pon un cálculo aproximado. En cada paso te damos pistas.</p>
         <ol className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {QUE_NECESITAS.map(({ paso, titulo, texto }) => (
             <li key={paso} className="flex gap-4">

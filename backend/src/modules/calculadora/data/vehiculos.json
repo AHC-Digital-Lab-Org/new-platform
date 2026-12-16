@@ -9,7 +9,7 @@
     "energias": [
       { "id": "gasolina", "etiqueta": "Gasolina", "tipo": "liquido", "factor": "gasolina", "unidad": "L/100 km", "consumo_orientativo": 6.5, "consumo_maximo": 35 },
       { "id": "diesel", "etiqueta": "Diésel", "tipo": "liquido", "factor": "diesel", "unidad": "L/100 km", "consumo_orientativo": 5.5, "consumo_maximo": 35 },
-      { "id": "glp", "etiqueta": "GLP (autogás)", "tipo": "liquido", "factor": "glp", "unidad": "L/100 km", "consumo_orientativo": 8, "consumo_maximo": 45 },
+      { "id": "glp", "etiqueta": "GLP o autogás", "tipo": "liquido", "factor": "glp", "unidad": "L/100 km", "consumo_orientativo": 8, "consumo_maximo": 45 },
       { "id": "hibrido_gasolina", "etiqueta": "Híbrido gasolina", "tipo": "liquido", "factor": "gasolina", "unidad": "L/100 km", "consumo_orientativo": 4.8, "consumo_maximo": 35 },
       { "id": "hibrido_diesel", "etiqueta": "Híbrido diésel", "tipo": "liquido", "factor": "diesel", "unidad": "L/100 km", "consumo_orientativo": 4.5, "consumo_maximo": 35 },
       { "id": "electrico", "etiqueta": "Eléctrico", "tipo": "electrico", "factor": "electricidad_coche", "unidad": "kWh/100 km", "consumo_orientativo": 17, "consumo_maximo": 60 },
@@ -22,9 +22,9 @@
   },
   "motos": {
     "tipos": [
-      { "id": "moto_pequena", "etiqueta": "Pequeña, ciclomotor o escúter (hasta 125 cc)" },
-      { "id": "moto_mediana", "etiqueta": "Mediana (de 125 a 500 cc)" },
-      { "id": "moto_grande", "etiqueta": "Grande (más de 500 cc)" }
+      { "id": "moto_pequena", "etiqueta": "Pequeña, hasta 125 cc", "etiquetaCorta": "pequeña" },
+      { "id": "moto_mediana", "etiqueta": "Mediana, de 125 a 500 cc", "etiquetaCorta": "mediana" },
+      { "id": "moto_grande", "etiqueta": "Grande, más de 500 cc", "etiquetaCorta": "grande" }
     ]
   }
 }
