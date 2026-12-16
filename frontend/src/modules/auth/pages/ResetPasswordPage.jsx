@@ -11,8 +11,10 @@ import {
   MIN_PASSWORD,
   passwordByteLength,
 } from '../validation.js';
+import { useAuthLocale } from '../locale.js';
 
 export default function ResetPasswordPage() {
+  const { language, t } = useAuthLocale();
   const [searchParams, setSearchParams] = useSearchParams();
   const [token] = useState(() => searchParams.get('token'));
   const { isAuthenticated, logout } = useAuth();
@@ -46,12 +48,12 @@ export default function ResetPasswordPage() {
 
     const errors = {};
     if (form.password.length < MIN_PASSWORD) {
-      errors.password = `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`;
+      errors.password = t('La contraseña debe tener al menos {count} caracteres.', { count: String(MIN_PASSWORD) });
     } else if (passwordByteLength(form.password) > MAX_PASSWORD_BYTES) {
-      errors.password = 'La contraseña no puede superar 72 bytes.';
+      errors.password = t('La contraseña no puede superar 72 bytes.');
     }
     if (form.confirm !== form.password) {
-      errors.confirm = 'Las contraseñas no coinciden.';
+      errors.confirm = t('Las contraseñas no coinciden.');
     }
     setFieldErrors(errors);
     const firstError = Object.keys(errors)[0];
@@ -72,17 +74,16 @@ export default function ResetPasswordPage() {
     return (
       <section className="mx-auto max-w-md rounded-lg border bg-white p-6 shadow-sm">
         <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold outline-none">
-          Contraseña actualizada
+          {t('Contraseña actualizada')}
         </h1>
         <p role="status" className="mt-3 text-slate-600">
-          Ya puedes iniciar sesión con tu nueva contraseña. Por seguridad, se han
-          cerrado todas tus sesiones abiertas.
+          {t('Ya puedes iniciar sesión con tu nueva contraseña. Por seguridad, se han cerrado todas tus sesiones abiertas.')}
         </p>
         <Link
           to="/login"
           className="mt-4 inline-block rounded-md bg-emerald-700 px-4 py-2 font-medium text-white"
         >
-          Iniciar sesión
+          {t('Iniciar sesión')}
         </Link>
       </section>
     );
@@ -91,16 +92,15 @@ export default function ResetPasswordPage() {
   if (!token) {
     return (
       <section className="mx-auto max-w-md rounded-lg border bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-bold">Enlace incompleto</h1>
+        <h1 className="text-2xl font-bold">{t('Enlace incompleto')}</h1>
         <p className="mt-3 text-slate-600">
-          Al enlace le falta el código de recuperación. Abre el enlace completo
-          del correo o solicita uno nuevo.
+          {t('Al enlace le falta el código de recuperación. Abre el enlace completo del correo o solicita uno nuevo.')}
         </p>
         <Link
           to="/forgot-password"
           className="mt-4 inline-block text-emerald-700 underline"
         >
-          Solicitar un enlace nuevo
+          {t('Solicitar un enlace nuevo')}
         </Link>
       </section>
     );
@@ -108,20 +108,20 @@ export default function ResetPasswordPage() {
 
   return (
     <section className="mx-auto max-w-md">
-      <h1 className="text-2xl font-bold">Elige una contraseña nueva</h1>
+      <h1 className="text-2xl font-bold">{t('Elige una contraseña nueva')}</h1>
       <form
         onSubmit={onSubmit}
         noValidate
         className="mt-4 space-y-4 rounded-lg border bg-white p-6 shadow-sm"
       >
         <FormField
-          label="Nueva contraseña"
+          label={t('Nueva contraseña')}
           type="password"
           name="password"
           autoComplete="new-password"
           required
           maxLength={MAX_PASSWORD_BYTES}
-          hint={`Mínimo ${MIN_PASSWORD} caracteres y máximo 72 bytes.`}
+          hint={t('Mínimo {count} caracteres y máximo 72 bytes.', { count: String(MIN_PASSWORD) })}
           value={form.password}
           onChange={setField('password')}
           error={fieldErrors.password}
@@ -130,7 +130,7 @@ export default function ResetPasswordPage() {
           }}
         />
         <FormField
-          label="Repite la contraseña"
+          label={t('Repite la contraseña')}
           type="password"
           name="confirm"
           autoComplete="new-password"
@@ -142,11 +142,11 @@ export default function ResetPasswordPage() {
             refs.current.confirm = element;
           }}
         />
-        <FormError message={authErrorMessage(error)} />
+        <FormError message={authErrorMessage(error, language)} />
         {error?.code === 'INVALID_RESET_TOKEN' && (
           <p className="text-sm">
             <Link to="/forgot-password" className="text-emerald-700 underline">
-              Solicitar un enlace nuevo
+              {t('Solicitar un enlace nuevo')}
             </Link>
           </p>
         )}
@@ -156,10 +156,10 @@ export default function ResetPasswordPage() {
           className="w-full rounded-md bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50"
         >
           {loading
-            ? 'Guardando…'
+            ? t('Guardando…')
             : secondsLeft > 0
-              ? `Espera ${formatWait(secondsLeft)}`
-              : 'Cambiar contraseña'}
+              ? t('Espera {wait}', { wait: formatWait(secondsLeft) })
+              : t('Cambiar contraseña')}
         </button>
       </form>
     </section>

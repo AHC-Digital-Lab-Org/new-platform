@@ -8,11 +8,10 @@ import RecoveryNotice from '../components/RecoveryNotice.jsx';
 import TwoFactorStep from '../components/TwoFactorStep.jsx';
 import { authErrorMessage, formatWait } from '../errors.js';
 import { EMAIL_RE } from '../validation.js';
-
-const TWO_FACTOR_EXPIRED =
-  'La verificación en dos pasos ha caducado. Inicia sesión de nuevo.';
+import { useAuthLocale } from '../locale.js';
 
 export default function LoginPage() {
+  const { language, t } = useAuthLocale();
   const { status, isAuthenticated, login, applySession } = useAuth();
   const location = useLocation();
   const { submit, loading, error, clearError, secondsLeft } = useSubmit(login);
@@ -31,7 +30,7 @@ export default function LoginPage() {
     return <RecoveryNotice remaining={recoveryRemaining} to={from} />;
   }
   if (isAuthenticated) return <Navigate to={from} replace />;
-  if (status === 'loading') return <p className="text-slate-500">Cargando…</p>;
+  if (status === 'loading') return <p className="text-slate-500">{t('Cargando…')}</p>;
 
   const onChange = (name) => (event) => {
     setForm((current) => ({ ...current, [name]: event.target.value }));
@@ -47,9 +46,9 @@ export default function LoginPage() {
 
     const errors = {};
     if (!EMAIL_RE.test(form.email.trim())) {
-      errors.email = 'Introduce un email válido.';
+      errors.email = t('Introduce un email válido.');
     }
-    if (!form.password) errors.password = 'Introduce tu contraseña.';
+    if (!form.password) errors.password = t('Introduce tu contraseña.');
     setFieldErrors(errors);
     const firstError = Object.keys(errors)[0];
     if (firstError) {
@@ -78,7 +77,7 @@ export default function LoginPage() {
         onSuccess={onTwoFactorSuccess}
         onExpired={() => {
           setTwoFactorToken(null);
-          setNotice(TWO_FACTOR_EXPIRED);
+          setNotice(t('La verificación en dos pasos ha caducado. Inicia sesión de nuevo.'));
         }}
         onBack={() => setTwoFactorToken(null)}
       />
@@ -88,14 +87,25 @@ export default function LoginPage() {
   const bannerText =
     notice ??
     (location.state?.sessionExpired
-      ? 'Tu sesión ha caducado. Inicia sesión de nuevo.'
+      ? t('Tu sesión ha caducado. Inicia sesión de nuevo.')
       : location.state?.loggedOutAll
-        ? 'Se han cerrado todas tus sesiones. Inicia sesión de nuevo.'
+        ? t('Se han cerrado todas tus sesiones. Inicia sesión de nuevo.')
         : null);
 
   return (
     <section className="mx-auto max-w-md">
-      <h1 className="text-2xl font-bold">Iniciar sesión</h1>
+      <div className="mb-5">
+        <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark">
+          <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
+          AHC · {t('Área personal')}
+        </p>
+        <h1 className="text-3xl font-black tracking-tight text-ink">
+          {t('Iniciar sesión')}
+        </h1>
+        <p className="mt-1 text-sm text-brand-title">
+          {t('Accede a tu cuenta para continuar.')}
+        </p>
+      </div>
       {bannerText && (
         <p
           role="status"
@@ -107,10 +117,10 @@ export default function LoginPage() {
       <form
         onSubmit={onSubmit}
         noValidate
-        className="mt-4 space-y-4 rounded-lg border bg-white p-6 shadow-sm"
+        className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-lg shadow-brand-title/10 sm:p-7"
       >
         <FormField
-          label="Email"
+          label={t('Email')}
           type="email"
           name="email"
           autoComplete="email"
@@ -123,7 +133,7 @@ export default function LoginPage() {
           }}
         />
         <FormField
-          label="Contraseña"
+          label={t('Contraseña')}
           type="password"
           name="password"
           autoComplete="current-password"
@@ -135,39 +145,39 @@ export default function LoginPage() {
             refs.current.password = element;
           }}
         />
-        <FormError message={authErrorMessage(error)} />
+        <FormError message={authErrorMessage(error, language)} />
         {error?.code === 'EMAIL_NOT_VERIFIED' && (
           <p className="text-sm">
             <Link
               to="/resend-verification"
               state={{ email: form.email.trim() }}
-              className="text-emerald-700 underline"
+              className="font-medium text-brand-dark underline decoration-brand/40 underline-offset-4 hover:text-brand-title"
             >
-              Reenviar el correo de verificación
+              {t('Reenviar el correo de verificación')}
             </Link>
           </p>
         )}
         <button
           type="submit"
           disabled={loading || secondsLeft > 0}
-          className="w-full rounded-md bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50"
+          className="w-full rounded-xl bg-brand-dark px-4 py-3 font-semibold text-white shadow-sm transition hover:bg-brand-title focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark disabled:opacity-50"
         >
           {loading
-            ? 'Entrando…'
+            ? t('Entrando…')
             : secondsLeft > 0
-              ? `Espera ${formatWait(secondsLeft)}`
-              : 'Entrar'}
+              ? t('Espera {wait}', { wait: formatWait(secondsLeft) })
+              : t('Entrar')}
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-600">
-        <Link to="/forgot-password" className="text-emerald-700 underline">
-          ¿Has olvidado tu contraseña?
+      <p className="mt-4 text-center text-sm text-brand-title">
+        <Link to="/forgot-password" className="font-medium text-brand-dark underline decoration-brand/40 underline-offset-4 hover:text-brand-title">
+          {t('¿Has olvidado tu contraseña?')}
         </Link>
       </p>
-      <p className="mt-4 text-center text-sm text-slate-600">
-        ¿No tienes cuenta?{' '}
-        <Link to="/register" className="text-emerald-700 underline">
-          Crear cuenta
+      <p className="mt-4 text-center text-sm text-brand-title">
+        {t('¿No tienes cuenta?')}{' '}
+        <Link to="/register" className="font-medium text-brand-dark underline decoration-brand/40 underline-offset-4 hover:text-brand-title">
+          {t('Crear cuenta')}
         </Link>
       </p>
     </section>

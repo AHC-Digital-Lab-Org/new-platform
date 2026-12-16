@@ -3,12 +3,23 @@ import { Route, Routes } from 'react-router';
 import Layout from '@/shared/components/Layout.jsx';
 import HomePage from '@/pages/HomePage.jsx';
 import NotFoundPage from '@/pages/NotFoundPage.jsx';
+import ErrorStatusPage from '@/pages/ErrorStatusPage.jsx';
 import { RequireAuth, RequireRole } from '@/modules/auth/guards.jsx';
 import { modules } from '@/modules/index.js';
+import { useAuthLocale } from '@/modules/auth/locale.js';
+
+function PageLoading() {
+  const { t } = useAuthLocale();
+  return (
+    <p role="status" className="text-slate-500">
+      {t('Cargando…')}
+    </p>
+  );
+}
 
 const page = (Component, { guard, roles } = {}) => {
   let content = (
-    <Suspense fallback={<p className="text-slate-500">Cargando…</p>}>
+    <Suspense fallback={<PageLoading />}>
       <Component />
     </Suspense>
   );
@@ -23,7 +34,10 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<HomePage />} />
+        <Route index element={page(HomePage)} />
+        <Route path="/401" element={<ErrorStatusPage status={401} />} />
+        <Route path="/403" element={<ErrorStatusPage status={403} />} />
+        <Route path="/404" element={<ErrorStatusPage status={404} />} />
         {modules.flatMap(({ path, Component, routes, guard, roles }) =>
           routes
             ? routes.map((route) => (

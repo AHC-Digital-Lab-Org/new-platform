@@ -4,6 +4,7 @@ import FormField from '@/shared/components/FormField.jsx';
 import { useSubmit } from '@/shared/hooks/useSubmit.js';
 import { authErrorMessage, formatWait } from '../errors.js';
 import { normalizeSecondFactor } from '../validation.js';
+import { useAuthLocale } from '../locale.js';
 
 export default function ReauthForm({
   title,
@@ -15,6 +16,7 @@ export default function ReauthForm({
   onSuccess,
   onCancel,
 }) {
+  const { language, t } = useAuthLocale();
   const { submit, loading, error, clearError, secondsLeft } = useSubmit(action);
   const [form, setForm] = useState({ password: '', code: '' });
   const [fieldErrors, setFieldErrors] = useState({});
@@ -39,10 +41,10 @@ export default function ReauthForm({
 
     const code = normalizeSecondFactor(form.code);
     const errors = {};
-    if (!form.password) errors.password = 'Introduce tu contraseña.';
+    if (!form.password) errors.password = t('Introduce tu contraseña.');
     if (code.length < 6) {
       errors.code =
-        'Introduce el código de 6 dígitos o un código de recuperación.';
+        t('Introduce el código de 6 dígitos o un código de recuperación.');
     }
     setFieldErrors(errors);
     const firstError = Object.keys(errors)[0];
@@ -58,10 +60,10 @@ export default function ReauthForm({
       return;
     }
     if (result.error.code === 'INVALID_PASSWORD') {
-      setFieldErrors({ password: 'La contraseña es incorrecta.' });
+      setFieldErrors({ password: t('La contraseña es incorrecta.') });
       refs.current.password?.focus();
     } else if (result.error.code === 'INVALID_TWO_FACTOR_CODE') {
-      setFieldErrors({ code: 'Código incorrecto.' });
+      setFieldErrors({ code: t('Código incorrecto.') });
       setForm((current) => ({ ...current, code: '' }));
       refs.current.code?.focus();
     }
@@ -82,11 +84,11 @@ export default function ReauthForm({
         tabIndex={-1}
         className="text-lg font-semibold outline-none"
       >
-        {title}
+        {t(title)}
       </h3>
-      <p className="text-sm text-slate-600">{description}</p>
+      <p className="text-sm text-slate-600">{t(description)}</p>
       <FormField
-        label="Contraseña"
+        label={t('Contraseña')}
         type="password"
         name="password"
         autoComplete="current-password"
@@ -99,14 +101,14 @@ export default function ReauthForm({
         }}
       />
       <FormField
-        label="Código de verificación o de recuperación"
+        label={t('Código de verificación o de recuperación')}
         name="code"
         autoComplete="one-time-code"
         autoCapitalize="none"
         spellCheck={false}
         maxLength={40}
         required
-        hint="Si usas un código de recuperación, quedará gastado."
+        hint={t('Si usas un código de recuperación, quedará gastado.')}
         value={form.code}
         onChange={set('code')}
         error={fieldErrors.code}
@@ -114,7 +116,7 @@ export default function ReauthForm({
           refs.current.code = element;
         }}
       />
-      <FormError message={fieldLevel ? '' : authErrorMessage(error)} />
+      <FormError message={fieldLevel ? '' : authErrorMessage(error, language)} />
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
@@ -124,7 +126,7 @@ export default function ReauthForm({
           {loading
             ? loadingLabel
             : secondsLeft > 0
-              ? `Espera ${formatWait(secondsLeft)}`
+              ? t('Espera {wait}', { wait: formatWait(secondsLeft) })
               : submitLabel}
         </button>
         <button
@@ -133,7 +135,7 @@ export default function ReauthForm({
           disabled={loading}
           className="text-slate-700 underline"
         >
-          Cancelar
+          {t('Cancelar')}
         </button>
       </div>
     </form>
