@@ -10,8 +10,6 @@ export const en = {
     languageLabel: 'Language',
     contactLabel: 'Contact',
     login: 'Log in',
-    calculator: 'Calculator',
-    home: 'Home',
   },
   hero: {
     title: 'Together for a decarbonised future',
