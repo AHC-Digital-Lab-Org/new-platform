@@ -33,6 +33,7 @@ model User {
   twoFactorOn     Boolean  @default(false) @map("two_factor_on")
   totpLastCounter Int?     @map("totp_last_counter")
   recoveryCodes   RecoveryCode[]
+  ecogestosPlan   EcogestoPlanItem[]
 
   @@map("users")
 }
