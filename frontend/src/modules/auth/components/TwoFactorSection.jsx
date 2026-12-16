@@ -1,6 +1,4 @@
 import { useRef, useState } from 'react';
-import FormError from '@/shared/components/FormError.jsx';
-import { useSubmit } from '@/shared/hooks/useSubmit.js';
 import { useAuth } from '../AuthContext.jsx';
 import {
   me,
@@ -8,7 +6,7 @@ import {
   twoFactorDisable,
   twoFactorSetup,
 } from '../api.js';
-import { authErrorMessage, formatWait } from '../errors.js';
+import { authErrorMessage } from '../errors.js';
 import ReauthForm from './ReauthForm.jsx';
 import RecoveryCodes from './RecoveryCodes.jsx';
 import TwoFactorSetup from './TwoFactorSetup.jsx';
@@ -16,10 +14,9 @@ import { useAuthLocale } from '../locale.js';
 
 export default function TwoFactorSection() {
   const { language, t } = useAuthLocale();
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, applySession } = useAuth();
   const [view, setView] = useState({ name: 'idle' });
   const [notice, setNotice] = useState('');
-  const start = useSubmit(twoFactorSetup);
   const heading = useRef(null);
 
   const backToIdle = (message = '') => {
@@ -37,16 +34,6 @@ export default function TwoFactorSection() {
     }
   };
 
-  const startSetup = async () => {
-    setNotice('');
-    const result = await start.submit();
-    if (result.ok) {
-      setView({ name: 'setup', setup: result.data });
-    } else if (result.error.code === 'TWO_FACTOR_ALREADY_ENABLED') {
-      await refreshUser();
-    }
-  };
-
   if (view.name === 'codes') {
     const enabled = view.kind === 'enabled';
     return (
@@ -61,10 +48,33 @@ export default function TwoFactorSection() {
           onDone={() =>
             backToIdle(
               enabled
-                ? t('Verificación en dos pasos activada.')
+                ? t('Verificación en dos pasos activada. Se han cerrado tus otras sesiones abiertas.')
                 : t('Códigos de recuperación nuevos guardados. Los anteriores ya no funcionan.'),
             )
           }
+        />
+      </section>
+    );
+  }
+
+  if (view.name === 'confirm-password') {
+    return (
+      <section>
+        <ReauthForm
+          title={t('Confirma tu contraseña')}
+          description={t('Para activar la verificación en dos pasos necesitamos comprobar que eres tú.')}
+          submitLabel={t('Continuar')}
+          loadingLabel={t('Preparando…')}
+          requireCode={false}
+          action={twoFactorSetup}
+          onCancel={() => backToIdle()}
+          onSuccess={(setup) => setView({ name: 'setup', setup })}
+          onError={(error) => {
+            if (error.code === 'TWO_FACTOR_ALREADY_ENABLED') {
+              backToIdle();
+              refreshUser();
+            }
+          }}
         />
       </section>
     );
@@ -76,8 +86,8 @@ export default function TwoFactorSection() {
         <TwoFactorSetup
           setup={view.setup}
           onCancel={() => backToIdle()}
-          onEnabled={({ user: updated, recoveryCodes }) => {
-            updateUser(updated);
+          onEnabled={({ token, user: updated, recoveryCodes }) => {
+            applySession(token, updated);
             setView({ name: 'codes', codes: recoveryCodes, kind: 'enabled' });
           }}
         />
@@ -172,18 +182,15 @@ export default function TwoFactorSection() {
           <p className="text-sm text-slate-600">
             {t('Estado: desactivada. Añade una capa extra de seguridad: además de la contraseña, se pedirá un código que genera tu móvil.')}
           </p>
-          <FormError message={authErrorMessage(start.error, language)} />
           <button
             type="button"
-            onClick={startSetup}
-            disabled={start.loading || start.secondsLeft > 0}
-            className="rounded-md bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50"
+            onClick={() => {
+              setNotice('');
+              setView({ name: 'confirm-password' });
+            }}
+            className="rounded-md bg-emerald-700 px-4 py-2 font-medium text-white"
           >
-            {start.loading
-              ? t('Preparando…')
-              : start.secondsLeft > 0
-                ? t('Espera {wait}', { wait: formatWait(start.secondsLeft) })
-                : t('Activar verificación en dos pasos')}
+            {t('Activar verificación en dos pasos')}
           </button>
         </>
       )}

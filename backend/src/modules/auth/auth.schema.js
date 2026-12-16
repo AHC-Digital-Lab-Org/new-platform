@@ -8,7 +8,9 @@ import {
   isValidCity,
 } from '@web-platform/shared/location-catalog.js';
 
-const emailSchema = z.string().trim().toLowerCase().email();
+// Las columnas String de Prisma son VARCHAR(191): más largo acabaría en 500.
+const MAX_COLUMN_LENGTH = 191;
+const emailSchema = z.string().trim().toLowerCase().email().max(MAX_COLUMN_LENGTH);
 const passwordSchema = z
   .string()
   .min(8)
@@ -28,7 +30,7 @@ export const registerSchema = z
       .refine(isAliasAllowed, ALIAS_POLICY_MESSAGE),
     email: emailSchema,
     password: passwordSchema,
-    nombre: z.string().trim().optional(),
+    nombre: z.string().trim().max(MAX_COLUMN_LENGTH).optional(),
     ciudad: z.string().trim().optional(),
     pais: z.string().trim().optional(),
     consentimientos: z
@@ -85,6 +87,10 @@ export const resendVerificationSchema = z.object({
 const codeSchema = z.string().regex(/^\d{6}$/, 'El código debe tener 6 dígitos');
 
 const secondFactorCodeSchema = z.string().trim().min(6).max(32);
+
+export const twoFactorSetupSchema = z.object({
+  password: z.string().min(1),
+});
 
 export const twoFactorCodeSchema = z.object({
   code: codeSchema,
