@@ -21,6 +21,11 @@ const renderHome = () =>
     </MemoryRouter>,
   );
 
+const chooseLanguage = (name) => {
+  fireEvent.click(screen.getByRole('button', { name: /^(Idioma|Language):/ }));
+  fireEvent.click(screen.getByRole('button', { name }));
+};
+
 describe('HomePage', () => {
   beforeEach(() => {
     window.localStorage.setItem('ahc-landing-language', 'es');
@@ -56,40 +61,101 @@ describe('HomePage', () => {
       screen.getByRole('heading', { level: 1, name: es.hero.title }),
     ).toBeTruthy();
 
-    fireEvent.change(screen.getByLabelText(es.header.languageLabel), {
-      target: { value: 'en' },
-    });
+    chooseLanguage('English');
 
     expect(
       screen.getByRole('heading', { level: 1, name: en.hero.title }),
     ).toBeTruthy();
     expect(document.documentElement.lang).toBe('en');
     expect(window.localStorage.getItem('ahc-landing-language')).toBe('en');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Language: English' }));
+    expect(screen.getByRole('button', { name: 'English' }).getAttribute('aria-current')).toBe('true');
   });
 
-  it('has four primary navigation links and exposes contact and login', () => {
+  const openMenu = (name) => {
+    const button = screen.getByRole('button', { name });
+    fireEvent.click(button);
+    return document.getElementById(button.getAttribute('aria-controls'));
+  };
+  const hrefsOf = (element) =>
+    [...element.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+
+  it('has only the three menus of the sketch in the primary navigation', () => {
     renderHome();
     const navigation = screen.getByRole('navigation', { name: es.header.navLabel });
-    expect([...navigation.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
-      '/',
-      '/ecogestos',
-      '/chatbot',
-      '/calculadora',
+    expect([...navigation.querySelectorAll('button')].map((button) => button.textContent)).toEqual([
+      'Entidades',
+      'Voluntarios',
+      'AHC',
     ]);
-    const contactButton = screen.getByRole('button', { name: es.header.contactLabel });
-    const loginLink = screen.getByRole('link', { name: es.header.login });
-    expect(loginLink.getAttribute('href')).toBe('/login');
-    for (const region of [screen.getByRole('banner'), screen.getByRole('contentinfo')]) {
-      expect(region.querySelectorAll('a[href^="tel:"]')).toHaveLength(2);
-      const hrefs = [...region.querySelectorAll('a[aria-label]')].map((link) => link.getAttribute('href'));
-      expect(hrefs).toEqual(expect.arrayContaining([
-        'https://www.facebook.com/asohuecar',
-        'https://www.linkedin.com/company/asociacionhuelladecarbono/',
-        'https://www.instagram.com/asociacionhuelladecarbono/',
-        'https://x.com/A_HuellaCarbono',
-      ]));
-    }
-    expect(contactButton.getAttribute('aria-expanded')).toBe('false');
+    expect(navigation.querySelectorAll('a')).toHaveLength(0);
+    expect(screen.getByRole('link', { name: es.header.login }).getAttribute('href')).toBe('/login');
+  });
+
+  it('keeps one menu open at a time with the destinations of the current site', () => {
+    renderHome();
+
+    const entities = openMenu('Entidades');
+    expect(hrefsOf(entities)).toContain(
+      'https://www.asociacionhuelladecarbono.org/registro-miteco/',
+    );
+
+    const volunteersButton = screen.getByRole('button', { name: 'Voluntarios' });
+    fireEvent.pointerDown(volunteersButton);
+    fireEvent.click(volunteersButton);
+    expect(entities.isConnected).toBe(false);
+    expect(volunteersButton.getAttribute('aria-expanded')).toBe('true');
+    expect(hrefsOf(document.getElementById(volunteersButton.getAttribute('aria-controls')))).toContain(
+      'https://www.asociacionhuelladecarbono.org/itinerario-formativo-de-los-voluntarios/',
+    );
+
+    expect(hrefsOf(openMenu('AHC'))).toEqual(
+      expect.arrayContaining(['/calculadora', '/ecogestos', '/chatbot']),
+    );
+  });
+
+  it('closes a menu with Escape, on focus leaving and after choosing a link', () => {
+    renderHome();
+    const button = screen.getByRole('button', { name: 'AHC' });
+
+    openMenu('AHC');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(button);
+
+    openMenu('AHC');
+    fireEvent.blur(button, { relatedTarget: screen.getByRole('link', { name: es.header.login }) });
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+
+    const panel = openMenu('AHC');
+    fireEvent.click(panel.querySelector('a[href="/calculadora"]'));
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('translates the menus and points them to the pages of each language', () => {
+    renderHome();
+    chooseLanguage('Català');
+
+    expect(screen.getByRole('button', { name: 'Voluntaris' })).toBeTruthy();
+    expect(hrefsOf(openMenu('Entitats'))).toContain(
+      'https://www.asociacionhuelladecarbono.org/ca/registre-miteco/',
+    );
+  });
+
+  it('offers the contact form and every direct channel in the contact menu', () => {
+    renderHome();
+    const panel = openMenu(es.header.contactLabel);
+
+    expect(hrefsOf(panel)).toEqual(expect.arrayContaining([
+      'https://www.asociacionhuelladecarbono.org/contacto-para-servicios-gratuitos-de-huella-de-carbono/',
+      'mailto:info@asociacionhuelladecarbono.org',
+      'https://www.facebook.com/asohuecar',
+      'https://www.linkedin.com/company/asociacionhuelladecarbono/',
+      'https://www.instagram.com/asociacionhuelladecarbono/',
+      'https://x.com/A_HuellaCarbono',
+    ]));
+    expect(panel.querySelectorAll('a[href^="tel:"]')).toHaveLength(2);
   });
 
   it('opens the contact menu and closes it with Escape, restoring focus', () => {
@@ -98,20 +164,18 @@ describe('HomePage', () => {
 
     fireEvent.click(button);
     expect(button.getAttribute('aria-expanded')).toBe('true');
-    expect(
-      document.querySelector('#contact-menu a[href="mailto:info@asociacionhuelladecarbono.org"]'),
-    ).toBeTruthy();
 
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(document.getElementById('contact-menu')).toBeNull();
+    expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(button);
   });
 
   it('closes the contact menu on an outside click', () => {
     renderHome();
-    fireEvent.click(screen.getByRole('button', { name: es.header.contactLabel }));
+    const button = screen.getByRole('button', { name: es.header.contactLabel });
+    fireEvent.click(button);
     fireEvent.pointerDown(document.body);
-    expect(document.getElementById('contact-menu')).toBeNull();
+    expect(button.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('offers a floating assistant button and links the Campus and legal pages', () => {
@@ -127,15 +191,12 @@ describe('HomePage', () => {
     );
   });
 
-  it('uses the single shared navbar with module links instead of section tabs', () => {
+  it('uses the single shared navbar instead of section tabs', () => {
     renderHome();
 
     expect(screen.getAllByRole('banner')).toHaveLength(1);
-    expect(screen.getByRole('link', { name: es.header.home })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Ecogestos' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Chatbot' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Impacto' })).toBeNull();
-    expect(screen.getByLabelText(/^Idioma:/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Idioma: Español' })).toBeTruthy();
   });
 
   it('uses the same single navbar and palette on the auth route', () => {
@@ -150,7 +211,7 @@ describe('HomePage', () => {
     );
 
     expect(screen.getAllByRole('banner')).toHaveLength(1);
-    expect(screen.getByRole('link', { name: es.header.home })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'AHC' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Crear cuenta' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: es.header.login })).toBeNull();
     expect(screen.getAllByRole('contentinfo')).toHaveLength(1);

@@ -43,8 +43,7 @@ describe('landing locale content', () => {
     expect(hrefs(content)).toEqual(hrefs(es));
   });
 
-  it('has a home navigation label and three audience cards', () => {
-    expect(es.header.home).toBeTruthy();
+  it('has three audience cards', () => {
     expect(es.audiences.items).toHaveLength(3);
   });
 });

@@ -1,15 +1,16 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '@/modules/auth/AuthContext.jsx';
-import {
-  getContent,
-  LANGUAGES,
-} from '@/pages/landing/content/index.js';
+import { getContent } from '@/pages/landing/content/index.js';
 import { useLandingLanguage } from '@/pages/landing/useLandingLanguage.js';
 import { authText } from '@/modules/auth/locale.js';
 import LandingFooter from '@/pages/landing/LandingFooter.jsx';
-import ContactLinks from '@/pages/landing/ContactLinks.jsx';
 import ContactMenu from './ContactMenu.jsx';
+import LanguageMenu from './LanguageMenu.jsx';
+import NavMenus from './NavMenus.jsx';
+
+const triggerClass =
+  'inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white aria-expanded:bg-white/20 aria-expanded:text-white';
 
 const navLinkClass = ({ isActive }) =>
   `rounded-lg px-2 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:!-outline-offset-2 focus-visible:outline-white sm:px-3 ${
@@ -52,17 +53,11 @@ export default function Layout() {
         {content.header.skipLink}
       </a>
       <header className="sticky top-0 z-20 border-b border-brand-dark/20 bg-brand-title text-white shadow-sm">
-        <div className="hidden border-b border-white/10 bg-brand-dark/25 sm:block">
-          <ContactLinks
-            className="mx-auto max-w-6xl px-3 py-1.5 text-[10px] sm:gap-x-5 sm:px-4 sm:text-xs"
-            linkClassName="text-white/85 transition hover:text-white"
-          />
-        </div>
         <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 sm:gap-x-5 sm:px-4 sm:py-3">
           <Link
             to="/"
             aria-label={content.brandName}
-            className="flex min-w-0 flex-1 items-center gap-2 xl:flex-none"
+            className="flex min-w-9 flex-1 items-center gap-2 xl:flex-none"
           >
             <span
               aria-hidden="true"
@@ -70,69 +65,39 @@ export default function Layout() {
             >
               AHC
             </span>
-            <span className="max-w-32 max-[379px]:hidden text-xs font-bold leading-tight sm:max-w-48 sm:text-sm">
+            <span
+              className={`max-w-32 text-xs font-bold leading-tight sm:max-w-48 sm:text-sm ${
+                status === 'authenticated' ? 'hidden md:block' : 'max-[379px]:hidden'
+              }`}
+            >
               {content.brandName}
             </span>
           </Link>
 
           <nav
+            key={pathname}
             aria-label={content.header.navLabel}
-            className="order-3 -mx-1 flex w-full items-center gap-1 overflow-x-auto whitespace-nowrap pb-0.5 xl:order-none xl:ml-auto xl:mx-0 xl:w-auto xl:overflow-visible"
+            className="order-3 flex w-full flex-wrap items-center gap-1 sm:gap-2 xl:order-none xl:ml-auto xl:w-auto"
           >
-            <NavLink to="/" end className={navLinkClass}>
-              {content.header.home}
-            </NavLink>
-            <NavLink to="/ecogestos" className={navLinkClass}>
-              Ecogestos
-            </NavLink>
-            <NavLink to="/chatbot" className={navLinkClass}>
-              Chatbot
-            </NavLink>
-            <NavLink to="/calculadora" className={navLinkClass}>
-              {content.header.calculator}
-            </NavLink>
+            <NavMenus
+              language={language}
+              buttonClassName={`${triggerClass} border border-white/40 max-[379px]:text-xs sm:px-3`}
+            />
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 xl:ml-0">
-            <ContactMenu key={pathname} label={content.header.contactLabel} />
-
-            <label className="sr-only" htmlFor="site-language">
-              {content.header.languageLabel}
-            </label>
-            <div className="relative flex h-9 items-center rounded-lg px-1.5 hover:bg-white/10 focus-within:ring-2 focus-within:ring-white/70">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                className="pointer-events-none h-4 w-4 shrink-0 text-white/80"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
-              </svg>
-              <select
-                id="site-language"
-                aria-label={`${content.header.languageLabel}: ${language.toUpperCase()}`}
-                value={language}
-                onChange={(event) => setLanguage(event.target.value)}
-                className="w-10 cursor-pointer appearance-none bg-transparent pl-1 text-xs font-bold text-white outline-none sm:w-12 sm:text-sm"
-              >
-                {LANGUAGES.map(({ code, shortLabel }) => (
-                  <option key={code} value={code} lang={code} className="bg-white text-ink">
-                    {shortLabel}
-                  </option>
-                ))}
-              </select>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 12 12"
-                fill="currentColor"
-                className="pointer-events-none h-3 w-3 text-white/70"
-              >
-                <path d="m2 4 4 4 4-4z" />
-              </svg>
-            </div>
+          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1 sm:gap-2 xl:ml-0">
+            <ContactMenu
+              key={pathname}
+              label={content.header.contactLabel}
+              language={language}
+              buttonClassName={triggerClass}
+            />
+            <LanguageMenu
+              label={content.header.languageLabel}
+              language={language}
+              onChange={setLanguage}
+              buttonClassName={triggerClass}
+            />
 
             {status === 'authenticated' && (
               <>
