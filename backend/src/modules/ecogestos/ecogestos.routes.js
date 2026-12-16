@@ -1,5 +1,8 @@
 import { Router } from 'express';
+import { authenticate } from '#middleware/auth.middleware.js';
+import { requireRole } from '#middleware/roles.middleware.js';
 import { validate } from '#middleware/validate.middleware.js';
+import { ROLES } from '#shared/roles.js';
 import * as controller from './ecogestos.controller.js';
 import { createProductBody, listProductsQuery, productIdParams } from './ecogestos.schema.js';
 
@@ -48,7 +51,9 @@ export const router = Router();
  *                 pageSize: { type: integer }
  *   post:
  *     tags: [Ecogestos]
- *     summary: Crea un producto
+ *     summary: Crea un producto (solo administradores)
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -65,9 +70,19 @@ export const router = Router();
  *         content:
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
+ *       401:
+ *         description: Falta el token o no es válido
+ *       403:
+ *         description: El usuario no es administrador
  */
 router.get('/products', validate({ query: listProductsQuery }), controller.list);
-router.post('/products', validate({ body: createProductBody }), controller.create);
+router.post(
+  '/products',
+  authenticate,
+  requireRole(ROLES.ADMIN),
+  validate({ body: createProductBody }),
+  controller.create,
+);
 
 /**
  * @openapi
