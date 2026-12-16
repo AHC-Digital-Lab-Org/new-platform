@@ -20,6 +20,19 @@ export const buildPasswordResetMail = (token) => {
   };
 };
 
+export const buildAccountExistsMail = () => {
+  const login = `${env.frontendUrl}/login`;
+  const reset = `${env.frontendUrl}/forgot-password`;
+  const resend = `${env.frontendUrl}/resend-verification`;
+  const intro = 'Alguien ha intentado crear una cuenta con este email, que ya está registrado. No se ha creado ni modificado nada.';
+
+  return {
+    subject: 'Ya tienes una cuenta',
+    text: `${intro}\n\nIniciar sesión: ${login}\nRestablecer la contraseña: ${reset}\nReenviar la verificación, si aún no verificaste tu email: ${resend}\n\nSi no has sido tú, puedes ignorar este mensaje.`,
+    html: `<p>${intro}</p><p><a href="${login}">Iniciar sesión</a></p><p><a href="${reset}">Restablecer la contraseña</a></p><p><a href="${resend}">Reenviar la verificación</a>, si aún no verificaste tu email.</p><p>Si no has sido tú, puedes ignorar este mensaje.</p>`,
+  };
+};
+
 export const buildPasswordChangedMail = () => ({
   subject: 'Tu contraseña ha sido cambiada',
   text: 'Tu contraseña ha sido cambiada y se han cerrado tus otras sesiones abiertas.\n\nSi no has sido tú, restablece tu contraseña de inmediato y contacta con soporte.',

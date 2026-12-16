@@ -16,6 +16,7 @@ import {
   resetPasswordLimiter,
   changePasswordLimiter,
   locationsLimiter,
+  verifyEmailLimiter,
 } from '#middleware/rate-limit.middleware.js';
 import * as authController from './auth.controller.js';
 import {
@@ -86,6 +87,12 @@ router.get(
   authController.locationsCities,
 );
 
+// A partir de aquí las respuestas llevan datos de cuenta o tokens: no se almacenan en caché.
+router.use((_req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
 /**
  * @openapi
  * /api/auth/register:
@@ -127,9 +134,9 @@ router.get(
  *                 type: object
  *     responses:
  *       201:
- *         description: Usuario creado
+ *         description: Solicitud aceptada. La respuesta es la misma tanto si el email ya tenía cuenta como si no
  *       409:
- *         description: Email o alias ya en uso
+ *         description: Alias ya en uso
  *       400:
  *         description: Datos inválidos
  *       429:
@@ -171,9 +178,9 @@ router.post(
  *       200:
  *         description: Login correcto. Devuelve `token` y `user`; si el usuario tiene 2FA, devuelve `twoFactorRequired` y `twoFactorToken` (usar en `/api/auth/2fa/login`)
  *       401:
- *         description: Credenciales incorrectas
+ *         description: Credenciales incorrectas o email sin verificar (`INVALID_CREDENTIALS`)
  *       403:
- *         description: Email sin verificar (`EMAIL_NOT_VERIFIED`)
+ *         description: Cuenta no activa (`ACCOUNT_INACTIVE`)
  *       400:
  *         description: Datos inválidos
  *       429:
@@ -230,6 +237,7 @@ router.get('/me', authenticate, authController.me);
  */
 router.post(
   '/verify-email',
+  verifyEmailLimiter,
   validate({ body: verifyEmailSchema }),
   authController.verifyEmail,
 );

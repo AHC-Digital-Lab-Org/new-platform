@@ -38,6 +38,14 @@ model User {
   @@map("users")
 }
 
+// Alias ocupados por registros sobre un email que ya tenía cuenta (registro no enumerativo).
+model AliasReservation {
+  alias     String   @id
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("auth_alias_reservations")
+}
+
 model RecoveryCode {
   id        String    @id @default(cuid())
   userId    String    @map("user_id")

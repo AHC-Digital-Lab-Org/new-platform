@@ -23,6 +23,7 @@ if (
     [
       'cambia-esto-por-un-secreto-largo',
       'dev-secret-no-usar-en-prod',
+      'dev-secret-no-usar-en-prod-development-only',
       'replace-this-example-with-a-random-secret-before-deploy',
     ].includes(jwtSecret))
 ) {

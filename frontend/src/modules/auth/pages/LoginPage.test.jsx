@@ -169,3 +169,27 @@ describe('LoginPage con 2FA', () => {
     expect(screen.getByLabelText(/^Contraseña/).value).toBe('');
   });
 });
+
+describe('LoginPage con credenciales rechazadas', () => {
+  it('recuerda verificar el correo y ofrece reenviarlo', async () => {
+    auth.login.mockRejectedValue(
+      new ApiError('Email o contraseña incorrectos', {
+        status: 401,
+        code: 'INVALID_CREDENTIALS',
+      }),
+    );
+    renderLogin();
+    fireEvent.change(screen.getByLabelText(/^Email/), {
+      target: { value: 'ana@example.org' },
+    });
+    fireEvent.change(screen.getByLabelText(/^Contraseña/), {
+      target: { value: 'secreto123' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+
+    expect(await screen.findByText(/comprueba que has verificado tu email/)).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: 'Reenviar el correo de verificación' }),
+    ).toBeTruthy();
+  });
+});

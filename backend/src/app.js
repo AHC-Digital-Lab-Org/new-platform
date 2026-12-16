@@ -5,6 +5,7 @@ import { env, isProduction } from '#infrastructure/config/env.js';
 import { mountSwagger } from '#infrastructure/openapi/swagger.js';
 import { logging } from '#middleware/logging.middleware.js';
 import { errorHandler, notFoundHandler } from '#middleware/error.middleware.js';
+import { apiLimiter } from '#middleware/rate-limit.middleware.js';
 import { modules } from './modules/index.js';
 
 export const createApp = () => {
@@ -15,6 +16,7 @@ export const createApp = () => {
 
   app.use(helmet());
   app.use(cors({ origin: env.corsOrigin }));
+  app.use('/api', apiLimiter);
   app.use(express.json());
   if (env.nodeEnv !== 'test') app.use(logging);
 
