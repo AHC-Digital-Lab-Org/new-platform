@@ -84,7 +84,7 @@ export default function ImpactStorySection({ content }) {
                   <p>{content.invitation}</p>
                   <p className="font-semibold text-brand-title">{content.thanks}</p>
                   <SmartLink
-                    href="#contacto"
+                    href="/contacto"
                     className="inline-flex rounded-xl bg-brand-dark px-4 py-2.5 font-bold text-white transition hover:bg-brand-title focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark"
                   >
                     {content.contactCta}

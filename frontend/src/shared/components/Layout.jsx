@@ -8,6 +8,9 @@ import LandingFooter from '@/pages/landing/LandingFooter.jsx';
 import ContactMenu from './ContactMenu.jsx';
 import LanguageMenu from './LanguageMenu.jsx';
 import NavMenus from './NavMenus.jsx';
+import NextStep from './NextStep.jsx';
+import { getSite } from '@/pages/site/content/index.js';
+import { PATHS } from '@/pages/site/paths.js';
 
 const triggerClass =
   'inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white aria-expanded:bg-white/20 aria-expanded:text-white';
@@ -32,6 +35,15 @@ export default function Layout() {
     // Sin esto, al cambiar de página se conserva el scroll de la anterior.
     document.documentElement.scrollTo?.({ top: 0, behavior: 'instant' });
   }, [pathname]);
+
+  // Va después de useLandingLanguage para que el título de la página prevalezca.
+  useEffect(() => {
+    const path = pathname.replace(/\/$/, '');
+    const id = Object.keys(PATHS).find((key) => PATHS[key] === path);
+    document.title = id
+      ? `${getSite(language).pages[id].title} · ${content.brandName}`
+      : content.documentTitle;
+  }, [pathname, language, content]);
 
   const onLogout = () => {
     logout();
@@ -66,7 +78,7 @@ export default function Layout() {
               AHC
             </span>
             <span
-              className={`max-w-32 text-xs font-bold leading-tight sm:max-w-48 sm:text-sm ${
+              className={`max-w-32 text-xs font-bold leading-tight sm:max-w-48 sm:text-sm xl:max-w-36 ${
                 status === 'authenticated' ? 'hidden md:block' : 'max-[379px]:hidden'
               }`}
             >
@@ -81,7 +93,7 @@ export default function Layout() {
           >
             <NavMenus
               language={language}
-              buttonClassName={`${triggerClass} border border-white/40 max-[379px]:text-xs sm:px-3`}
+              buttonClassName={`${triggerClass} border border-white/40 max-[399px]:px-1.5 max-[399px]:text-xs max-[399px]:[&>svg]:hidden sm:px-3`}
             />
           </nav>
 
@@ -158,6 +170,7 @@ export default function Layout() {
         }
       >
         <Outlet context={{ language, setLanguage }} />
+        <NextStep pathname={pathname} status={status} language={language} />
       </main>
       {!isHome && <LandingFooter content={content.footer} />}
       {pathname !== '/chatbot' && (

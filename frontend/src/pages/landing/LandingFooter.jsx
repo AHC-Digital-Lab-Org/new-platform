@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { CONTACT, LINKS } from './facts.js';
 import ContactLinks from './ContactLinks.jsx';
 
@@ -19,6 +20,14 @@ export default function LandingFooter({ content }) {
           </ul>
         </div>
         <div className="space-y-2 text-xs leading-5 sm:text-sm">
+          <p className="flex flex-wrap gap-x-4 gap-y-1 font-semibold">
+            <Link to="/contacto" className="underline underline-offset-2 hover:text-white">
+              {content.contactTitle}
+            </Link>
+            <Link to="/preguntas-frecuentes" className="underline underline-offset-2 hover:text-white">
+              {content.faqLabel}
+            </Link>
+          </p>
           <p>{content.support}</p>
           <p>
             <a
@@ -38,7 +47,7 @@ export default function LandingFooter({ content }) {
         {['legal', 'privacy', 'cookies'].map((page) => (
           <a
             key={page}
-            href={LINKS[page]}
+            href={LINKS[page][content.language]}
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-2 hover:text-white"

@@ -4,6 +4,8 @@ import Layout from '@/shared/components/Layout.jsx';
 import HomePage from '@/pages/HomePage.jsx';
 import NotFoundPage from '@/pages/NotFoundPage.jsx';
 import ErrorStatusPage from '@/pages/ErrorStatusPage.jsx';
+import SitePage from '@/pages/site/SitePage.jsx';
+import { PATHS } from '@/pages/site/paths.js';
 import { RequireAuth, RequireRole } from '@/modules/auth/guards.jsx';
 import { modules } from '@/modules/index.js';
 import { useAuthLocale } from '@/modules/auth/locale.js';
@@ -35,6 +37,9 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={page(HomePage)} />
+        {Object.entries(PATHS).map(([id, path]) => (
+          <Route key={path} path={path} element={<SitePage key={id} id={id} />} />
+        ))}
         <Route path="/401" element={<ErrorStatusPage status={401} />} />
         <Route path="/403" element={<ErrorStatusPage status={403} />} />
         <Route path="/404" element={<ErrorStatusPage status={404} />} />

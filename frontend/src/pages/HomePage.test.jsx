@@ -81,10 +81,11 @@ describe('HomePage', () => {
   const hrefsOf = (element) =>
     [...element.querySelectorAll('a')].map((link) => link.getAttribute('href'));
 
-  it('has only the three menus of the sketch in the primary navigation', () => {
+  it('has one menu per profile plus the association in the primary navigation', () => {
     renderHome();
     const navigation = screen.getByRole('navigation', { name: es.header.navLabel });
     expect([...navigation.querySelectorAll('button')].map((button) => button.textContent)).toEqual([
+      'Ciudadanía',
       'Entidades',
       'Voluntarios',
       'AHC',
@@ -93,12 +94,12 @@ describe('HomePage', () => {
     expect(screen.getByRole('link', { name: es.header.login }).getAttribute('href')).toBe('/login');
   });
 
-  it('keeps one menu open at a time with the destinations of the current site', () => {
+  it('keeps one menu open at a time and points it to the internal pages', () => {
     renderHome();
 
     const entities = openMenu('Entidades');
     expect(hrefsOf(entities)).toContain(
-      'https://www.asociacionhuelladecarbono.org/registro-miteco/',
+      '/entidades/registro-miteco',
     );
 
     const volunteersButton = screen.getByRole('button', { name: 'Voluntarios' });
@@ -107,7 +108,7 @@ describe('HomePage', () => {
     expect(entities.isConnected).toBe(false);
     expect(volunteersButton.getAttribute('aria-expanded')).toBe('true');
     expect(hrefsOf(document.getElementById(volunteersButton.getAttribute('aria-controls')))).toContain(
-      'https://www.asociacionhuelladecarbono.org/itinerario-formativo-de-los-voluntarios/',
+      '/voluntariado/itinerario',
     );
 
     expect(hrefsOf(openMenu('AHC'))).toEqual(
@@ -133,13 +134,13 @@ describe('HomePage', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('translates the menus and points them to the pages of each language', () => {
+  it('translates the menus', () => {
     renderHome();
     chooseLanguage('Català');
 
     expect(screen.getByRole('button', { name: 'Voluntaris' })).toBeTruthy();
     expect(hrefsOf(openMenu('Entitats'))).toContain(
-      'https://www.asociacionhuelladecarbono.org/ca/registre-miteco/',
+      '/entidades/registro-miteco',
     );
   });
 
@@ -148,7 +149,7 @@ describe('HomePage', () => {
     const panel = openMenu(es.header.contactLabel);
 
     expect(hrefsOf(panel)).toEqual(expect.arrayContaining([
-      'https://www.asociacionhuelladecarbono.org/contacto-para-servicios-gratuitos-de-huella-de-carbono/',
+      '/contacto',
       'mailto:info@asociacionhuelladecarbono.org',
       'https://www.facebook.com/asohuecar',
       'https://www.linkedin.com/company/asociacionhuelladecarbono/',
@@ -251,15 +252,16 @@ describe('HomePage', () => {
     expect(screen.queryAllByRole('img')).toHaveLength(0);
   });
 
-  it('sends volunteers to Hacesfalta and keeps the other calls to action on register', () => {
+  it('sends each profile to its page and the closing call to action to register', () => {
     renderHome();
     const href = (name) => screen.getByRole('link', { name }).getAttribute('href');
-    expect(href(es.audiences.items[2].cta.label)).toBe(
-      'https://www.hacesfalta.org/oportunidades/Default.aspx?fCategorias=&clave=asociacion+huella+de+carbono',
-    );
-    for (const label of [es.hero.primaryCta.label, es.audiences.items[0].cta.label, es.closing.cta.label]) {
-      expect(href(label)).toBe('/register');
-    }
+    expect(es.audiences.items.map((item) => href(item.cta.label))).toEqual([
+      '/ciudadania',
+      '/entidades',
+      '/voluntariado',
+    ]);
+    expect(href(es.hero.primaryCta.label)).toBe('#a-quien');
+    expect(href(es.closing.cta.label)).toBe('/register');
   });
 
   it('places the attributed story before the closing call to action and keeps the full text collapsed', () => {
@@ -280,7 +282,7 @@ describe('HomePage', () => {
     expect(storyParagraph.querySelector('strong').className).toContain('text-brand-dark');
     expect(
       screen.getByRole('link', { name: es.impactStory.contactCta }).getAttribute('href'),
-    ).toBe('#contacto');
+    ).toBe('/contacto');
     expect(story.querySelectorAll('dl > div')).toHaveLength(5);
     expect(story.querySelector('dl dd').textContent).toBe('63.528');
     expect(document.getElementById('herramientas').compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

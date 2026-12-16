@@ -19,9 +19,21 @@ export const LINKS = {
   volunteering:
     'https://www.hacesfalta.org/oportunidades/Default.aspx?fCategorias=&clave=asociacion+huella+de+carbono',
   // Las páginas legales siguen publicadas solo en la web original.
-  legal: 'https://www.asociacionhuelladecarbono.org/aviso-legal/',
-  privacy: 'https://www.asociacionhuelladecarbono.org/politica-de-privacidad/',
-  cookies: 'https://www.asociacionhuelladecarbono.org/politica-de-cookies/',
+  legal: {
+    es: 'https://www.asociacionhuelladecarbono.org/aviso-legal/',
+    ca: 'https://www.asociacionhuelladecarbono.org/ca/avis-legal/',
+    en: 'https://www.asociacionhuelladecarbono.org/en/legal-warning/',
+  },
+  privacy: {
+    es: 'https://www.asociacionhuelladecarbono.org/politica-de-privacidad/',
+    ca: 'https://www.asociacionhuelladecarbono.org/ca/politica-de-privadesa/',
+    en: 'https://www.asociacionhuelladecarbono.org/en/privacy-policy/',
+  },
+  cookies: {
+    es: 'https://www.asociacionhuelladecarbono.org/politica-de-cookies/',
+    ca: 'https://www.asociacionhuelladecarbono.org/ca/politica-de-cookies/',
+    en: 'https://www.asociacionhuelladecarbono.org/en/cookies-policy/',
+  },
 };
 
 export const IMPACT_VALUES = [63528, 381188, 500, 218, 30489];

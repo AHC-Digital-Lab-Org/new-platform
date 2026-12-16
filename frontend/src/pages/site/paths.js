@@ -1,0 +1,23 @@
+// Rutas internas de las páginas informativas, indexadas por el id de su contenido.
+export const PATHS = {
+  association: '/asociacion',
+  team: '/asociacion/equipo',
+  partners: '/asociacion/partners',
+  pact: '/asociacion/pacto-por-el-clima',
+  citizens: '/ciudadania',
+  citizensFaq: '/ciudadania/preguntas-frecuentes',
+  campus: '/campus',
+  entities: '/entidades',
+  mandatory: '/entidades/es-obligatorio',
+  measure: '/entidades/medir',
+  reduction: '/entidades/plan-de-reduccion',
+  miteco: '/entidades/registro-miteco',
+  risks: '/entidades/riesgos',
+  entitiesFaq: '/entidades/preguntas-frecuentes',
+  volunteers: '/voluntariado',
+  itinerary: '/voluntariado/itinerario',
+  areas: '/voluntariado/areas',
+  volunteersFaq: '/voluntariado/preguntas-frecuentes',
+  faq: '/preguntas-frecuentes',
+  contact: '/contacto',
+};
