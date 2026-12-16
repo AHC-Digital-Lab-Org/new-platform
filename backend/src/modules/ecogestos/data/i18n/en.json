@@ -1,0 +1,450 @@
+{
+  "categorias": {
+    "Movilidad y transporte": "Mobility and transport",
+    "Energía y vivienda": "Energy and housing",
+    "Alimentación": "Food",
+    "Consumo y compras": "Consumption and shopping",
+    "Residuos y plásticos": "Waste and plastics",
+    "Agua": "Water",
+    "Finanzas sostenibles": "Sustainable finance",
+    "Ocio, cuidados y comunidad": "Leisure, care and community"
+  },
+  "subcategorias": {
+    "Organización del transporte personal": "Organising personal transport",
+    "Transporte público": "Public transport",
+    "Transporte compartido": "Shared transport",
+    "Transporte no motorizado": "Non-motorised transport",
+    "Alternativas al transporte": "Alternatives to travel",
+    "Vehículos personales": "Private vehicles",
+    "Aviación": "Aviation",
+    "Consumo fantasma": "Standby power",
+    "Iluminación": "Lighting",
+    "Calefacción y refrigeración": "Heating and cooling",
+    "Energías renovables": "Renewable energy",
+    "Electrodomésticos": "Household appliances",
+    "Eficiencia energética": "Energy efficiency",
+    "Dieta y proteínas": "Diet and protein",
+    "Planificación y preparación de comidas": "Meal planning and preparation",
+    "Apoyo a la agricultura local": "Supporting local farming",
+    "Reducción del desperdicio": "Waste reduction",
+    "Sostenibilidad y consumo responsable": "Sustainability and responsible consumption",
+    "Moda sostenible": "Sustainable fashion",
+    "Reparación y reutilización": "Repair and reuse",
+    "Reducción de plásticos": "Cutting plastic",
+    "Consumo consciente y minimalismo": "Mindful consumption and minimalism",
+    "Consumo digital": "Digital consumption",
+    "Reciclaje": "Recycling",
+    "Compostaje": "Composting",
+    "Reutilización y economía circular": "Reuse and circular economy",
+    "Ahorro en el baño": "Saving water in the bathroom",
+    "Eficiencia en el baño": "Bathroom efficiency",
+    "Riego eficiente": "Efficient watering",
+    "Mantenimiento del hogar": "Home maintenance",
+    "Banca ética": "Ethical banking",
+    "Inversión responsable": "Responsible investment",
+    "Participación comunitaria": "Community participation",
+    "Comunidad y colaboración": "Community and collaboration"
+  },
+  "dificultades": { "muy fácil": "very easy", "fácil": "easy", "moderada": "moderate", "avanzada": "advanced" },
+  "costes": { "sin coste": "no cost", "bajo": "low cost", "variable": "variable cost" },
+  "perfiles": { "ciudadano": "citizen", "familia": "family", "empleado": "employee", "comunidad": "community" },
+  "periodos": { "anual": "yearly" },
+  "fuentes": {
+    "estimación AHC": "AHC estimate",
+    "MITECO - Factor emisión coche convencional 0,17 kg CO2/km": "MITECO - Emission factor for a conventional car, 0.17 kg CO2/km",
+    "estimación AHC basada en factor MITECO 0,17 kg CO2/km": "AHC estimate based on the MITECO factor of 0.17 kg CO2/km",
+    "MITECO; estimación AHC": "MITECO; AHC estimate",
+    "MITECO; estimación AHC basada en km/año": "MITECO; AHC estimate based on km/year",
+    "IDAE - Guía conducción eficiente": "IDAE - Efficient driving guide",
+    "IDAE - Guía de conducción eficiente 2024": "IDAE - Efficient driving guide 2024",
+    "ICAO Carbon Emissions Calculator; GHG Protocol": "ICAO Carbon Emissions Calculator; GHG Protocol",
+    "IDAE; factor de emisión electricidad España 0,22 kg CO2/kWh (REE 2024)": "IDAE; Spanish electricity emission factor of 0.22 kg CO2/kWh (REE 2024)",
+    "IDAE; equivalencias LED estándar": "IDAE; standard LED equivalences",
+    "IDAE; Ministerio para la Transición Ecológica": "IDAE; Spanish Ministry for Ecological Transition",
+    "REE - Informe del sistema eléctrico 2024": "REE - Electricity system report 2024",
+    "IDAE; Energy Saving Trust": "IDAE; Energy Saving Trust",
+    "IDAE; factor emisión electricidad REE 2024": "IDAE; REE 2024 electricity emission factor",
+    "IDAE": "IDAE",
+    "IDAE; OCU - Consumo fantasma en hogares españoles": "IDAE; OCU - Standby power in Spanish homes",
+    "IDAE - Guía de Ahorro y Eficiencia Energética": "IDAE - Energy saving and efficiency guide",
+    "FAO - Livestock's Long Shadow; MITECO": "FAO - Livestock's Long Shadow; MITECO",
+    "FAO; WRAP - The food we waste": "FAO; WRAP - The food we waste",
+    "Manual de Buenas Prácticas AHC; CompartoClima": "AHC Good Practice Manual; CompartoClima",
+    "Oxford - Poore & Nemecek 2018; estimación AHC": "Oxford - Poore & Nemecek 2018; AHC estimate",
+    "WRAP; estimación AHC": "WRAP; AHC estimate",
+    "estimación AHC; WRAP": "AHC estimate; WRAP",
+    "NOVA classification; estimación AHC": "NOVA classification; AHC estimate",
+    "Ellen MacArthur Foundation; estimación AHC": "Ellen MacArthur Foundation; AHC estimate",
+    "iFixit; Right to Repair Europe": "iFixit; Right to Repair Europe",
+    "estimación AHC; Ellen MacArthur Foundation": "AHC estimate; Ellen MacArthur Foundation",
+    "estimación AHC; The Minimalists": "AHC estimate; The Minimalists",
+    "The Shift Project; estimación AHC": "The Shift Project; AHC estimate",
+    "European Environment Agency; Ecolabel UE": "European Environment Agency; EU Ecolabel",
+    "MITECO - Plan PNIR; Ecoembes": "MITECO - PNIR plan; Ecoembes",
+    "ARC - Agència de Residus de Catalunya; MITECO": "ARC - Waste Agency of Catalonia; MITECO",
+    "MITECO; AENOR - Agua de grifo en España": "MITECO; AENOR - Tap water in Spain",
+    "estimación AHC; Greenpeace - Plásticos 2023": "AHC estimate; Greenpeace - Plastics 2023",
+    "Ley 7/2022 de Residuos y Suelos Contaminados; estimación AHC": "Spanish Law 7/2022 on Waste and Contaminated Soils; AHC estimate",
+    "AEMET; MITECO; estimación AHC": "AEMET; MITECO; AHC estimate",
+    "MITECO; Agencia Catalana de l'Aigua": "MITECO; Catalan Water Agency",
+    "MITECO; OCU": "MITECO; OCU",
+    "Ministerio de Agricultura; MITECO": "Spanish Ministry of Agriculture; MITECO",
+    "MITECO; OCU - Ahorro de agua": "MITECO; OCU - Saving water",
+    "Observatorio de Finanzas Sostenibles; Triodos Bank": "Sustainable Finance Observatory; Triodos Bank",
+    "MSCI ESG Ratings; Morningstar Sustainability Rating": "MSCI ESG Ratings; Morningstar Sustainability Rating",
+    "estimación AHC; campaña Let's Do It World": "AHC estimate; Let's Do It World campaign",
+    "estimación AHC; Shareable.net": "AHC estimate; Shareable.net"
+  },
+  "gestos": {
+    "ECO-MOV-001": {
+      "nombre": "Plan efficient routes before heading out",
+      "resumen": "Organise your trips to drive fewer kilometres and save time and fuel",
+      "impactoTexto": "AHC estimate: 15-40 kg CO2/year",
+      "pasos": ["Before you leave, check the map and group your errands into a single trip", "Use Google Maps or a similar tool to find the shortest route", "Share the route plan with whoever is coming with you or with colleagues who make the same journey"],
+      "evidencia": "Screenshot of the planned route on your phone"
+    },
+    "ECO-MOV-002": {
+      "nombre": "Use public transport for daily city journeys",
+      "resumen": "Swap your private car for the bus, metro or train in the city",
+      "impactoTexto": "200-900 kg CO2/year depending on daily km and the vehicle replaced",
+      "pasos": ["Check your city’s lines and timetables in the official transport app", "Get a monthly pass or a top-up card", "Try the route for a week and assess how long it takes"],
+      "evidencia": "Photo of your transport pass or screenshot of the app"
+    },
+    "ECO-MOV-003": {
+      "nombre": "Share a car to work with colleagues (carpooling)",
+      "resumen": "Split the daily car journey between 2 or more people and halve your emissions",
+      "impactoTexto": "300-600 kg CO2/year (assuming 20 km/day, 220 working days)",
+      "pasos": ["Find colleagues who live nearby or in the same direction", "Set up a WhatsApp group or use BlablaCar Daily", "Agree a weekly rota for who drives", "Share fuel costs fairly"],
+      "evidencia": "Screenshot of the group or the carpooling app"
+    },
+    "ECO-MOV-004": {
+      "nombre": "Cycle for city journeys under 5 km",
+      "resumen": "Swap your car or motorbike for a bike on frequent short trips",
+      "impactoTexto": "120-400 kg CO2/year depending on frequency and the vehicle replaced",
+      "pasos": ["Identify the regular journeys under 5 km that you make by car", "Check which cycle lanes are available in your city", "Start with 2 days a week and build up gradually", "Wear a helmet and use lights"],
+      "evidencia": "Trip log in a cycling app (Strava, komoot)"
+    },
+    "ECO-MOV-005": {
+      "nombre": "Walk on everyday journeys under 2 km",
+      "resumen": "Cut emissions and improve your health by going on foot instead of by car",
+      "impactoTexto": "50-150 kg CO2/year depending on the yearly km replaced",
+      "pasos": ["Work out which frequent destinations are less than 20 minutes away on foot", "Set a time to leave earlier when you are walking", "Wear comfortable shoes and use the time to listen to podcasts or unwind"],
+      "evidencia": "Step counter on your phone or smartwatch"
+    },
+    "ECO-MOV-006": {
+      "nombre": "Work from home at least 1 day a week",
+      "resumen": "Cut commuting and the emissions that come with it",
+      "impactoTexto": "100-300 kg CO2/year depending on the distance to work and the type of vehicle",
+      "pasos": ["Talk to your manager to agree on a remote working day", "Set up a workspace at home with a good connection", "Keep track of the days you avoid commuting", "Tell your team what you have saved"],
+      "evidencia": "Extract from your work calendar showing remote days"
+    },
+    "ECO-MOV-007": {
+      "nombre": "Check your tyre pressure every month",
+      "resumen": "Properly inflated tyres cut fuel consumption by up to 3%",
+      "impactoTexto": "30-80 kg CO2/year for a mid-size vehicle",
+      "pasos": ["Look up the recommended pressure in the car manual or on the driver’s door", "Go to a petrol station with an air compressor (usually free)", "Inflate all four tyres to the correct pressure", "Repeat every 30 days or before a long journey"],
+      "evidencia": "Photo of the pressure display at the petrol station"
+    },
+    "ECO-MOV-008": {
+      "nombre": "Drive efficiently (eco-driving)",
+      "resumen": "Changing gear at low revs and keeping a steady speed saves up to 15% of fuel",
+      "impactoTexto": "100-250 kg CO2/year depending on yearly mileage",
+      "pasos": ["Shift up before 2,500 rpm", "Keep a steady speed and avoid harsh acceleration", "Anticipate braking and let the car coast", "Switch off the engine if you will be stopped for more than 60 seconds"],
+      "evidencia": "Fuel consumption reading from the car dashboard (litres/100 km)"
+    },
+    "ECO-MOV-009": {
+      "nombre": "Plan your shopping to make fewer car journeys",
+      "resumen": "Grouping errands and shopping into one trip cuts kilometres and emissions",
+      "impactoTexto": "50-150 kg CO2/year",
+      "pasos": ["Write a weekly shopping list before you go out", "Group the day’s errands into a single outing", "Consider your local supermarket instead of distant shopping centres", "Buy non-perishable items online if delivery is more efficient"],
+      "evidencia": "Digital shopping list (screenshot)"
+    },
+    "ECO-MOV-010": {
+      "nombre": "Choose a direct flight and offset your air travel emissions",
+      "resumen": "A flight with a stopover can emit up to 50% more than a direct one; offsetting reduces the remaining impact",
+      "impactoTexto": "Variable: Madrid-Barcelona flight ≈ 100 kg CO2; Madrid-New York ≈ 600 kg CO2",
+      "pasos": ["Always look for a direct flight, even if it costs a bit more", "Calculate the emissions with the ICAO calculator or a similar one", "Offset the emissions through a validated project (Gold Standard, VCS)", "Consider whether the journey could be made by train"],
+      "evidencia": "Confirmation of carbon offsetting through a certified project"
+    },
+    "ECO-ENE-001": {
+      "nombre": "Switch devices off completely instead of leaving them on standby",
+      "resumen": "Standby power accounts for up to 10% of the yearly electricity bill",
+      "impactoTexto": "40-80 kg CO2/year; 15-30 € saved per year",
+      "pasos": ["Identify the devices that leave a pilot light on (TV, router, microwave)", "Fit power strips with individual switches (< 10 €)", "Switch the power strip off when you go out or go to bed", "Unplug chargers when they are not in use"],
+      "evidencia": "Electricity bill before and after, comparing consumption in kWh"
+    },
+    "ECO-ENE-002": {
+      "nombre": "Replace every light bulb at home with LEDs",
+      "resumen": "LED bulbs use up to 80% less than incandescent ones and last 15 times longer",
+      "impactoTexto": "50-120 kg CO2/year in an average home; 30-60 € saved per year",
+      "pasos": ["Make a list of your current bulbs (wattage and fitting)", "Buy LED equivalents (a 10W LED bulb = 60W incandescent)", "Change them all in one afternoon", "Take the old ones to a recycling centre"],
+      "evidencia": "Photo of the receipt for the LED bulbs"
+    },
+    "ECO-ENE-003": {
+      "nombre": "Set the thermostat to 19-20°C in winter and 24-25°C in summer",
+      "resumen": "Every extra degree of heating means 7% more energy consumption",
+      "impactoTexto": "80-200 kg CO2/year in an average home",
+      "pasos": ["Fit a programmable thermostat (from 20 €) if you do not have one", "Set 19°C for the hours you are in and 15°C for sleeping or when you are away", "In summer, do not set the air conditioning below 24°C", "Put on warmer clothes at home before turning up the heating"],
+      "evidencia": "Photo of the thermostat showing the set temperature"
+    },
+    "ECO-ENE-004": {
+      "nombre": "Switch to 100% renewable electricity",
+      "resumen": "Moving to a green tariff or supplier eliminates the emissions from your electricity use",
+      "impactoTexto": "200-500 kg CO2/year depending on household consumption",
+      "pasos": ["Check your current supplier’s website and look for a green tariff", "Compare prices on the CNMC comparison tool", "Sign up with a certified supplier (Som Energia, Holaluz, etc.)", "Ask for the renewable origin certificate"],
+      "evidencia": "Contract or bill stating 100% renewable energy"
+    },
+    "ECO-ENE-005": {
+      "nombre": "Wash clothes at 30°C instead of 60°C",
+      "resumen": "90% of a washing machine’s energy use goes on heating the water",
+      "impactoTexto": "30-60 kg CO2/year; 15-25 € saved on electricity",
+      "pasos": ["Select the 30°C programme on your washing machine", "Use a detergent suited to cold water (almost all of them are)", "Always fill the machine to its maximum capacity", "Keep 60°C only for very dirty clothes or those of people who are ill"],
+      "evidencia": "Photo of the washing machine temperature dial at 30°C"
+    },
+    "ECO-ENE-006": {
+      "nombre": "Air-dry your clothes instead of using a tumble dryer",
+      "resumen": "A tumble dryer uses between 1.5 and 3 kWh per cycle",
+      "impactoTexto": "80-180 kg CO2/year based on 200 cycles a year",
+      "pasos": ["Set up an indoor or balcony clothes airer if you have no yard", "Plan your washing early enough for it to air-dry", "In winter, hang clothes near a radiator but not touching it", "Use the dryer only when it is essential"],
+      "evidencia": "Photo of the clothes airer in use"
+    },
+    "ECO-ENE-007": {
+      "nombre": "Run the washing machine and dishwasher only with a full load",
+      "resumen": "A half-load cycle uses almost as much energy as a full one",
+      "impactoTexto": "30-70 kg CO2/year depending on the cycles avoided",
+      "pasos": ["Do not run the washing machine or dishwasher at less than 80% capacity", "Collect dirty laundry or dishes until you have a full load", "Use the ECO mode if your appliance has one", "Schedule the cycle for off-peak hours (22h-12h) if you have a time-of-use tariff"],
+      "evidencia": "Photo of the appliance with a full load"
+    },
+    "ECO-ENE-008": {
+      "nombre": "Fit switched power strips where your electronics are",
+      "resumen": "They let you cut standby power to TVs, computers and consoles with a single click",
+      "impactoTexto": "30-60 kg CO2/year; a power strip costs 8-15 €",
+      "pasos": ["Find the spots at home where several electronic devices are plugged in", "Buy power strips with a switch for each socket (< 15 €)", "Plug them in and tidy the cables", "Switch off the whole strip when you go out or go to bed"],
+      "evidencia": "Photo of the power strip installed and switched off"
+    },
+    "ECO-ENE-009": {
+      "nombre": "Make the most of natural light during the day",
+      "resumen": "Setting up your work or study space by a window removes the cost of artificial lighting",
+      "impactoTexto": "10-30 kg CO2/year",
+      "pasos": ["Put your desk or work area near the window", "Clean the windows regularly to let in as much light as possible", "Use pale curtains or blinds that soften the light without blocking it", "Turn off artificial lights when natural light is enough"],
+      "evidencia": "Photo of the workspace with enough natural light and no lamps on"
+    },
+    "ECO-ENE-010": {
+      "nombre": "Carry out a basic home energy audit",
+      "resumen": "Knowing where and how much your home consumes is the first step to cutting back",
+      "impactoTexto": "It varies; it identifies potential savings of 200-600 kg CO2/year",
+      "pasos": ["Note down your appliances and their power rating (W) on a sheet", "Estimate how many hours a day each one is used", "Work out kWh/year: (power x hours x 365) / 1000", "Identify the 3 biggest consumers and draw up a reduction plan", "Compare the bills from the last 12 months"],
+      "evidencia": "Completed audit table with the 5 biggest consumers"
+    },
+    "ECO-ALI-001": {
+      "nombre": "Cut beef to 1 time a week at most",
+      "resumen": "Beef emits up to 27 kg CO2 per kg produced, the food with the largest footprint",
+      "impactoTexto": "300-600 kg CO2/year when moving from daily to weekly consumption",
+      "pasos": ["Identify the days you eat veal or beef and the dishes involved", "Replace them with pulses, chicken, pork or fish (smaller footprint)", "When you do eat beef, choose domestic, extensively reared meat", "Try new recipes with tofu, tempeh or seitan once a week"],
+      "evidencia": "Weekly menu log in a food app or notebook"
+    },
+    "ECO-ALI-002": {
+      "nombre": "Plan the weekly menu before you shop",
+      "resumen": "Planning stops you overbuying and cuts food waste, which is responsible for 8% of global emissions",
+      "impactoTexto": "50-150 kg CO2/year by cutting waste in an average home",
+      "pasos": ["Every Sunday, spend 10 minutes planning the week’s meals", "Write your shopping list from the menu", "Buy only what is on the list", "Check the fridge before going to the supermarket so you use what you already have"],
+      "evidencia": "Photo of the weekly menu, written down or in an app"
+    },
+    "ECO-ALI-003": {
+      "nombre": "Buy seasonal and local produce",
+      "resumen": "Seasonal local food has a footprint 3 to 5 times smaller than out-of-season imports",
+      "impactoTexto": "80-200 kg CO2/year by replacing 50% of your shopping",
+      "pasos": ["Download a calendar of seasonal fruit and vegetables for your region", "Favour the local market or the domestic produce section in the supermarket", "Join a food co-op or CSA in your neighbourhood", "Preserve surpluses (freezing, jams) when production peaks"],
+      "evidencia": "Receipt from a local market or CSA"
+    },
+    "ECO-ALI-004": {
+      "nombre": "Swap one meal a day for a plant-based or vegetarian option",
+      "resumen": "A plant-based diet can cut your personal food footprint by up to 50%",
+      "impactoTexto": "150-400 kg CO2/year depending on your starting point",
+      "pasos": ["Choose lunch or dinner to make vegetarian", "Explore recipes with pulses, eggs, cheese, tofu or seitan", "Start with one day a week and build up gradually", "Follow plant-based cooking accounts for inspiration"],
+      "evidencia": "Photo of the meal or an entry in a food app"
+    },
+    "ECO-ALI-005": {
+      "nombre": "Turn leftovers into new recipes",
+      "resumen": "In Spain 31 kg of food per person is wasted every year; each kg of wasted food generates between 2 and 5 kg CO2e",
+      "impactoTexto": "30-100 kg CO2/year by halving food waste",
+      "pasos": ["After dinner, store the leftovers in a container labelled with the date", "Plan for the leftovers to be the next day’s lunch", "Learn 3 recipes for using up food (croquettes, soups, stir-fries)", "Check the fridge every 3 days and use what is about to expire"],
+      "evidencia": "Photo of the dish made from leftovers"
+    },
+    "ECO-ALI-006": {
+      "nombre": "Buy loose food to cut plastic packaging and its CO2",
+      "resumen": "Packaging accounts for 30% of the plastic produced worldwide; buying loose removes it",
+      "impactoTexto": "2-8 kg of plastic/year avoided; 10-30 kg CO2/year",
+      "pasos": ["Find bulk shops or loose-food sections in supermarkets near you", "Take jars or reusable cloth bags", "Start with what you eat most (pulses, pasta, nuts)", "Compare prices: loose products are usually cheaper"],
+      "evidencia": "Photo of the filled jars at home"
+    },
+    "ECO-ALI-007": {
+      "nombre": "Take a packed lunch to work instead of buying packaged food",
+      "resumen": "Avoiding single-use packaging at work lunches cuts plastic and production CO2",
+      "impactoTexto": "5-15 kg of plastic/year; 10-30 kg CO2/year",
+      "pasos": ["Buy an airtight lunch box made of glass or stainless steel", "Use dinner leftovers to pack your lunch the night before", "Take reusable cutlery", "Tell your colleagues about it to multiply the effect"],
+      "evidencia": "Photo of the packed lunch box"
+    },
+    "ECO-ALI-008": {
+      "nombre": "Eat fewer ultra-processed foods",
+      "resumen": "Ultra-processed foods have a production footprint per kg 2-5 times higher than equivalent fresh food",
+      "impactoTexto": "30-80 kg CO2/year by cutting 50% of the ultra-processed food in your trolley",
+      "pasos": ["Read the label: if it has more than 5 ingredients or ones you do not recognise, it is ultra-processed", "Make homemade versions of things you usually buy processed (bread, sauces, snacks)", "Swap snacks for fresh fruit or nuts", "Limit takeaway orders to 1 time/week at most"],
+      "evidencia": "Comparison of your shopping trolley before and after"
+    },
+    "ECO-CON-001": {
+      "nombre": "Buy second-hand clothes instead of new ones",
+      "resumen": "Producing a conventional cotton T-shirt emits 2.1 kg CO2 and uses 2,700 litres of water",
+      "impactoTexto": "100-300 kg CO2/year by replacing 50% of clothing purchases",
+      "pasos": ["Before buying new clothes, look on Vinted, Wallapop or in second-hand shops in your city", "Pay attention to the quality and condition of the garments", "If you buy new, choose GOTS-certified or fair trade brands", "Sell or donate the clothes you do not wear"],
+      "evidencia": "Screenshot of your Vinted/Wallapop profile or receipt from a second-hand shop"
+    },
+    "ECO-CON-002": {
+      "nombre": "Repair things before replacing them",
+      "resumen": "Repairing extends the life of products and avoids the emissions from making new ones",
+      "impactoTexto": "50-150 kg CO2/year depending on the kind of items repaired",
+      "pasos": ["When something breaks, look for a repair tutorial on YouTube before throwing it away", "Visit a repair café or local workshop for electrical or sewing repairs", "Favour brands that offer spare parts (Fairphone, iFixit)", "Learn to sew on buttons and do basic mending"],
+      "evidencia": "Photo of the repaired item before and after"
+    },
+    "ECO-CON-003": {
+      "nombre": "Always take a reusable cloth bag shopping",
+      "resumen": "Each disposable plastic bag emits 0.01-0.04 kg CO2 and takes 500 years to break down",
+      "impactoTexto": "1-4 kg CO2/year (50-200 plastic bags avoided)",
+      "pasos": ["Keep a foldable cloth bag in your handbag or backpack so you always have it", "Leave reusable bags in the car or by the door", "If you forget your bag, carry items without one if you can", "Use reusable mesh bags for fruit and vegetables too"],
+      "evidencia": "Photo of the reusable bags in use at the supermarket"
+    },
+    "ECO-CON-004": {
+      "nombre": "Apply the 48-hour rule before any impulse purchase",
+      "resumen": "Impulse buying leads to unused items and needlessly increases the production footprint",
+      "impactoTexto": "100-400 kg CO2/year by avoiding unnecessary purchases",
+      "pasos": ["When you feel the urge to buy something, add it to a wish list", "Wait 48 hours before deciding whether to buy it", "Ask yourself: do I really need it? Do I have something similar? Could I borrow it?", "If after 48h you still want it and need it, make an informed purchase"],
+      "evidencia": "Record of avoided purchases on your wish list (screenshot)"
+    },
+    "ECO-CON-005": {
+      "nombre": "Use the public library instead of buying new books and DVDs",
+      "resumen": "Producing a new book emits about 1 kg CO2; borrowing one emits practically 0",
+      "impactoTexto": "5-20 kg CO2/year depending on the number of books read",
+      "pasos": ["Find your nearest public library and get a card (free)", "Use the online catalogue to reserve books without travelling", "For ebooks, use Libby or your library’s digital service", "Take part in book swaps or use BookMooch"],
+      "evidencia": "Library card or screenshot of the digital catalogue"
+    },
+    "ECO-CON-006": {
+      "nombre": "Shrink your digital footprint by deleting unneeded emails and files",
+      "resumen": "Data centres use 1-2% of the world’s electricity; clearing out data reduces that demand",
+      "impactoTexto": "5-15 kg CO2/year by deleting 10,000 emails and freeing 50 GB of cloud storage",
+      "pasos": ["Delete bulk emails and newsletters you do not read", "Download from Drive/iCloud any files you do not need in the cloud", "Cancel streaming subscriptions you do not use", "Set streaming quality to what you actually need (not always 4K)"],
+      "evidencia": "Screenshot of your inbox before and after"
+    },
+    "ECO-CON-007": {
+      "nombre": "Choose products with an ecolabel or environmental certification",
+      "resumen": "Labels such as Blue Angel, the EU Ecolabel or FSC guarantee verified environmental criteria",
+      "impactoTexto": "30-100 kg CO2/year depending on what you buy",
+      "pasos": ["Learn to recognise the main labels: EU Ecolabel (green flower), Blue Angel, FSC, GOTS", "For cleaning products, look for the EU Ecolabel", "For wood and paper, look for FSC or PEFC", "For textiles, look for GOTS or OEKO-TEX", "Compare with uncertified products to see whether you can afford the price difference"],
+      "evidencia": "Photo at home of the product with an ecolabel"
+    },
+    "ECO-RES-001": {
+      "nombre": "Sort your waste correctly into the 5 streams",
+      "resumen": "Recycling properly keeps valuable materials out of landfill and cuts production emissions",
+      "impactoTexto": "30-80 kg CO2/year in a 3-person home that sorts correctly",
+      "pasos": ["Set up 5 bins at home: organic (brown), packaging (yellow), paper (blue), glass (green), general waste (grey)", "Check your council’s recycling guide if in doubt", "Use the CleanApp app or similar to find special collection points", "Take special waste (batteries, medicines, clothes) to the collection points"],
+      "evidencia": "Photo of the sorting system set up at home"
+    },
+    "ECO-RES-002": {
+      "nombre": "Compost organic waste at home or at a community site",
+      "resumen": "44% of municipal waste is organic; composting turns it into fertiliser and stops it rotting in landfill (methane)",
+      "impactoTexto": "80-200 kg CO2eq/year in a 3-person home",
+      "pasos": ["Get a home composter (many councils give them away)", "Learn what goes in: fruit and vegetable scraps, paper, garden waste", "Add it in layers, alternating wet and dry", "Turn it every week and keep it suitably moist", "In 3-6 months you will have compost for your plants or vegetable patch"],
+      "evidencia": "Photo of the composter in progress"
+    },
+    "ECO-RES-003": {
+      "nombre": "Swap bottled water for tap or filtered water",
+      "resumen": "Producing a 1.5-litre plastic water bottle emits 0.3-0.6 kg CO2",
+      "impactoTexto": "35-70 kg CO2/year by drinking 2 litres/day of filtered water instead of bottled",
+      "pasos": ["Check the quality of your local water on the council website", "If you want better taste, fit a jug filter (from 20 €) or a tap filter", "Buy a reusable stainless steel or glass bottle", "Always carry the bottle with you so you do not need to buy water in plastic"],
+      "evidencia": "Photo of the reusable bottle and the installed filter"
+    },
+    "ECO-RES-004": {
+      "nombre": "Swap disposable cups and containers for reusable ones",
+      "resumen": "Disposable coffee cups generate 25,000 tonnes of waste a year in Spain",
+      "impactoTexto": "3-8 kg of plastic/year; 10-25 kg CO2/year",
+      "pasos": ["Buy a reusable steel flask or cup (from 10 €)", "Ask for coffee in your own cup at the café; many places give a discount", "Use a reusable lunch box to carry food", "Turn down straws, cutlery and single-serve sauce packets in restaurants"],
+      "evidencia": "Photo of the reusable flask or cup in use"
+    },
+    "ECO-RES-005": {
+      "nombre": "Donate or sell things instead of binning them",
+      "resumen": "A donated sofa avoids extracting raw materials and making a new one (500-1,000 kg CO2)",
+      "impactoTexto": "100-500 kg CO2/year depending on the kind of items",
+      "pasos": ["Before throwing anything away, ask yourself whether someone else could use it", "List it on Wallapop, Facebook Marketplace or neighbourhood groups", "Take it to second-hand shops (Humana, Red Cross, local ones)", "Donate items of value to time banks, food banks or neighbourhood associations"],
+      "evidencia": "Photo of the second-hand listing or confirmation of the donation"
+    },
+    "ECO-RES-006": {
+      "nombre": "Avoid disposable plastic straws, cutlery and bags",
+      "resumen": "Spain uses 5,000 million straws a year; they are banned by the Waste Law but still very common",
+      "impactoTexto": "0.5-2 kg of plastic/year; 2-8 kg CO2/year",
+      "pasos": ["Carry a reusable bamboo or steel straw in your bag or backpack", "When ordering in bars and restaurants, say clearly “no straw”", "Take reusable metal cutlery with you", "At fairs or events, turn down disposable cutlery"],
+      "evidencia": "Photo of the reusable kit (straw + cutlery)"
+    },
+    "ECO-AGU-001": {
+      "nombre": "Catch the cold shower water while it heats up",
+      "resumen": "Between 6 and 12 litres of water are lost before it runs hot; that water can be used for watering or mopping",
+      "impactoTexto": "2,000-4,000 litres of water/year",
+      "pasos": ["Put a bucket or tub in the shower before turning on the tap", "Take the bucket out once the water runs hot", "Use that water to water plants, mop the floor or flush the toilet", "Repeat every time you shower"],
+      "evidencia": "Photo of the bucket collecting water in the shower"
+    },
+    "ECO-AGU-002": {
+      "nombre": "Keep showers under 5 minutes",
+      "resumen": "Each minute in the shower uses between 9 and 15 litres of water; a 10-minute shower is 100-150 litres",
+      "impactoTexto": "10,000-30,000 litres/year in a 3-person home",
+      "pasos": ["Set your phone timer to 5 minutes before getting into the shower", "Get wet, turn off the tap while you soap up and turn it on again to rinse", "Fit a low-flow shower head to use less water without losing comfort", "Write down how long you take during the first week to become aware of it"],
+      "evidencia": "Screenshot of the phone timer after your shower"
+    },
+    "ECO-AGU-003": {
+      "nombre": "Fit a low-flow shower head",
+      "resumen": "It cuts the flow from 12-15 litres/minute to 6-8 litres/minute with no noticeable loss of comfort",
+      "impactoTexto": "15,000-30,000 litres/year; 20-50 € saved on water and heating bills",
+      "pasos": ["Buy a low-flow shower head (< 20 €) at any hardware shop or on Amazon", "Remove the old head with an adjustable spanner", "Wrap PTFE tape around the thread and screw on the new one", "Check for leaks and enjoy the savings"],
+      "evidencia": "Photo of the low-flow shower head installed"
+    },
+    "ECO-AGU-004": {
+      "nombre": "Water plants and garden at night or at dawn",
+      "resumen": "Daytime watering in summer evaporates up to 30% of the water before it reaches the roots",
+      "impactoTexto": "500-3,000 litres/year depending on the size of the garden or vegetable patch",
+      "pasos": ["Set the irrigation timer or an alarm for 22h or 6h", "Water straight at the base of the plants, not on the leaves", "Use drip irrigation if you have a garden or vegetable patch", "Check the soil moisture with your finger before watering; if it is damp, wait"],
+      "evidencia": "Photo of the night-time watering or the programmed timer"
+    },
+    "ECO-AGU-005": {
+      "nombre": "Check for and fix water leaks at home",
+      "resumen": "A dripping tap wastes up to 20 litres a day; a leaking cistern up to 200 litres",
+      "impactoTexto": "3,000-70,000 litres/year depending on the type of leak",
+      "pasos": ["Turn off your home’s main stopcock and check whether the meter keeps turning; if it does, there is a leak", "Check every tap and cistern for drips", "Put dye in the toilet cistern to detect internal leaks", "Repair the washers and cistern parts (< 10 € at a hardware shop) or call a plumber"],
+      "evidencia": "Photo before and after the repair; meter reading"
+    },
+    "ECO-FIN-001": {
+      "nombre": "Open a current or savings account with an ethical bank",
+      "resumen": "Conventional banks finance fossil fuels with their customers’ money; ethical banks do not",
+      "impactoTexto": "Indirect impact: every 10,000 € in an ethical bank avoids financing approx. 10 tonnes of CO2/year",
+      "pasos": ["Research the ethical banking options available in Spain (Triodos Bank, Fiare, Coop57)", "Compare fees and products; they are usually comparable to conventional banks", "Open the account and set up a direct debit to keep it active", "Share the change with family and friends to multiply the effect"],
+      "evidencia": "Screenshot of the account opening or an ethical bank statement"
+    },
+    "ECO-FIN-002": {
+      "nombre": "Review your pension fund and divest from fossil fuels",
+      "resumen": "Many pension funds invest in oil, gas and coal; there are SRI (socially responsible investment) alternatives",
+      "impactoTexto": "Indirect impact: moving 1,000 € from fossil fuels to renewables is equivalent to avoiding 0.1 tonnes of CO2/year",
+      "pasos": ["Find the name of your pension fund on your annual statement", "Look up its portfolio on the fund manager’s website", "If it invests in fossil fuels, ask to transfer to an SRI or sustainable category", "Check the portfolio every year and adjust if necessary"],
+      "evidencia": "Annual fund statement with the SRI category highlighted"
+    },
+    "ECO-OCI-001": {
+      "nombre": "Join a community clean-up in your neighbourhood or a natural area",
+      "resumen": "Community clean-ups remove waste from the environment and raise collective awareness",
+      "impactoTexto": "Direct impact: kg of waste removed from the environment; collective impact incalculable",
+      "pasos": ["Look for clean-up events in your town or on AHC social media", "Sign up and invite friends or neighbours to go as a group", "Take gloves, bags and comfortable clothes", "Photograph the area before and after cleaning it", "Share it on social media to inspire more people"],
+      "evidencia": "Photo of the clean-up and the waste collected"
+    },
+    "ECO-OCI-002": {
+      "nombre": "Share occasionally used tools and items with neighbours",
+      "resumen": "Producing a drill emits approx. 70 kg CO2; sharing it between 10 neighbours divides that footprint by 10",
+      "impactoTexto": "50-200 kg CO2/year for each item shared instead of bought",
+      "pasos": ["List the things you use less than 5 times a year (drill, ladder, paint roller)", "Talk to neighbours you trust about setting up an informal lending system", "Use neighbourhood WhatsApp groups or apps such as Sharetribe", "Join or set up a library of things in your community or residents’ association"],
+      "evidencia": "Screenshot of the lending agreement or the neighbours’ group"
+    }
+  }
+}

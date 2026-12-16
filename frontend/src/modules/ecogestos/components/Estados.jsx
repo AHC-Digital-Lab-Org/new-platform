@@ -1,3 +1,4 @@
+import { mensajeError, useTextos } from '../textos.js';
 import { botonPrincipal } from './estilos.js';
 
 export function Cargando({ children }) {
@@ -9,11 +10,12 @@ export function Cargando({ children }) {
 }
 
 export function ErrorCarga({ error, onRetry }) {
+  const { idioma, textos } = useTextos();
   return (
     <div role="alert" className="mt-6 rounded-2xl border border-red-300 bg-red-50 p-6 text-red-800">
-      <p>{error.message}</p>
+      <p>{mensajeError(error, idioma)}</p>
       <button type="button" onClick={onRetry} className={`${botonPrincipal} mt-3`}>
-        Intentar de nuevo
+        {textos.intentarDeNuevo}
       </button>
     </div>
   );

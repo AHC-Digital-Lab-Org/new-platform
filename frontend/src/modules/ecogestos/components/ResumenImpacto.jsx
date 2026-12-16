@@ -1,9 +1,11 @@
 import { formatRango } from '../format.js';
+import { useTextos } from '../textos.js';
 
 function porCategoria(items) {
   const grupos = new Map();
   items.forEach(({ gesto }) => {
-    const grupo = grupos.get(gesto.categoria) ?? { total: 0, min: null, max: null };
+    const grupo = grupos.get(gesto.categoria)
+      ?? { etiqueta: gesto.etiquetas.categoria, total: 0, min: null, max: null };
     const min = gesto.impactoMinKg ?? gesto.impactoMaxKg;
     const max = gesto.impactoMaxKg ?? gesto.impactoMinKg;
     grupo.total += 1;
@@ -17,16 +19,19 @@ function porCategoria(items) {
 }
 
 export default function ResumenImpacto({ items, resumen }) {
+  const { idioma, textos } = useTextos();
+  const t = textos.resumen;
+  const rango = (min, max) => formatRango(min, max, idioma);
   const sinCifra = items.filter(
     ({ gesto }) => gesto.impactoMinKg == null && gesto.impactoMaxKg == null,
   ).length;
 
   return (
     <aside aria-labelledby="resumen-titulo" className="rounded-2xl border border-line bg-white p-5">
-      <h2 id="resumen-titulo" className="text-xl font-bold">Resumen de impacto</h2>
+      <h2 id="resumen-titulo" className="text-xl font-bold">{t.titulo}</h2>
 
       <p id="resumen-avance" className="mt-3 text-sm font-semibold">
-        {resumen.completados} de {resumen.total} completados
+        {t.avance(resumen.completados, resumen.total)}
       </p>
       <progress
         aria-labelledby="resumen-avance"
@@ -37,34 +42,34 @@ export default function ResumenImpacto({ items, resumen }) {
 
       <dl className="mt-4 grid gap-3">
         <div className="rounded-xl bg-soft p-3">
-          <dt className="text-sm">Potencial de tu plan al año</dt>
+          <dt className="text-sm">{t.potencial}</dt>
           <dd className="text-xl font-black text-brand-dark">
-            {formatRango(resumen.impactoMinKg, resumen.impactoMaxKg)}
+            {rango(resumen.impactoMinKg, resumen.impactoMaxKg)}
           </dd>
         </div>
         <div className="rounded-xl bg-soft p-3">
-          <dt className="text-sm">Ya logrado con lo completado</dt>
+          <dt className="text-sm">{t.logrado}</dt>
           <dd className="text-xl font-black text-brand-dark">
-            {formatRango(resumen.logradoMinKg, resumen.logradoMaxKg)}
+            {rango(resumen.logradoMinKg, resumen.logradoMaxKg)}
           </dd>
         </div>
       </dl>
 
-      <h3 className="mt-5 text-sm font-bold">Por categoría</h3>
+      <h3 className="mt-5 text-sm font-bold">{t.porCategoria}</h3>
       <ul className="mt-1 text-sm">
         {porCategoria(items).map(([categoria, grupo]) => (
           <li key={categoria} className="border-t border-line py-2">
-            <span className="font-semibold">{categoria}</span> ({grupo.total})
+            <span className="font-semibold">{grupo.etiqueta}</span> ({grupo.total})
             <span className="block text-brand-title">
-              {formatRango(grupo.min, grupo.max) ?? 'Sin cifra estimada'}
+              {rango(grupo.min, grupo.max) ?? textos.gesto.sinCifra}
             </span>
           </li>
         ))}
       </ul>
 
       <p className="mt-3 text-xs text-brand-title">
-        Cifras orientativas: el ahorro real depende de tus hábitos.
-        {sinCifra > 0 && ` Gestos sin cifra estimada (no suman): ${sinCifra}.`}
+        {t.aviso}
+        {sinCifra > 0 && ` ${t.sinCifra(sinCifra)}`}
       </p>
     </aside>
   );

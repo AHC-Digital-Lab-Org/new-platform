@@ -2,17 +2,25 @@ import { Router } from 'express';
 import { authenticate } from '#middleware/auth.middleware.js';
 import { validate } from '#middleware/validate.middleware.js';
 import * as controller from './ecogestos.controller.js';
-import { addPlanItemBody, codigoParams, listGestosQuery, updatePlanItemBody } from './ecogestos.schema.js';
+import {
+  addPlanItemBody, codigoParams, langQuery, listGestosQuery, updatePlanItemBody,
+} from './ecogestos.schema.js';
 
 export const router = Router();
 
 /**
  * @openapi
  * components:
+ *   parameters:
+ *     EcoGestoLang:
+ *       in: query
+ *       name: lang
+ *       description: Idioma de los textos. Los códigos, los valores de filtro y las cifras no cambian.
+ *       schema: { type: string, enum: [es, ca, en], default: es }
  *   schemas:
  *     EcoGesto:
  *       type: object
- *       required: [codigo, nombre, resumen, categoria, subcategoria, perfiles, dificultad, coste, impactoTexto, impactoMinKg, impactoMaxKg, periodo, pasos, evidencia, fuente, icono]
+ *       required: [codigo, nombre, resumen, categoria, subcategoria, perfiles, dificultad, coste, impactoTexto, impactoMinKg, impactoMaxKg, periodo, pasos, evidencia, fuente, icono, etiquetas]
  *       properties:
  *         codigo: { type: string, example: ECO-MOV-002 }
  *         nombre: { type: string }
@@ -30,6 +38,16 @@ export const router = Router();
  *         evidencia: { type: string }
  *         fuente: { type: string }
  *         icono: { type: string, description: Nombre de un icono de Material Symbols }
+ *         etiquetas:
+ *           type: object
+ *           description: Textos en el idioma pedido de los campos con valor estable
+ *           properties:
+ *             categoria: { type: string }
+ *             subcategoria: { type: string }
+ *             dificultad: { type: string }
+ *             coste: { type: string }
+ *             periodo: { type: string }
+ *             perfiles: { type: array, items: { type: string } }
  *     EcoGestoPlanItem:
  *       type: object
  *       properties:
@@ -55,6 +73,8 @@ export const router = Router();
  *   get:
  *     tags: [Ecogestos]
  *     summary: Lista las categorías y cuántos EcoGestos tiene cada una
+ *     parameters:
+ *       - { $ref: '#/components/parameters/EcoGestoLang' }
  *     responses:
  *       200:
  *         description: Categorías
@@ -68,10 +88,11 @@ export const router = Router();
  *                   items:
  *                     type: object
  *                     properties:
- *                       nombre: { type: string }
+ *                       nombre: { type: string, description: Valor estable para filtrar }
+ *                       etiqueta: { type: string, description: Nombre en el idioma pedido }
  *                       total: { type: integer }
  */
-router.get('/categorias', controller.listCategorias);
+router.get('/categorias', validate({ query: langQuery }), controller.listCategorias);
 
 /**
  * @openapi
@@ -80,7 +101,8 @@ router.get('/categorias', controller.listCategorias);
  *     tags: [Ecogestos]
  *     summary: Busca en el catálogo de EcoGestos
  *     parameters:
- *       - { in: query, name: q, schema: { type: string }, description: 'Busca en código, nombre, resumen y subcategoría' }
+ *       - { in: query, name: q, schema: { type: string }, description: 'Busca en código, nombre, resumen y subcategoría, en el idioma pedido' }
+ *       - { $ref: '#/components/parameters/EcoGestoLang' }
  *       - { in: query, name: categoria, schema: { type: string } }
  *       - { in: query, name: perfil, schema: { type: string } }
  *       - { in: query, name: dificultad, schema: { type: string } }
@@ -115,6 +137,8 @@ router.get('/', validate({ query: listGestosQuery }), controller.list);
  *     summary: Devuelve el plan personal y su resumen de impacto
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - { $ref: '#/components/parameters/EcoGestoLang' }
  *     responses:
  *       200:
  *         description: Plan de la persona autenticada
@@ -128,6 +152,8 @@ router.get('/', validate({ query: listGestosQuery }), controller.list);
  *     summary: Añade un EcoGesto al plan
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - { $ref: '#/components/parameters/EcoGestoLang' }
  *     requestBody:
  *       required: true
  *       content:
@@ -152,8 +178,13 @@ router.get('/', validate({ query: listGestosQuery }), controller.list);
  *       409:
  *         description: Ya está en el plan
  */
-router.get('/plan', authenticate, controller.getPlan);
-router.post('/plan', authenticate, validate({ body: addPlanItemBody }), controller.addPlanItem);
+router.get('/plan', authenticate, validate({ query: langQuery }), controller.getPlan);
+router.post(
+  '/plan',
+  authenticate,
+  validate({ body: addPlanItemBody, query: langQuery }),
+  controller.addPlanItem,
+);
 
 /**
  * @openapi
@@ -165,6 +196,7 @@ router.post('/plan', authenticate, validate({ body: addPlanItemBody }), controll
  *       - bearerAuth: []
  *     parameters:
  *       - { in: path, name: codigo, required: true, schema: { type: string } }
+ *       - { $ref: '#/components/parameters/EcoGestoLang' }
  *     requestBody:
  *       required: true
  *       content:
@@ -204,7 +236,7 @@ router.post('/plan', authenticate, validate({ body: addPlanItemBody }), controll
 router.patch(
   '/plan/:codigo',
   authenticate,
-  validate({ params: codigoParams, body: updatePlanItemBody }),
+  validate({ params: codigoParams, body: updatePlanItemBody, query: langQuery }),
   controller.updatePlanItem,
 );
 router.delete('/plan/:codigo', authenticate, validate({ params: codigoParams }), controller.removePlanItem);
@@ -217,6 +249,7 @@ router.delete('/plan/:codigo', authenticate, validate({ params: codigoParams }),
  *     summary: Obtiene un EcoGesto por su código
  *     parameters:
  *       - { in: path, name: codigo, required: true, schema: { type: string } }
+ *       - { $ref: '#/components/parameters/EcoGestoLang' }
  *     responses:
  *       200:
  *         description: EcoGesto
@@ -229,4 +262,4 @@ router.delete('/plan/:codigo', authenticate, validate({ params: codigoParams }),
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
  */
-router.get('/:codigo', validate({ params: codigoParams }), controller.getByCodigo);
+router.get('/:codigo', validate({ params: codigoParams, query: langQuery }), controller.getByCodigo);

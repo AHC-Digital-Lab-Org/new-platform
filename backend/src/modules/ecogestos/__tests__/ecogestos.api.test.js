@@ -32,7 +32,7 @@ const planRow = (codigo, estado = 'pendiente') => ({
 });
 const GESTO_KEYS = [
   'codigo', 'nombre', 'resumen', 'categoria', 'subcategoria', 'perfiles', 'dificultad', 'coste',
-  'impactoTexto', 'impactoMinKg', 'impactoMaxKg', 'periodo', 'pasos', 'evidencia', 'fuente', 'icono',
+  'impactoTexto', 'impactoMinKg', 'impactoMaxKg', 'periodo', 'pasos', 'evidencia', 'fuente', 'icono', 'etiquetas',
 ].sort();
 
 beforeEach(() => {
@@ -47,7 +47,7 @@ describe('catálogo público', () => {
     const res = await request(createApp()).get('/api/ecogestos/categorias');
 
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ items: [{ nombre: 'Agua', total: 5 }] });
+    expect(res.body).toEqual({ items: [{ nombre: 'Agua', etiqueta: 'Agua', total: 5 }] });
     expect(db.ecogestoGesto.findUnique).not.toHaveBeenCalled();
   });
 
@@ -237,5 +237,92 @@ describe('plan personal', () => {
     expect(db.ecogestoPlanItem.deleteMany).toHaveBeenCalledWith({
       where: { userId: 'user-1', gesto: { codigo: 'ECO-MOV-001' } },
     });
+  });
+});
+
+describe('idiomas', () => {
+  it('sin lang responde en español, con las etiquetas iguales a los valores', async () => {
+    db.ecogestoGesto.findUnique.mockResolvedValue(row('ECO-MOV-001'));
+
+    const res = await request(createApp()).get('/api/ecogestos/ECO-MOV-001?lang=');
+
+    expect(res.body.nombre).toBe('Planificar rutas eficientes antes de salir');
+    expect(res.body.etiquetas).toMatchObject({ categoria: 'Movilidad y transporte', dificultad: 'muy fácil' });
+  });
+
+  it.each([
+    ['ca', 'Planificar rutes eficients abans de sortir', 'Mobilitat i transport', 'molt fàcil'],
+    ['en', 'Plan efficient routes before heading out', 'Mobility and transport', 'very easy'],
+  ])('lang=%s traduce los textos sin tocar códigos, valores ni cifras', async (lang, nombre, categoria, dificultad) => {
+    db.ecogestoGesto.findUnique.mockResolvedValue(row('ECO-MOV-001'));
+    const es = (await request(createApp()).get('/api/ecogestos/ECO-MOV-001')).body;
+
+    const res = await request(createApp()).get(`/api/ecogestos/ECO-MOV-001?lang=${lang}`);
+
+    expect(res.body.nombre).toBe(nombre);
+    expect(res.body.etiquetas).toMatchObject({ categoria, dificultad });
+    expect(res.body.pasos).toHaveLength(es.pasos.length);
+    expect(res.body.pasos[0]).not.toBe(es.pasos[0]);
+    for (const campo of ['codigo', 'categoria', 'dificultad', 'coste', 'perfiles', 'impactoMinKg', 'impactoMaxKg']) {
+      expect(res.body[campo]).toEqual(es[campo]);
+    }
+  });
+
+  it('traduce las categorías conservando el valor de filtro', async () => {
+    db.ecogestoGesto.groupBy.mockResolvedValue([{ categoria: 'Agua', _count: { _all: 5 } }]);
+
+    const res = await request(createApp()).get('/api/ecogestos/categorias?lang=en');
+
+    expect(res.body).toEqual({ items: [{ nombre: 'Agua', etiqueta: 'Water', total: 5 }] });
+  });
+
+  it.each([
+    ['en', 'tyre', ['ECO-MOV-007']],
+    ['ca', 'PNEUMATICS', ['ECO-MOV-007']],
+    ['ca', 'illuminacio', ['ECO-ENE-002', 'ECO-ENE-009']],
+    ['ca', "l'aixeta", expect.arrayContaining(['ECO-RES-003'])],
+    ['en', 'neumáticos', []],
+  ])('busca en %s: «%s»', async (lang, q, codigos) => {
+    db.ecogestoGesto.findMany.mockResolvedValue([]);
+    db.ecogestoGesto.count.mockResolvedValue(0);
+
+    await request(createApp()).get('/api/ecogestos').query({ lang, q, coste: 'bajo' });
+
+    const { where } = db.ecogestoGesto.findMany.mock.calls[0][0];
+    expect(where).toEqual({ coste: 'bajo', codigo: { in: codigos } });
+    expect(db.ecogestoGesto.count).toHaveBeenCalledWith({ where });
+  });
+
+  it('devuelve el plan traducido con el mismo resumen', async () => {
+    db.ecogestoPlanItem.findMany.mockResolvedValue([planRow('ECO-MOV-002', 'completado')]);
+
+    const res = await request(createApp()).get('/api/ecogestos/plan?lang=en').set('Authorization', bearer);
+
+    expect(res.body.items[0].gesto.nombre).toBe('Use public transport for daily city journeys');
+    expect(res.body.resumen).toMatchObject({ impactoMinKg: 200, impactoMaxKg: 900 });
+  });
+
+  it('traduce también la respuesta de alta y de cambio de estado', async () => {
+    db.ecogestoGesto.findUnique.mockResolvedValue({ id: 3 });
+    db.ecogestoPlanItem.create.mockResolvedValue(planRow('ECO-MOV-001'));
+    db.ecogestoPlanItem.findFirst.mockResolvedValue({ id: 7 });
+    db.ecogestoPlanItem.update.mockResolvedValue(planRow('ECO-MOV-001', 'completado'));
+    const app = createApp();
+
+    const alta = await request(app)
+      .post('/api/ecogestos/plan?lang=ca').set('Authorization', bearer).send({ codigo: 'ECO-MOV-001' });
+    const cambio = await request(app)
+      .patch('/api/ecogestos/plan/ECO-MOV-001?lang=en').set('Authorization', bearer).send({ estado: 'completado' });
+
+    expect(alta.body.gesto.nombre).toBe('Planificar rutes eficients abans de sortir');
+    expect(cambio.body.gesto.nombre).toBe('Plan efficient routes before heading out');
+  });
+
+  it.each([
+    '/api/ecogestos?lang=fr',
+    '/api/ecogestos/categorias?lang=fr',
+    '/api/ecogestos/ECO-MOV-001?lang=ES',
+  ])('rechaza el idioma de %s', async (url) => {
+    expect((await request(createApp()).get(url)).status).toBe(400);
   });
 });
