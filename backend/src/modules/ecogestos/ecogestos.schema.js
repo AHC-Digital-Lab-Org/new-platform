@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { IDIOMA_POR_DEFECTO, IDIOMAS } from './ecogestos.i18n.js';
 
 export const ESTADOS = ['pendiente', 'en_curso', 'completado'];
 
@@ -6,8 +7,16 @@ export const ESTADOS = ['pendiente', 'en_curso', 'completado'];
 const filtro = (schema) => z.preprocess((value) => (value === '' ? undefined : value), schema.optional());
 const texto = (max) => z.string().trim().max(max);
 const codigo = z.string().trim().min(1).max(20);
+// `?lang=` vacío equivale al español.
+const lang = z.preprocess(
+  (value) => (value === '' ? undefined : value),
+  z.enum(IDIOMAS).default(IDIOMA_POR_DEFECTO),
+);
+
+export const langQuery = z.object({ lang });
 
 export const listGestosQuery = z.object({
+  lang,
   q: filtro(texto(100)),
   categoria: filtro(texto(80)),
   perfil: filtro(texto(30).regex(/^[\p{L}_-]*$/u, 'Perfil no válido')),

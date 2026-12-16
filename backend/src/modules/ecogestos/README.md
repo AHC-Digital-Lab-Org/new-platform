@@ -16,6 +16,18 @@ Catálogo de EcoGestos (acciones ecológicas) de la AHC y plan personal de cada 
 
 El detalle de las respuestas está en Swagger (`/api/docs`).
 
+## Idiomas
+
+Todos los endpoints que devuelven textos aceptan `?lang=es|ca|en` (`es` por defecto; otro valor, `400`).
+No cambian los códigos, los valores de filtro (`categoria`, `perfil`, `dificultad`, `coste`) ni las cifras:
+los textos para mostrar de esos campos van en `etiquetas` (y en `etiqueta` para las categorías).
+La búsqueda `q` usa el idioma pedido.
+
+La base de datos guarda el español. El catalán y el inglés están en `data/i18n/`, indexados por código, y se
+aplican al responder: no requieren migración ni `seed`. Al añadir o cambiar un gesto hay que actualizar ambos
+ficheros; las pruebas comprueban que cubren el catálogo completo y conservan las cifras. Un gesto sin traducción
+se sirve en español. Las traducciones no han pasado revisión lingüística ni de la AHC.
+
 ## Datos
 
 `data/ecogestos.json` es una copia literal de `material/ecogestos.json` del repositorio
