@@ -1,3 +1,4 @@
+import SmartLink from '@/pages/landing/SmartLink.jsx';
 import ContactLinks from '@/pages/landing/ContactLinks.jsx';
 import { CONTACT_FORM } from '@/shared/navigation.js';
 import Dropdown from './Dropdown.jsx';
@@ -27,12 +28,12 @@ export default function ContactMenu({ label, language, buttonClassName }) {
       }
     >
       <div className="p-2">
-        <a
+        <SmartLink
           href={CONTACT_FORM.href[language]}
           className="mb-3 flex justify-center rounded-lg bg-brand-dark px-4 py-2 text-sm font-bold text-white hover:bg-ink"
         >
           {CONTACT_FORM.label[language]}
-        </a>
+        </SmartLink>
         <ContactLinks
           className="flex-col !items-start gap-y-3 text-sm [&>span]:border-0 [&>span]:pl-0"
           linkClassName="min-h-6 text-brand-dark hover:underline"

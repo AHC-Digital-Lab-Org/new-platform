@@ -8,6 +8,8 @@ export default function NavMenus({ language, buttonClassName }) {
       key={menu.id}
       trigger={menu.label[language]}
       buttonClassName={buttonClassName}
+      // El último menú cuelga hacia la izquierda para no salirse por el borde.
+      align={menu.id === 'ahc' ? 'right' : 'left'}
     >
       {menu.groups.map((group) => (
         <div key={group.id} className="not-first:mt-2 not-first:border-t not-first:pt-2">
