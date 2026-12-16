@@ -34,7 +34,7 @@ test('body-parser conserva la respuesta 413 para JSON demasiado grande', async (
 
 test('la especificación OpenAPI incluye las rutas de los módulos', async () => {
   const spec = await (await fetch(`${base}/docs.json`)).json();
-  expect(spec.paths).toHaveProperty(['/ecogestos/products']);
+  expect(spec.paths).toHaveProperty(['/ecogestos/{codigo}']);
   expect(spec.paths).toHaveProperty(['/chatbot/ask']);
 });
 

@@ -1,4 +1,6 @@
-// Módulo ECOGESTOS — tienda
+// Módulo ECOGESTOS — catálogo de acciones ecológicas y plan personal
+
+// Restos de la tienda de ejemplo: sin uso en el código. Se conserva para no borrar datos.
 model Product {
   id          Int      @id @default(autoincrement())
   name        String   @db.VarChar(120)
@@ -10,4 +12,44 @@ model Product {
   updatedAt   DateTime @updatedAt
 
   @@map("ecogestos_products")
+}
+
+model EcogestoGesto {
+  id           Int     @id @default(autoincrement())
+  codigo       String  @unique @db.VarChar(20)
+  nombre       String  @db.VarChar(200)
+  resumen      String  @db.Text
+  categoria    String  @db.VarChar(80)
+  subcategoria String  @db.VarChar(120)
+  // Delimitado por barras (`|ciudadano|familia|`) para filtrar sin funciones JSON.
+  perfiles     String  @db.VarChar(255)
+  dificultad   String  @db.VarChar(20)
+  coste        String  @db.VarChar(20)
+  impactoTexto String  @map("impacto_texto") @db.Text
+  impactoMinKg Float?  @map("impacto_min_kg")
+  impactoMaxKg Float?  @map("impacto_max_kg")
+  periodo      String  @db.VarChar(20)
+  pasos        Json
+  evidencia    String  @db.Text
+  fuente       String  @db.VarChar(255)
+  icono        String  @db.VarChar(60)
+
+  planItems EcogestoPlanItem[]
+
+  @@index([categoria])
+  @@map("ecogestos_gestos")
+}
+
+model EcogestoPlanItem {
+  id       Int      @id @default(autoincrement())
+  userId   String   @map("user_id")
+  gestoId  Int      @map("gesto_id")
+  estado   String   @default("pendiente") @db.VarChar(20)
+  creadoEn DateTime @default(now()) @map("creado_en")
+
+  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gesto EcogestoGesto @relation(fields: [gestoId], references: [id])
+
+  @@unique([userId, gestoId])
+  @@map("ecogestos_plan_items")
 }
