@@ -1,13 +1,16 @@
-// Punto de entrada del módulo: define sus propias subrutas.
+// Punto de entrada del módulo: catálogo público, ficha y plan personal (con sesión).
 import { Route, Routes } from 'react-router';
-import ProductsPage from './pages/ProductsPage.jsx';
-import ProductDetailPage from './pages/ProductDetailPage.jsx';
+import { RequireAuth } from '@/modules/auth/guards.jsx';
+import CatalogoPage from './pages/CatalogoPage.jsx';
+import GestoPage from './pages/GestoPage.jsx';
+import PlanPage from './pages/PlanPage.jsx';
 
 export default function Ecogestos() {
   return (
     <Routes>
-      <Route index element={<ProductsPage />} />
-      <Route path="products/:id" element={<ProductDetailPage />} />
+      <Route index element={<CatalogoPage />} />
+      <Route path="plan" element={<RequireAuth><PlanPage /></RequireAuth>} />
+      <Route path=":codigo" element={<GestoPage />} />
     </Routes>
   );
 }
