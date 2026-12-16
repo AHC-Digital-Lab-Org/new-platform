@@ -19,8 +19,10 @@ const resultado = {
   planetas: { valor: 2, presupuestoKg: 2500 },
   gestos: [
     { id: 'compartir-coche', modulo: 'transporte', titulo: 'Comparte el coche', descripcion: '', ahorroKg: 1000 },
+    { id: 'coche-a-transporte-publico', modulo: 'transporte', titulo: 'Cambia km en coche por autobús', descripcion: '', ahorroKg: 500 },
     { id: 'ahorrar-electricidad', modulo: 'vivienda', titulo: 'Ahorra electricidad', descripcion: '', ahorroKg: 100 },
   ],
+  gestosCombinados: [{ ids: ['compartir-coche', 'coche-a-transporte-publico'], ahorroKg: 1200 }],
 };
 
 vi.mock('../api.js', () => ({
@@ -59,5 +61,16 @@ describe('ResultadosPage', () => {
     fireEvent.click(await screen.findByLabelText(/Comparte el coche/));
     expect(screen.getByText('4,0')).toBeTruthy();
     expect(screen.getByText(/un 20 % de tu huella/)).toBeTruthy();
+  });
+
+  test('con gestos del mismo apartado usa su ahorro conjunto, no la suma', async () => {
+    sessionStorage.setItem('calculadora-huella:v1', JSON.stringify({ visitados: ['vivienda', 'transporte'], formulario: {} }));
+    renderizar();
+    fireEvent.click(await screen.findByLabelText(/Comparte el coche/));
+    fireEvent.click(screen.getByLabelText(/Cambia km en coche/));
+    fireEvent.click(screen.getByLabelText(/Ahorra electricidad/));
+    // 1200 (conjunto del coche, no 1000 + 500) + 100 de electricidad.
+    expect(screen.getByText('1.300 kg')).toBeTruthy();
+    expect(screen.getByText('3,7')).toBeTruthy();
   });
 });

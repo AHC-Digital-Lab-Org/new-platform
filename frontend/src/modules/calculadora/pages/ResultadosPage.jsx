@@ -32,9 +32,23 @@ function Comparacion({ totalKg, comparacion, presupuestoKg }) {
   );
 }
 
-function Gestos({ gestos, totalKg, presupuestoKg }) {
+// Gestos del mismo apartado pueden tocar los mismos datos: si hay varios marcados se usa su ahorro
+// conjunto calculado en el backend (gestosCombinados) en lugar de sumarlos.
+export const ahorroDeElegidos = (gestos, combinados, elegidos) => {
+  const porModulo = gestos
+    .filter(({ id }) => elegidos.includes(id))
+    .reduce((grupos, gesto) => ({ ...grupos, [gesto.modulo]: [...(grupos[gesto.modulo] ?? []), gesto] }), {});
+  return Object.values(porModulo).reduce((suma, delModulo) => {
+    const ids = delModulo.map(({ id }) => id);
+    const conjunto = ids.length > 1
+      && combinados.find((grupo) => grupo.ids.length === ids.length && ids.every((id) => grupo.ids.includes(id)));
+    return suma + (conjunto ? conjunto.ahorroKg : delModulo.reduce((total, gesto) => total + gesto.ahorroKg, 0));
+  }, 0);
+};
+
+function Gestos({ gestos, combinados = [], totalKg, presupuestoKg }) {
   const [elegidos, setElegidos] = useState([]);
-  const ahorroKg = gestos.filter(({ id }) => elegidos.includes(id)).reduce((suma, gesto) => suma + gesto.ahorroKg, 0);
+  const ahorroKg = ahorroDeElegidos(gestos, combinados, elegidos);
   const conGestosKg = Math.max(0, totalKg - ahorroKg);
   const alternar = (id) => setElegidos((actuales) => (actuales.includes(id) ? actuales.filter((x) => x !== id) : [...actuales, id]));
 
@@ -178,7 +192,7 @@ export default function ResultadosPage() {
               Pequeños cambios calculados con tus propios datos, ordenados por lo que más reducen.
             </p>
             <div className="mt-6">
-              <Gestos key={clave} gestos={resultado.gestos} totalKg={resultado.totalKg} presupuestoKg={resultado.planetas.presupuestoKg} />
+              <Gestos key={clave} gestos={resultado.gestos} combinados={resultado.gestosCombinados} totalKg={resultado.totalKg} presupuestoKg={resultado.planetas.presupuestoKg} />
             </div>
           </section>
 
