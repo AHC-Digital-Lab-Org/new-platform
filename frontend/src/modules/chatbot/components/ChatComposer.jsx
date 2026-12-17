@@ -20,7 +20,7 @@ export default function ChatComposer({ language, question, sending, onChange, on
           value={question}
           onChange={(event) => onChange(event.target.value)}
           placeholder={t('Pregunta algo sobre la web…')}
-          className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm text-ink outline-none placeholder:text-brand-title/70"
+          className="min-w-0 flex-1 bg-transparent px-1 py-2 sm:px-2 text-sm text-ink outline-none placeholder:text-brand-title/70"
         />
         <button
           type="submit"

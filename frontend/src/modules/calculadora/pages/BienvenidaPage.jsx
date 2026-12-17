@@ -22,8 +22,8 @@ export default function BienvenidaPage() {
   return (
     <article className="entrada-paso mt-8">
       <div className="grid overflow-hidden rounded-[2rem] bg-(--c-superficie) shadow-(--c-sombra) lg:grid-cols-[1.1fr_1fr]">
-        <div className="p-7 sm:p-10">
-          <h1 ref={tituloRef} tabIndex={-1} className="titular text-4xl leading-[1.05] font-semibold sm:text-5xl focus:outline-none">
+        <div className="p-5 sm:p-10">
+          <h1 ref={tituloRef} tabIndex={-1} className="titular text-3xl min-[380px]:text-4xl leading-[1.05] font-semibold sm:text-5xl focus:outline-none">
             ¿Cuánto pesa tu día a día en el planeta?
           </h1>
           <p className="mt-5 max-w-prose text-lg text-(--c-tinta-suave)">
@@ -59,7 +59,7 @@ export default function BienvenidaPage() {
             Tus respuestas no salen de este navegador y se borran al cerrar la pestaña.
           </p>
         </div>
-        <div className="h-56 bg-(--c-cielo) lg:h-full">
+        <div className="h-40 bg-(--c-cielo) sm:h-56 lg:h-full">
           <Escena paso="bienvenida" anclarAbajo />
         </div>
       </div>

@@ -34,6 +34,15 @@ export default function TwoFactorSection() {
     }
   };
 
+  // El 2FA pudo desactivarse en otra pestaña o dispositivo: se vuelve a leer la
+  // cuenta para no dejar en pantalla acciones que ya solo pueden fallar.
+  const onReauthError = (error) => {
+    if (error.code === 'TWO_FACTOR_NOT_ENABLED') {
+      backToIdle();
+      refreshUser();
+    }
+  };
+
   if (view.name === 'codes') {
     const enabled = view.kind === 'enabled';
     return (
@@ -105,6 +114,7 @@ export default function TwoFactorSection() {
           loadingLabel={t('Desactivando…')}
           danger
           action={twoFactorDisable}
+          onError={onReauthError}
           onCancel={() => backToIdle()}
           onSuccess={({ user: updated }) => {
             updateUser(updated);
@@ -124,6 +134,7 @@ export default function TwoFactorSection() {
           submitLabel={t('Generar códigos')}
           loadingLabel={t('Generando…')}
           action={regenerateRecoveryCodes}
+          onError={onReauthError}
           onCancel={() => backToIdle()}
           onSuccess={({ recoveryCodes }) =>
             setView({ name: 'codes', codes: recoveryCodes, kind: 'regenerated' })

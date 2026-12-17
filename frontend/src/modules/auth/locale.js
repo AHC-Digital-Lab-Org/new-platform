@@ -2,6 +2,10 @@ import { useOutletContext } from 'react-router';
 
 const translations = {
   ca: {
+    '¿Has perdido la app y los códigos de recuperación?': 'Has perdut l’app i els codis de recuperació?',
+    'Escríbenos para recuperar el acceso': 'Escriu-nos per recuperar l’accés',
+    'Contactar con soporte': 'Contacta amb suport',
+    '¿No llega? Revisa el email y vuelve a enviar': 'No arriba? Revisa el correu i torna-ho a enviar',
     'Confirma tu contraseña': 'Confirma la contrasenya',
     'Para activar la verificación en dos pasos necesitamos comprobar que eres tú.': 'Per activar la verificació en dos passos hem de comprovar que ets tu.',
     'Verificación en dos pasos activada. Se han cerrado tus otras sesiones abiertas.': 'Verificació en dos passos activada. S’han tancat les altres sessions obertes.',
@@ -206,6 +210,10 @@ const translations = {
     'Ir a la página de inicio': 'Ves a la pàgina d’inici',
   },
   en: {
+    '¿Has perdido la app y los códigos de recuperación?': 'Lost both the app and your recovery codes?',
+    'Escríbenos para recuperar el acceso': 'Contact us to recover access',
+    'Contactar con soporte': 'Contact support',
+    '¿No llega? Revisa el email y vuelve a enviar': 'Not arriving? Check the address and send again',
     'Confirma tu contraseña': 'Confirm your password',
     'Para activar la verificación en dos pasos necesitamos comprobar que eres tú.': 'To enable two-factor authentication we need to check that it is you.',
     'Verificación en dos pasos activada. Se han cerrado tus otras sesiones abiertas.': 'Two-factor authentication enabled. Your other open sessions have been closed.',

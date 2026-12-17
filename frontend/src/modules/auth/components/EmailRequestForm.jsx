@@ -22,9 +22,11 @@ export default function EmailRequestForm({
   const [message, setMessage] = useState(null);
   const emailRef = useRef(null);
   const doneHeading = useRef(null);
+  const retried = useRef(false);
 
   useEffect(() => {
     if (message) doneHeading.current?.focus();
+    else if (retried.current) emailRef.current?.focus();
   }, [message]);
 
   const onSubmit = async (event) => {
@@ -57,9 +59,21 @@ export default function EmailRequestForm({
         <p role="status" className="mt-3 text-slate-600">
           {t(message)}
         </p>
-        <Link to="/login" className="mt-4 inline-block text-emerald-700 underline">
-          {t('Volver a iniciar sesión')}
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link to="/login" className="text-emerald-700 underline">
+            {t('Volver a iniciar sesión')}
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              retried.current = true;
+              setMessage(null);
+            }}
+            className="text-emerald-700 underline"
+          >
+            {t('¿No llega? Revisa el email y vuelve a enviar')}
+          </button>
+        </div>
       </section>
     );
   }

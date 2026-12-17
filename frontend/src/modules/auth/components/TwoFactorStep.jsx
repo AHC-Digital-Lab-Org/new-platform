@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import FormError from '@/shared/components/FormError.jsx';
 import FormField from '@/shared/components/FormField.jsx';
 import { useSubmit } from '@/shared/hooks/useSubmit.js';
+import SupportLink from './SupportLink.jsx';
 import { loginTwoFactor } from '../api.js';
 import { authErrorMessage, formatWait } from '../errors.js';
 import { normalizeSecondFactor } from '../validation.js';
@@ -111,6 +112,10 @@ export default function TwoFactorStep({
         >
           {t('Volver e iniciar sesión con otra cuenta')}
         </button>
+      </p>
+      <p className="mt-3 text-center text-sm text-slate-600">
+        {t('¿Has perdido la app y los códigos de recuperación?')}{' '}
+        <SupportLink>{t('Escríbenos para recuperar el acceso')}</SupportLink>
       </p>
     </section>
   );

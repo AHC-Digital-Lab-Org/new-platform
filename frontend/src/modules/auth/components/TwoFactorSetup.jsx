@@ -74,7 +74,7 @@ export default function TwoFactorSetup({ setup, onEnabled, onCancel }) {
       />
       <p className="text-sm text-slate-700">
         {t('¿No puedes escanearlo? Clave manual:')}{' '}
-        <code className="select-all break-all font-mono font-semibold">
+        <code className="block select-all break-words font-mono font-semibold">
           {groupSecret(setup.secret)}
         </code>
       </p>

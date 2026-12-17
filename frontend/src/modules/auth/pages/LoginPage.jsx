@@ -4,6 +4,7 @@ import FormError from '@/shared/components/FormError.jsx';
 import FormField from '@/shared/components/FormField.jsx';
 import { useSubmit } from '@/shared/hooks/useSubmit.js';
 import { useAuth } from '../AuthContext.jsx';
+import SupportLink from '../components/SupportLink.jsx';
 import RecoveryNotice from '../components/RecoveryNotice.jsx';
 import TwoFactorStep from '../components/TwoFactorStep.jsx';
 import { authErrorMessage, formatWait } from '../errors.js';
@@ -146,6 +147,11 @@ export default function LoginPage() {
           }}
         />
         <FormError message={authErrorMessage(error, language)} />
+        {error?.code === 'ACCOUNT_INACTIVE' && (
+          <p className="text-sm">
+            <SupportLink>{t('Contactar con soporte')}</SupportLink>
+          </p>
+        )}
         {error?.code === 'EMAIL_NOT_VERIFIED' && (
           <p className="text-sm">
             <Link

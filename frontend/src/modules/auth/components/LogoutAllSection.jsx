@@ -27,7 +27,7 @@ export default function LogoutAllSection() {
   const confirm = async () => {
     const result = await submit();
     if (result.ok) {
-      logout();
+      logout('loggedOutAll');
       navigate('/login', { replace: true, state: { loggedOutAll: true } });
     }
   };

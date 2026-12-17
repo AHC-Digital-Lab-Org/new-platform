@@ -55,6 +55,13 @@ describe('ResultadosPage', () => {
     expect(screen.getByRole('link', { name: 'vuelos' })).toBeTruthy();
   });
 
+  test('desde los resultados se puede pasar a EcoGestos y al plan', async () => {
+    sessionStorage.setItem('calculadora-huella:v1', JSON.stringify({ visitados: ['vivienda'], formulario: {} }));
+    renderizar();
+    expect((await screen.findByRole('link', { name: 'Explorar EcoGestos' })).getAttribute('href')).toBe('/ecogestos');
+    expect(screen.getByRole('link', { name: 'Ver mi plan' }).getAttribute('href')).toBe('/ecogestos/plan');
+  });
+
   test('al marcar gestos recalcula la huella que quedaría', async () => {
     sessionStorage.setItem('calculadora-huella:v1', JSON.stringify({ visitados: ['vivienda', 'transporte'], formulario: {} }));
     renderizar();

@@ -42,19 +42,19 @@ export default function Chatbot() {
       </header>
 
       <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-xl shadow-brand-title/10">
-        <div className="flex items-center gap-3 border-b border-line bg-gradient-to-r from-soft to-white px-4 py-3 sm:px-6 sm:py-4">
+        <div className="flex flex-wrap items-center gap-3 border-b border-line bg-gradient-to-r from-soft to-white px-4 py-3 sm:px-6 sm:py-4">
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-dark text-white shadow-sm">
             <LeafMark className="size-5" />
           </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="truncate font-bold text-ink">{t('Asistente virtual AHC')}</h2>
+          <div className="min-w-0 flex-1 basis-40">
+            <h2 className="font-bold leading-tight text-ink">{t('Asistente virtual AHC')}</h2>
             <p className="text-xs text-brand-title">{t('En línea para ayudarte')}</p>
           </div>
           {messages.length > 0 && (
             <button
               type="button"
               onClick={reset}
-              className="shrink-0 rounded-full border border-line bg-white px-3 py-2 text-xs font-semibold text-brand-dark hover:border-brand hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark"
+              className="ml-auto shrink-0 rounded-full border border-line bg-white px-3 py-2 text-xs font-semibold text-brand-dark hover:border-brand hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark"
             >
               {chatText(language).newConversation}
             </button>
