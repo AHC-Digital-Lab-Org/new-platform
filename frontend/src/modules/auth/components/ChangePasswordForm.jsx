@@ -10,10 +10,12 @@ import {
   MIN_PASSWORD,
   passwordByteLength,
 } from '../validation.js';
+import { useAuthLocale } from '../locale.js';
 
 const EMPTY = { currentPassword: '', newPassword: '', confirm: '' };
 
 export default function ChangePasswordForm() {
+  const { language, t } = useAuthLocale();
   const { applySession } = useAuth();
   const { submit, loading, error, clearError, secondsLeft } =
     useSubmit(changePassword);
@@ -38,17 +40,17 @@ export default function ChangePasswordForm() {
 
     const errors = {};
     if (!form.currentPassword) {
-      errors.currentPassword = 'Introduce tu contraseña actual.';
+      errors.currentPassword = t('Introduce tu contraseña actual.');
     }
     if (form.newPassword.length < MIN_PASSWORD) {
-      errors.newPassword = `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`;
+      errors.newPassword = t('La contraseña debe tener al menos {count} caracteres.', { count: String(MIN_PASSWORD) });
     } else if (passwordByteLength(form.newPassword) > MAX_PASSWORD_BYTES) {
-      errors.newPassword = 'La contraseña no puede superar 72 bytes.';
+      errors.newPassword = t('La contraseña no puede superar 72 bytes.');
     } else if (form.newPassword === form.currentPassword) {
-      errors.newPassword = 'La nueva contraseña debe ser distinta de la actual.';
+      errors.newPassword = t('La nueva contraseña debe ser distinta de la actual.');
     }
     if (form.confirm !== form.newPassword) {
-      errors.confirm = 'Las contraseñas no coinciden.';
+      errors.confirm = t('Las contraseñas no coinciden.');
     }
     setFieldErrors(errors);
     const firstError = Object.keys(errors)[0];
@@ -72,12 +74,12 @@ export default function ChangePasswordForm() {
 
     if (result.error.code === 'INVALID_PASSWORD') {
       setFieldErrors({
-        currentPassword: 'La contraseña actual es incorrecta.',
+        currentPassword: t('La contraseña actual es incorrecta.'),
       });
       refs.current.currentPassword?.focus();
     } else if (result.error.code === 'SAME_PASSWORD') {
       setFieldErrors({
-        newPassword: 'La nueva contraseña debe ser distinta de la actual.',
+        newPassword: t('La nueva contraseña debe ser distinta de la actual.'),
       });
       refs.current.newPassword?.focus();
     }
@@ -92,9 +94,9 @@ export default function ChangePasswordForm() {
       noValidate
       className="space-y-4 rounded-lg border bg-white p-6 shadow-sm"
     >
-      <h2 className="text-lg font-semibold">Cambiar contraseña</h2>
+      <h2 className="text-lg font-semibold">{t('Cambiar contraseña')}</h2>
       <FormField
-        label="Contraseña actual"
+        label={t('Contraseña actual')}
         type="password"
         name="currentPassword"
         autoComplete="current-password"
@@ -107,13 +109,13 @@ export default function ChangePasswordForm() {
         }}
       />
       <FormField
-        label="Nueva contraseña"
+        label={t('Nueva contraseña')}
         type="password"
         name="newPassword"
         autoComplete="new-password"
         required
         maxLength={MAX_PASSWORD_BYTES}
-        hint={`Mínimo ${MIN_PASSWORD} caracteres y máximo 72 bytes.`}
+        hint={t('Mínimo {count} caracteres y máximo 72 bytes.', { count: String(MIN_PASSWORD) })}
         value={form.newPassword}
         onChange={set('newPassword')}
         error={fieldErrors.newPassword}
@@ -122,7 +124,7 @@ export default function ChangePasswordForm() {
         }}
       />
       <FormField
-        label="Repite la nueva contraseña"
+        label={t('Repite la nueva contraseña')}
         type="password"
         name="confirm"
         autoComplete="new-password"
@@ -134,12 +136,11 @@ export default function ChangePasswordForm() {
           refs.current.confirm = element;
         }}
       />
-      <FormError message={fieldLevel ? '' : authErrorMessage(error)} />
+      <FormError message={fieldLevel ? '' : authErrorMessage(error, language)} />
       <div role="status">
         {success && (
           <p className="rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
-            Contraseña cambiada. Se han cerrado tus otras sesiones abiertas y te
-            hemos enviado un aviso por correo.
+            {t('Contraseña cambiada. Se han cerrado tus otras sesiones abiertas y te hemos enviado un aviso por correo.')}
           </p>
         )}
       </div>
@@ -149,10 +150,10 @@ export default function ChangePasswordForm() {
         className="rounded-md bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50"
       >
         {loading
-          ? 'Guardando…'
+          ? t('Guardando…')
           : secondsLeft > 0
-            ? `Espera ${formatWait(secondsLeft)}`
-            : 'Cambiar contraseña'}
+            ? t('Espera {wait}', { wait: formatWait(secondsLeft) })
+            : t('Cambiar contraseña')}
       </button>
     </form>
   );

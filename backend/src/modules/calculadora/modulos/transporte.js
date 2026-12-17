@@ -10,7 +10,7 @@ export const MODOS_PUBLICOS = {
 };
 
 export const TIPOS_TREN = {
-  tren_nacional: 'No lo sé / tren nacional medio',
+  tren_nacional: 'No lo sé, un tren normal',
   tren_electrico_alta_velocidad: 'Eléctrico o alta velocidad',
   tren_diesel: 'Diésel o línea no electrificada',
 };
@@ -68,10 +68,10 @@ export function calcularCoche(coche, { factores, factorElectrico, vehiculos }) {
   });
   const kmTermicos = coche.km - kmElectricos;
   return [
-    crearPartida({ id: 'coche_electrico', etiqueta: 'Coche enchufable (modo eléctrico)', ...electrica }),
+    crearPartida({ id: 'coche_electrico', etiqueta: 'Coche enchufable en modo eléctrico', ...electrica }),
     crearPartida({
       id: 'coche_termico',
-      etiqueta: 'Coche enchufable (motor térmico)',
+      etiqueta: 'Coche enchufable con gasolina o diésel',
       kg: ((kmTermicos * consumoCombustible) / 100 * factorTermico.valor) / coche.ocupacion,
       relativas: [relativaKm, relativaConsumo, relativaPorcentaje, factorTermico.incertidumbre_relativa_factor],
     }),
@@ -84,7 +84,7 @@ export function calcularMoto(moto, { factores, vehiculos }) {
   const tipo = vehiculos.motos.tipos.find(({ id }) => id === moto.tipo);
   return [crearPartida({
     id: 'moto',
-    etiqueta: `Moto (${tipo.etiqueta.split(' (')[0].toLowerCase()})`,
+    etiqueta: `Moto ${tipo.etiquetaCorta}`,
     kg: moto.km * factor.valor,
     relativas: [incertidumbreDato(factores, 'kilometros_anuales'), factor.incertidumbre_relativa_factor],
   })];

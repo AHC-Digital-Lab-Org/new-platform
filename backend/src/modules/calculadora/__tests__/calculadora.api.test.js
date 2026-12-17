@@ -41,6 +41,31 @@ describe('POST /calculadora/calcular', () => {
     expect(body.gestos.every(({ ahorroKg }) => ahorroKg > 0)).toBe(true);
   });
 
+  test('da el ahorro conjunto de los gestos que tocan los mismos datos', async () => {
+    const body = await (await post('/calcular', entradaCompleta)).json();
+    const ahorro = (id) => body.gestos.find((gesto) => gesto.id === id).ahorroKg;
+    const conjunto = body.gestosCombinados.find(({ ids }) => ids.includes('compartir-coche') && ids.includes('coche-a-transporte-publico'));
+    expect(conjunto.ahorroKg).toBeGreaterThan(0);
+    expect(conjunto.ahorroKg).toBeLessThan(ahorro('compartir-coche') + ahorro('coche-a-transporte-publico'));
+  });
+
+  test('los gestos combinados solo agrupan gestos propuestos del mismo módulo', async () => {
+    const body = await (await post('/calcular', {
+      ...entradaCompleta,
+      vivienda: { personas: 1, consumos: { electricidad: { valor: 3000, unidad: 'kWh_anual' }, gas: { valor: 5000, unidad: 'kWh_anual' } } },
+    })).json();
+    const modulo = Object.fromEntries(body.gestos.map(({ id, modulo: m }) => [id, m]));
+    expect(body.gestosCombinados.length).toBeGreaterThan(0);
+    for (const { ids } of body.gestosCombinados) {
+      expect(ids.length).toBeGreaterThanOrEqual(2);
+      expect(new Set(ids.map((id) => modulo[id])).size).toBe(1);
+    }
+    // Electricidad y calefacción tocan partidas distintas: su ahorro conjunto sí es la suma.
+    const casa = body.gestosCombinados.find(({ ids }) => ids.includes('ahorrar-electricidad'));
+    const suma = casa.ids.reduce((total, id) => total + body.gestos.find((gesto) => gesto.id === id).ahorroKg, 0);
+    expect(casa.ahorroKg).toBeCloseTo(suma);
+  });
+
   test('un país sin datos usa el factor eléctrico de respaldo y no compara', async () => {
     const body = await (await post('/calcular', { ...entradaCompleta, general: { pais: 'atlantida' } })).json();
     expect(body.factorElectrico.origen).toBe('respaldo');
@@ -73,6 +98,28 @@ describe('POST /calculadora/calcular', () => {
     expect(res.status).toBe(400);
     expect((await res.json()).error.details[0].path).toBe('body.vuelos.viajes.0.tramos.0.destino');
   });
+});
+
+describe('POST /calculadora/calcular — país no reconocido', () => {
+  test.each(['constructor', '__proto__', 'hasOwnProperty', 'atlantida'])(
+    'con pais=%s usa el factor de respaldo y no inventa una comparación',
+    async (pais) => {
+      const respuesta = await post('/calcular', {
+        general: { pais },
+        vivienda: entradaCompleta.vivienda,
+      });
+      const cuerpo = await respuesta.json();
+      const referencia = await (await post('/calcular', {
+        general: { pais: 'atlantida' },
+        vivienda: entradaCompleta.vivienda,
+      })).json();
+
+      expect(respuesta.status).toBe(200);
+      expect(cuerpo).toEqual(referencia);
+      expect(cuerpo.comparacion).toBeNull();
+      expect(JSON.stringify(cuerpo)).not.toContain('undefined');
+    },
+  );
 });
 
 describe('POST /calculadora/calcular/:modulo', () => {

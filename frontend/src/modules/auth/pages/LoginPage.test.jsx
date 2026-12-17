@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { MemoryRouter, Outlet, Route, Routes } from 'react-router';
 import { ApiError } from '@/shared/api/client.js';
 import { loginTwoFactor } from '../api.js';
 import LoginPage from './LoginPage.jsx';
@@ -36,12 +36,14 @@ vi.mock('../AuthContext.jsx', async () => {
   };
 });
 
-const renderLogin = () =>
+const renderLogin = (language = 'es') =>
   render(
     <MemoryRouter initialEntries={['/login']}>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/" element={<p>portada</p>} />
+        <Route element={<Outlet context={{ language }} />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/" element={<p>portada</p>} />
+        </Route>
       </Routes>
     </MemoryRouter>,
   );
@@ -86,6 +88,15 @@ afterEach(() => {
 });
 
 describe('LoginPage con 2FA', () => {
+  it('muestra el formulario en el idioma seleccionado', () => {
+    renderLogin('ca');
+
+    expect(screen.getByRole('heading', { name: 'Inicia la sessió' })).toBeTruthy();
+    expect(screen.getByLabelText(/^Correu electrònic/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Entra' })).toBeTruthy();
+    expect(screen.getByText('Has oblidat la contrasenya?')).toBeTruthy();
+  });
+
   it('TOTP correcto (con espacio): normaliza el código, abre sesión y redirige', async () => {
     await goToSecondStep();
     loginTwoFactor.mockResolvedValue({
@@ -156,5 +167,29 @@ describe('LoginPage con 2FA', () => {
     ).toBeTruthy();
     expect(screen.getByLabelText(/^Email/).value).toBe('ana@example.org');
     expect(screen.getByLabelText(/^Contraseña/).value).toBe('');
+  });
+});
+
+describe('LoginPage con credenciales rechazadas', () => {
+  it('recuerda verificar el correo y ofrece reenviarlo', async () => {
+    auth.login.mockRejectedValue(
+      new ApiError('Email o contraseña incorrectos', {
+        status: 401,
+        code: 'INVALID_CREDENTIALS',
+      }),
+    );
+    renderLogin();
+    fireEvent.change(screen.getByLabelText(/^Email/), {
+      target: { value: 'ana@example.org' },
+    });
+    fireEvent.change(screen.getByLabelText(/^Contraseña/), {
+      target: { value: 'secreto123' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+
+    expect(await screen.findByText(/comprueba que has verificado tu email/)).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: 'Reenviar el correo de verificación' }),
+    ).toBeTruthy();
   });
 });

@@ -27,9 +27,12 @@ const INCERTIDUMBRE_FACTOR_PERSONALIZADO = 0.15;
 
 // Factor de red del país (Ember) o el de MITECO como respaldo. El personalizado solo sustituye al
 // consumo eléctrico; los excedentes fotovoltaicos siguen usando el de red, como en la calculadora AHC.
+// `pais` es texto libre: sin Object.hasOwn, valores como 'constructor' devolverían propiedades del prototipo.
+const buscarPais = (catalogo, pais) => (Object.hasOwn(catalogo, pais) ? catalogo[pais] : undefined);
+
 export const resolverFactorElectrico = ({ pais, factorElectricoPersonalizado }) => {
   const base = factores.vivienda.factores.electricidad;
-  const datoPais = electricidadPaises.countries[pais];
+  const datoPais = buscarPais(electricidadPaises.countries, pais);
   const red = datoPais
     ? {
       valor: datoPais.kgCO2e_kWh,
@@ -81,7 +84,7 @@ export const calcularModulo = (modulo, datos, general, ruta = `body.${modulo}`) 
 };
 
 const compararConReferenciaNacional = (pais, totalKg) => {
-  const referencia = referenciasNacionales.countries[pais];
+  const referencia = buscarPais(referenciasNacionales.countries, pais);
   if (!referencia) return null;
   const referenciaKg = referencia.tCO2_persona_anio * 1000;
   return {
@@ -204,18 +207,36 @@ const GESTOS = [
   },
 ];
 
+const ahorroAplicando = (gestos, entrada, resultados, general) => {
+  const { modulo } = gestos[0];
+  const datos = gestos.reduce((actuales, gesto) => gesto.transformar(actuales), entrada[modulo]);
+  return resultados[modulo].totalKg - calcularModulo(modulo, datos, general).totalKg;
+};
+
 const calcularGestos = (entrada, resultados, general) => GESTOS
   .filter((gesto) => entrada[gesto.modulo] && gesto.aplica(entrada[gesto.modulo]))
-  .map((gesto) => {
-    const datos = entrada[gesto.modulo];
-    const actual = resultados[gesto.modulo];
-    const ahorroKg = gesto.calcularAhorro
-      ? gesto.calcularAhorro(datos, actual, general)
-      : actual.totalKg - calcularModulo(gesto.modulo, gesto.transformar(datos), general).totalKg;
-    return { id: gesto.id, modulo: gesto.modulo, titulo: gesto.titulo, descripcion: gesto.descripcion, ahorroKg };
-  })
-  .filter((gesto) => gesto.ahorroKg >= 1)
+  .map((gesto) => ({
+    gesto,
+    ahorroKg: gesto.calcularAhorro
+      ? gesto.calcularAhorro(entrada[gesto.modulo], resultados[gesto.modulo], general)
+      : ahorroAplicando([gesto], entrada, resultados, general),
+  }))
+  .filter(({ ahorroKg }) => ahorroKg >= 1)
   .sort((a, b) => b.ahorroKg - a.ahorroKg);
+
+// Todos los grupos de 2 o más elementos de la lista (hay como mucho 3 gestos por módulo).
+const grupos = (lista) => lista
+  .reduce((acumulados, elemento) => [...acumulados, ...acumulados.map((grupo) => [...grupo, elemento])], [[]])
+  .filter((grupo) => grupo.length >= 2);
+
+// Dos gestos del mismo módulo pueden tocar los mismos datos (compartir el coche y pasar km al autobús):
+// su ahorro conjunto no es la suma de los ahorros sueltos. Se recalcula el módulo con todos aplicados.
+const calcularGestosCombinados = (calculados, entrada, resultados, general) => MODULOS.flatMap((modulo) => grupos(
+  calculados.filter(({ gesto }) => gesto.modulo === modulo && gesto.transformar).map(({ gesto }) => gesto),
+).map((grupo) => ({
+  ids: grupo.map(({ id }) => id),
+  ahorroKg: ahorroAplicando(grupo, entrada, resultados, general),
+})));
 
 /** Calcula todos los módulos enviados, el total, la comparación nacional, los planetas y los gestos. */
 export const calcularHuella = (entrada) => {
@@ -228,6 +249,7 @@ export const calcularHuella = (entrada) => {
   const totalKg = calculados.reduce((suma, resultado) => suma + resultado.totalKg, 0);
   const incertidumbreKg = Math.sqrt(calculados.reduce((suma, resultado) => suma + resultado.incertidumbreKg ** 2, 0));
   const compensacionFotovoltaicaKg = resultados.vivienda?.compensacionFotovoltaicaKg ?? 0;
+  const gestos = calcularGestos(entrada, resultados, general);
 
   return {
     modulos: resultados,
@@ -239,7 +261,8 @@ export const calcularHuella = (entrada) => {
     factorElectrico: resolverFactorElectrico(general).aplicado,
     comparacion: compararConReferenciaNacional(general.pais, totalKg),
     planetas: calcularPlanetas(totalKg),
-    gestos: calcularGestos(entrada, resultados, general),
+    gestos: gestos.map(({ gesto: { id, modulo, titulo, descripcion }, ahorroKg }) => ({ id, modulo, titulo, descripcion, ahorroKg })),
+    gestosCombinados: calcularGestosCombinados(gestos, entrada, resultados, general),
   };
 };
 
@@ -260,7 +283,7 @@ export const obtenerCatalogo = () => ({
     )),
     combustiblesEnchufable: vehiculos.coches.combustibles_termicos_enchufable
       .map(({ id, etiqueta, consumo_orientativo: consumoOrientativo }) => ({ id, etiqueta, consumoOrientativo })),
-    motos: vehiculos.motos.tipos,
+    motos: vehiculos.motos.tipos.map(({ id, etiqueta }) => ({ id, etiqueta })),
     modosPublicos: opciones(MODOS_PUBLICOS),
     tiposTren: opciones(TIPOS_TREN),
   },

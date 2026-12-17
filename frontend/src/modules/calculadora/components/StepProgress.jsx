@@ -39,20 +39,22 @@ export default function StepProgress() {
 
   return (
     <nav aria-label="Pasos de la calculadora" className="no-imprimir">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="text-sm text-(--c-tinta-suave)">
           <span className="sr-only">Paso actual: </span>
           Paso {actual + 1} de {PASOS.length} · <span className="font-medium text-(--c-tinta)">{PASOS[actual].etiqueta}</span>
         </p>
         <p className="rounded-full bg-(--c-superficie) px-3.5 py-1.5 text-sm shadow-(--c-sombra)" aria-live="polite">
           Tu huella hasta ahora{' '}
-          <strong className="cifra text-base font-semibold text-(--c-bosque)">{formatearToneladas(totalEnVivoKg)}</strong>
-          <span className="text-(--c-tinta-suave)"> t CO₂e/año</span>
+          <span className="whitespace-nowrap">
+            <strong className="cifra text-base font-semibold text-(--c-bosque)">{formatearToneladas(totalEnVivoKg)}</strong>
+            <span className="text-(--c-tinta-suave)"> t CO₂e/año</span>
+          </span>
         </p>
       </div>
 
       <div className="relative mt-5">
-        <svg viewBox="0 0 1000 24" preserveAspectRatio="none" className="absolute inset-x-[calc(100%/12)] top-[18px] h-6 w-[calc(100%-100%/6)]" aria-hidden="true">
+        <svg viewBox="0 0 1000 24" preserveAspectRatio="none" className="absolute inset-x-[calc(100%/12)] top-[14px] h-6 min-[400px]:top-[18px] w-[calc(100%-100%/6)]" aria-hidden="true">
           <path d="M0 12 C80 2 160 22 250 12 S420 2 500 12 S670 22 750 12 S920 2 1000 12" fill="none" stroke="var(--c-linea)" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           <path
             className="sendero-trazo"
@@ -76,7 +78,7 @@ export default function StepProgress() {
                 <Link
                   to={rutaDe(paso.id)}
                   aria-current={esActual ? 'step' : undefined}
-                  className={`flex size-11 items-center justify-center rounded-full border-2 transition-[transform,background-color,border-color] duration-300 ${esActual
+                  className={`flex size-9 min-[400px]:size-11 items-center justify-center rounded-full border-2 transition-[transform,background-color,border-color] duration-300 ${esActual
                     ? 'scale-110 border-(--c-bosque) bg-(--c-bosque) text-white shadow-[0_8px_18px_-8px_rgb(31_81_55/0.8)]'
                     : hecho
                       ? 'border-(--c-hoja) bg-(--c-brote) text-(--c-bosque) hover:bg-(--c-superficie)'

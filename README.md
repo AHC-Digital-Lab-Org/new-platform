@@ -70,7 +70,7 @@ npm run db:migrate
 npm run dev
 ```
 
-`npm run db:seed` es opcional y carga datos de ejemplo.
+`npm run db:seed` carga el catálogo de EcoGestos; se puede repetir sin duplicar datos y también hay que ejecutarlo en producción.
 
 - Web: http://localhost:5173
 - API: http://localhost:3000/api

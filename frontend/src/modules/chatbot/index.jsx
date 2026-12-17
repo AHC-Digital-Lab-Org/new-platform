@@ -1,52 +1,80 @@
 import { useState } from 'react';
-import { ask } from './api.js';
+import { useOutletContext } from 'react-router';
+import { authText } from '@/modules/auth/locale.js';
+import ChatComposer from './components/ChatComposer.jsx';
+import ChatMessages from './components/ChatMessages.jsx';
+import LeafMark from './components/LeafMark.jsx';
+import { chatText } from './messages.js';
+import { useChat } from './useChat.js';
 
 export default function Chatbot() {
-  const [messages, setMessages] = useState([]);
+  const { language = 'es' } = useOutletContext();
+  const t = (value) => authText(value, language);
+  const { messages, sending, send, reset } = useChat(language);
   const [question, setQuestion] = useState('');
-  const [sending, setSending] = useState(false);
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    const q = question.trim();
-    if (!q) return;
+  const onSubmit = (event) => {
+    event.preventDefault();
+    if (!question.trim() || sending) return;
     setQuestion('');
-    setSending(true);
-    setMessages((m) => [...m, { role: 'user', text: q }]);
-    try {
-      const { answer } = await ask(q);
-      setMessages((m) => [...m, { role: 'bot', text: answer }]);
-    } catch (err) {
-      setMessages((m) => [...m, { role: 'bot', text: `Error: ${err.message}` }]);
-    } finally {
-      setSending(false);
-    }
+    void send(question);
   };
 
   return (
-    <section className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-bold">Asistente</h1>
-      <div className="mt-4 flex h-96 flex-col gap-2 overflow-y-auto rounded-lg border bg-white p-4">
-        {messages.map((m, i) => (
-          <p
-            key={i}
-            className={`max-w-[80%] rounded-lg px-3 py-2 ${m.role === 'user' ? 'self-end bg-emerald-700 text-white' : 'self-start bg-slate-100'}`}
-          >
-            {m.text}
+    <section className="mx-auto max-w-4xl py-2 sm:py-6">
+      <header className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-7">
+        <div>
+          <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-soft px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">
+            <LeafMark className="size-4" />
+            {t('Asistente virtual AHC')}
           </p>
-        ))}
-      </div>
-      <form onSubmit={onSubmit} className="mt-4 flex gap-2">
-        <input
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder="Pregunta algo sobre la web…"
-          className="flex-1 rounded-md border px-3 py-2 focus:outline-2 focus:outline-emerald-600"
+          <h1 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
+            {t('Tu asistente sobre sostenibilidad')}
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-brand-title sm:text-base">
+            {t('Resuelve tus dudas sobre la huella de carbono y cómo pasar a la acción.')}
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3 py-1.5 text-xs font-semibold text-brand-title shadow-sm">
+          <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
+          {t('En línea para ayudarte')}
+        </span>
+      </header>
+
+      <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-xl shadow-brand-title/10">
+        <div className="flex flex-wrap items-center gap-3 border-b border-line bg-gradient-to-r from-soft to-white px-4 py-3 sm:px-6 sm:py-4">
+          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-dark text-white shadow-sm">
+            <LeafMark className="size-5" />
+          </span>
+          <div className="min-w-0 flex-1 basis-40">
+            <h2 className="font-bold leading-tight text-ink">{t('Asistente virtual AHC')}</h2>
+            <p className="text-xs text-brand-title">{t('En línea para ayudarte')}</p>
+          </div>
+          {messages.length > 0 && (
+            <button
+              type="button"
+              onClick={reset}
+              className="ml-auto shrink-0 rounded-full border border-line bg-white px-3 py-2 text-xs font-semibold text-brand-dark hover:border-brand hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark"
+            >
+              {chatText(language).newConversation}
+            </button>
+          )}
+        </div>
+
+        <ChatMessages
+          language={language}
+          messages={messages}
+          sending={sending}
+          onSuggestion={setQuestion}
         />
-        <button disabled={sending} className="rounded-md bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50">
-          Enviar
-        </button>
-      </form>
+        <ChatComposer
+          language={language}
+          question={question}
+          sending={sending}
+          onChange={setQuestion}
+          onSubmit={onSubmit}
+        />
+      </div>
     </section>
   );
 }

@@ -33,7 +33,7 @@ flowchart TD
     B -- No --> A
     B -- Sí --> C[POST /auth/register]
     C --> D{Cuenta creada}
-    D -- Error 409 o validación --> A
+    D -- Alias en uso o validación --> A
     D -- Sí --> E[Mostrar confirmación y revisar email]
     E --> F[Abre enlace de verificación]
     F --> G[POST /auth/verify-email]
@@ -135,19 +135,23 @@ el cliente común.
 | `resetPassword({ token, password })` | `POST /auth/reset-password` |
 | `changePassword({ currentPassword, newPassword })` | `POST /auth/change-password` |
 | `logoutAll()` | `POST /auth/logout-all` |
-| `twoFactorSetup()` / `twoFactorEnable(code)` | `POST /auth/2fa/setup` y `/auth/2fa/enable` |
+| `twoFactorSetup({ password })` / `twoFactorEnable(code)` | `POST /auth/2fa/setup` y `/auth/2fa/enable` |
 | `twoFactorDisable({ password, code })` | `POST /auth/2fa/disable` |
 | `regenerateRecoveryCodes({ password, code })` | `POST /auth/2fa/recovery-codes` |
 
 Los límites del backend también pueden responder `429`. El cliente lee
 `Retry-After`, y `errors.js` presenta el tiempo de espera al usuario. Los
-errores relevantes incluyen `INVALID_CREDENTIALS`, `EMAIL_NOT_VERIFIED`,
+errores relevantes incluyen `INVALID_CREDENTIALS` (también para emails sin verificar),
 `USER_ALREADY_EXISTS`, `INVALID_TWO_FACTOR_CODE`, `INVALID_TWO_FACTOR_TOKEN`,
 `ACCOUNT_INACTIVE`, `TOKEN_EXPIRED` y `SESSION_REVOKED`.
 
 ## Segundo factor y seguridad de cuenta
 
-La sección de seguridad solicita autenticación antes de desactivar 2FA o
+Para activar el 2FA, la sección de seguridad pide primero la contraseña
+actual. Al confirmarlo, el backend cierra las demás sesiones y devuelve un JWT
+nuevo que la UI guarda con `applySession`.
+
+También solicita autenticación antes de desactivar 2FA o
 regenerar códigos: contraseña actual y TOTP/código de recuperación. Al activar
 2FA, el backend devuelve una sola vez diez códigos de recuperación; la UI debe
 presentarlos como secretos y explicar que se guardan en forma de hash y cada

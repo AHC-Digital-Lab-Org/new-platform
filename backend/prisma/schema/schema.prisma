@@ -33,8 +33,17 @@ model User {
   twoFactorOn     Boolean  @default(false) @map("two_factor_on")
   totpLastCounter Int?     @map("totp_last_counter")
   recoveryCodes   RecoveryCode[]
+  ecogestosPlan   EcogestoPlanItem[]
 
   @@map("users")
+}
+
+// Alias ocupados por registros sobre un email que ya tenía cuenta (registro no enumerativo).
+model AliasReservation {
+  alias     String   @id
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("auth_alias_reservations")
 }
 
 model RecoveryCode {

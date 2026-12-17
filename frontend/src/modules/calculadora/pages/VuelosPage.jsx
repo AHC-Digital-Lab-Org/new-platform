@@ -3,7 +3,7 @@ import { nuevoViaje, useCalculadora } from '../CalculadoraContext.jsx';
 import { Bloque, CampoNumero, Interruptor, Opciones, Selector } from '../components/Campos.jsx';
 import Paso, { botonSecundario } from '../components/Paso.jsx';
 
-const textoAeropuerto = ({ codigo, ciudad, nombre }) => `${codigo} · ${ciudad} (${nombre})`;
+const textoAeropuerto = ({ codigo, ciudad, nombre }) => `${ciudad}, ${nombre} · ${codigo}`;
 
 const normalizar = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -19,7 +19,7 @@ const resolverAeropuerto = (texto, aeropuertos) => {
 function CampoAeropuerto({ etiqueta, texto, listaId, aeropuertos, onCambio }) {
   const id = useId();
   const encontrado = resolverAeropuerto(texto, aeropuertos);
-  const error = texto.trim() && !encontrado ? 'No está en la lista. Elige uno parecido o indica los kilómetros.' : null;
+  const error = texto.trim() && !encontrado ? 'No encontramos ese aeropuerto. Elige uno de la lista o indica los kilómetros.' : null;
   return (
     <div className="min-w-0 flex-1 basis-56">
       <label htmlFor={id} className="block text-sm font-medium">{etiqueta}</label>
@@ -27,7 +27,7 @@ function CampoAeropuerto({ etiqueta, texto, listaId, aeropuertos, onCambio }) {
         id={id}
         list={listaId}
         value={texto}
-        placeholder="Ciudad o código, p. ej. Madrid"
+        placeholder="Escribe una ciudad, como Madrid"
         autoComplete="off"
         onChange={(evento) => {
           const valor = evento.target.value;
@@ -52,7 +52,7 @@ function Viaje({ viaje, numero, opciones, listaId, onCambio, onQuitar }) {
         </button>
       </div>
       <Opciones
-        etiqueta="¿Cómo indicas la distancia?"
+        etiqueta="¿Cómo prefieres indicar el viaje?"
         opciones={[
           { id: 'aeropuertos', etiqueta: 'Origen y destino' },
           { id: 'horas', etiqueta: 'Horas de vuelo' },
@@ -88,7 +88,7 @@ function Viaje({ viaje, numero, opciones, listaId, onCambio, onQuitar }) {
       )}
       <div className="flex flex-wrap items-end gap-x-6 gap-y-5">
         <Opciones
-          etiqueta="Trayecto"
+          etiqueta="Tipo de viaje"
           opciones={opciones.itinerarios}
           valor={viaje.itinerario}
           onCambio={(itinerario) => onCambio({ itinerario })}
@@ -122,8 +122,8 @@ export default function VuelosPage() {
     <Paso
       modulo="vuelos"
       titulo="Tus vuelos"
-      intro="Añade los viajes en avión del último año. Si un viaje tuvo escala, añade cada vuelo por separado (por ejemplo, Madrid → París y París → Nueva York)."
-      nota={`Factores por distancia de UK Government 2025. La lectura completa multiplica por ${opciones?.multiplicadorNoCo2?.toLocaleString('es-ES') ?? '1,7'} para incluir el efecto de las estelas y otros gases (no-CO₂).`}
+      intro="Añade los vuelos que hiciste el último año. Si hiciste escala, apunta cada vuelo por separado: Madrid → París y luego París → Nueva York."
+      nota={`Calculamos según la distancia con datos del Gobierno británico de 2025. El impacto completo multiplica el resultado por ${opciones?.multiplicadorNoCo2?.toLocaleString('es-ES') ?? '1,7'}, porque los aviones también calientan con sus estelas y otros gases.`}
     >
       <Bloque titulo="Viajes en avión">
         <Interruptor
@@ -160,12 +160,12 @@ export default function VuelosPage() {
       </Bloque>
 
       {!vuelos.sinVuelos && (
-        <Bloque titulo="¿Qué impacto quieres sumar?" descripcion="Los aviones calientan el planeta también con las estelas de condensación y los óxidos de nitrógeno. Recomendamos la lectura completa para no quedarse corto.">
+        <Bloque titulo="¿Qué impacto quieres sumar?" descripcion="Además del CO₂, los aviones calientan el planeta con las estelas que dejan en el cielo y otros gases. Te recomendamos el impacto completo para no quedarte corto.">
           <Opciones
             etiqueta={<span className="sr-only">Impacto de los vuelos</span>}
             opciones={[
-              { id: 'ampliado', etiqueta: 'Impacto completo (recomendado)' },
-              { id: 'directo', etiqueta: 'Solo emisiones directas' },
+              { id: 'ampliado', etiqueta: 'Impacto completo' },
+              { id: 'directo', etiqueta: 'Solo el CO₂' },
             ]}
             valor={vuelos.criterio}
             onCambio={(criterio) => actualizar('vuelos', { criterio })}

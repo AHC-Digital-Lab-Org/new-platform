@@ -1,4 +1,13 @@
-import { City, Country } from 'country-state-city';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+// Se leen los JSON del paquete en vez de importar `country-state-city`: su índice retiene en memoria
+// ~150 000 ciudades como objetos (con estado y coordenadas) y aquí solo hacen falta los nombres.
+const require = createRequire(import.meta.url);
+const readAsset = (file) =>
+  JSON.parse(
+    readFileSync(require.resolve(`country-state-city/lib/assets/${file}`), 'utf8'),
+  );
 
 const countryNames = new Intl.DisplayNames(['es'], { type: 'region' });
 
@@ -9,7 +18,7 @@ export const normalizeLocation = (value) =>
     .toLocaleLowerCase()
     .trim();
 
-export const countries = Country.getAllCountries()
+export const countries = readAsset('country.json')
   .map(({ isoCode, name }) => ({
     code: isoCode,
     name: countryNames.of(isoCode) || name,
@@ -26,13 +35,26 @@ const citySearchIndexesByCountry = new Map();
 export const getCountryCode = (name) =>
   countryByName.get(normalizeLocation(name));
 
-export const getCities = (countryCode) => City.getCitiesOfCountry(countryCode) ?? [];
+// city.json: [nombre, país, estado, latitud, longitud]. Se agrupa por país una sola vez.
+let rawCityNamesByCountry;
+const getRawCityNames = (countryCode) => {
+  if (!rawCityNamesByCountry) {
+    rawCityNamesByCountry = new Map();
+    for (const [name, code] of readAsset('city.json')) {
+      const names = rawCityNamesByCountry.get(code);
+      if (names) names.push(name);
+      else rawCityNamesByCountry.set(code, [name]);
+    }
+  }
+  return rawCityNamesByCountry.get(countryCode) ?? [];
+};
 
 export const getCityNames = (countryCode) => {
   if (!cityNamesByCountry.has(countryCode)) {
-    const names = [
-      ...new Set(getCities(countryCode).map(({ name }) => name)),
-    ].sort((a, b) => a.localeCompare(b));
+    // El primer sort() fija el desempate entre nombres que localeCompare considera iguales.
+    const names = [...new Set(getRawCityNames(countryCode))]
+      .sort()
+      .sort((a, b) => a.localeCompare(b));
     cityNamesByCountry.set(countryCode, names);
     cityNameSetsByCountry.set(
       countryCode,

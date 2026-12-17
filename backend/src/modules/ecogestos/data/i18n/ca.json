@@ -1,0 +1,450 @@
+{
+  "categorias": {
+    "Movilidad y transporte": "Mobilitat i transport",
+    "Energía y vivienda": "Energia i habitatge",
+    "Alimentación": "Alimentació",
+    "Consumo y compras": "Consum i compres",
+    "Residuos y plásticos": "Residus i plàstics",
+    "Agua": "Aigua",
+    "Finanzas sostenibles": "Finances sostenibles",
+    "Ocio, cuidados y comunidad": "Lleure, cures i comunitat"
+  },
+  "subcategorias": {
+    "Organización del transporte personal": "Organització del transport personal",
+    "Transporte público": "Transport públic",
+    "Transporte compartido": "Transport compartit",
+    "Transporte no motorizado": "Transport no motoritzat",
+    "Alternativas al transporte": "Alternatives al transport",
+    "Vehículos personales": "Vehicles particulars",
+    "Aviación": "Aviació",
+    "Consumo fantasma": "Consum fantasma",
+    "Iluminación": "Il·luminació",
+    "Calefacción y refrigeración": "Calefacció i refrigeració",
+    "Energías renovables": "Energies renovables",
+    "Electrodomésticos": "Electrodomèstics",
+    "Eficiencia energética": "Eficiència energètica",
+    "Dieta y proteínas": "Dieta i proteïnes",
+    "Planificación y preparación de comidas": "Planificació i preparació d’àpats",
+    "Apoyo a la agricultura local": "Suport a l’agricultura local",
+    "Reducción del desperdicio": "Reducció del malbaratament",
+    "Sostenibilidad y consumo responsable": "Sostenibilitat i consum responsable",
+    "Moda sostenible": "Moda sostenible",
+    "Reparación y reutilización": "Reparació i reutilització",
+    "Reducción de plásticos": "Reducció de plàstics",
+    "Consumo consciente y minimalismo": "Consum conscient i minimalisme",
+    "Consumo digital": "Consum digital",
+    "Reciclaje": "Reciclatge",
+    "Compostaje": "Compostatge",
+    "Reutilización y economía circular": "Reutilització i economia circular",
+    "Ahorro en el baño": "Estalvi al bany",
+    "Eficiencia en el baño": "Eficiència al bany",
+    "Riego eficiente": "Reg eficient",
+    "Mantenimiento del hogar": "Manteniment de la llar",
+    "Banca ética": "Banca ètica",
+    "Inversión responsable": "Inversió responsable",
+    "Participación comunitaria": "Participació comunitària",
+    "Comunidad y colaboración": "Comunitat i col·laboració"
+  },
+  "dificultades": { "muy fácil": "molt fàcil", "fácil": "fàcil", "moderada": "moderada", "avanzada": "avançada" },
+  "costes": { "sin coste": "sense cost", "bajo": "baix", "variable": "variable" },
+  "perfiles": { "ciudadano": "ciutadania", "familia": "família", "empleado": "persona treballadora", "comunidad": "comunitat" },
+  "periodos": { "anual": "anual" },
+  "fuentes": {
+    "estimación AHC": "estimació AHC",
+    "MITECO - Factor emisión coche convencional 0,17 kg CO2/km": "MITECO - Factor d’emissió del cotxe convencional 0,17 kg CO2/km",
+    "estimación AHC basada en factor MITECO 0,17 kg CO2/km": "estimació AHC basada en el factor MITECO 0,17 kg CO2/km",
+    "MITECO; estimación AHC": "MITECO; estimació AHC",
+    "MITECO; estimación AHC basada en km/año": "MITECO; estimació AHC basada en km/any",
+    "IDAE - Guía conducción eficiente": "IDAE - Guia de conducció eficient",
+    "IDAE - Guía de conducción eficiente 2024": "IDAE - Guia de conducció eficient 2024",
+    "ICAO Carbon Emissions Calculator; GHG Protocol": "ICAO Carbon Emissions Calculator; GHG Protocol",
+    "IDAE; factor de emisión electricidad España 0,22 kg CO2/kWh (REE 2024)": "IDAE; factor d’emissió de l’electricitat a Espanya 0,22 kg CO2/kWh (REE 2024)",
+    "IDAE; equivalencias LED estándar": "IDAE; equivalències LED estàndard",
+    "IDAE; Ministerio para la Transición Ecológica": "IDAE; Ministeri per a la Transició Ecològica",
+    "REE - Informe del sistema eléctrico 2024": "REE - Informe del sistema elèctric 2024",
+    "IDAE; Energy Saving Trust": "IDAE; Energy Saving Trust",
+    "IDAE; factor emisión electricidad REE 2024": "IDAE; factor d’emissió de l’electricitat REE 2024",
+    "IDAE": "IDAE",
+    "IDAE; OCU - Consumo fantasma en hogares españoles": "IDAE; OCU - Consum fantasma a les llars espanyoles",
+    "IDAE - Guía de Ahorro y Eficiencia Energética": "IDAE - Guia d’estalvi i eficiència energètica",
+    "FAO - Livestock's Long Shadow; MITECO": "FAO - Livestock's Long Shadow; MITECO",
+    "FAO; WRAP - The food we waste": "FAO; WRAP - The food we waste",
+    "Manual de Buenas Prácticas AHC; CompartoClima": "Manual de Bones Pràctiques AHC; CompartoClima",
+    "Oxford - Poore & Nemecek 2018; estimación AHC": "Oxford - Poore & Nemecek 2018; estimació AHC",
+    "WRAP; estimación AHC": "WRAP; estimació AHC",
+    "estimación AHC; WRAP": "estimació AHC; WRAP",
+    "NOVA classification; estimación AHC": "NOVA classification; estimació AHC",
+    "Ellen MacArthur Foundation; estimación AHC": "Ellen MacArthur Foundation; estimació AHC",
+    "iFixit; Right to Repair Europe": "iFixit; Right to Repair Europe",
+    "estimación AHC; Ellen MacArthur Foundation": "estimació AHC; Ellen MacArthur Foundation",
+    "estimación AHC; The Minimalists": "estimació AHC; The Minimalists",
+    "The Shift Project; estimación AHC": "The Shift Project; estimació AHC",
+    "European Environment Agency; Ecolabel UE": "European Environment Agency; Ecolabel UE",
+    "MITECO - Plan PNIR; Ecoembes": "MITECO - Pla PNIR; Ecoembes",
+    "ARC - Agència de Residus de Catalunya; MITECO": "ARC - Agència de Residus de Catalunya; MITECO",
+    "MITECO; AENOR - Agua de grifo en España": "MITECO; AENOR - Aigua de l’aixeta a Espanya",
+    "estimación AHC; Greenpeace - Plásticos 2023": "estimació AHC; Greenpeace - Plàstics 2023",
+    "Ley 7/2022 de Residuos y Suelos Contaminados; estimación AHC": "Llei 7/2022 de Residus i Sòls Contaminats; estimació AHC",
+    "AEMET; MITECO; estimación AHC": "AEMET; MITECO; estimació AHC",
+    "MITECO; Agencia Catalana de l'Aigua": "MITECO; Agència Catalana de l'Aigua",
+    "MITECO; OCU": "MITECO; OCU",
+    "Ministerio de Agricultura; MITECO": "Ministeri d’Agricultura; MITECO",
+    "MITECO; OCU - Ahorro de agua": "MITECO; OCU - Estalvi d’aigua",
+    "Observatorio de Finanzas Sostenibles; Triodos Bank": "Observatori de Finances Sostenibles; Triodos Bank",
+    "MSCI ESG Ratings; Morningstar Sustainability Rating": "MSCI ESG Ratings; Morningstar Sustainability Rating",
+    "estimación AHC; campaña Let's Do It World": "estimació AHC; campanya Let's Do It World",
+    "estimación AHC; Shareable.net": "estimació AHC; Shareable.net"
+  },
+  "gestos": {
+    "ECO-MOV-001": {
+      "nombre": "Planificar rutes eficients abans de sortir",
+      "resumen": "Organitza els desplaçaments per fer menys quilòmetres i estalviar temps i combustible",
+      "impactoTexto": "Estimació AHC: 15-40 kg CO2/any",
+      "pasos": ["Abans de sortir, revisa el mapa i agrupa els encàrrecs en un sol trajecte", "Fes servir Google Maps o una eina similar per trobar la ruta més curta", "Comparteix el pla de ruta amb qui t’acompanyi o amb companys que facin el mateix camí"],
+      "evidencia": "Captura de pantalla de la ruta planificada al mòbil"
+    },
+    "ECO-MOV-002": {
+      "nombre": "Fer servir el transport públic en els trajectes urbans diaris",
+      "resumen": "Substitueix el cotxe particular per l’autobús, el metro o el tren a la ciutat",
+      "impactoTexto": "200-900 kg CO2/any segons els km diaris i el vehicle substituït",
+      "pasos": ["Consulta les línies i els horaris de la teva ciutat a l’app oficial de transport", "Treu-te un abonament mensual o una targeta recarregable", "Prova la ruta durant una setmana i valora el temps"],
+      "evidencia": "Fotografia de l’abonament de transport o captura de l’app"
+    },
+    "ECO-MOV-003": {
+      "nombre": "Compartir cotxe amb companys per anar a la feina (carpooling)",
+      "resumen": "Reparteix el viatge diari en cotxe entre 2 o més persones i redueix les emissions a la meitat",
+      "impactoTexto": "300-600 kg CO2/any (suposant 20 km/dia i 220 dies laborables)",
+      "pasos": ["Identifica companys que visquin a prop o en la mateixa direcció", "Crea un grup de WhatsApp o fes servir BlablaCar Daily", "Estableix torns setmanals per conduir", "Repartiu les despeses de benzina equitativament"],
+      "evidencia": "Captura del grup o de l’app de carpooling"
+    },
+    "ECO-MOV-004": {
+      "nombre": "Anar en bicicleta en trajectes urbans de menys de 5 km",
+      "resumen": "Substitueix el cotxe o la moto per la bici en els desplaçaments curts freqüents",
+      "impactoTexto": "120-400 kg CO2/any segons la freqüència i el vehicle substituït",
+      "pasos": ["Identifica els trajectes habituals de menys de 5 km que fas en cotxe", "Comprova quins carrils bici hi ha a la teva ciutat", "Comença per 2 dies a la setmana i augmenta progressivament", "Porta casc i llums"],
+      "evidencia": "Registre de trajectes en una app de ciclisme (Strava, komoot)"
+    },
+    "ECO-MOV-005": {
+      "nombre": "Caminar en els trajectes quotidians de menys de 2 km",
+      "resumen": "Elimina emissions i millora la salut anant a peu en lloc d’agafar el cotxe",
+      "impactoTexto": "50-150 kg CO2/any segons els km anuals substituïts",
+      "pasos": ["Localitza quines destinacions freqüents són a menys de 20 minuts a peu", "Fixa’t un horari per sortir abans quan vagis a peu", "Porta calçat còmode i aprofita per escoltar pòdcasts o relaxar-te"],
+      "evidencia": "Comptador de passos del mòbil o del rellotge intel·ligent"
+    },
+    "ECO-MOV-006": {
+      "nombre": "Teletreballar com a mínim 1 dia a la setmana",
+      "resumen": "Redueix els desplaçaments a la feina i les emissions associades",
+      "impactoTexto": "100-300 kg CO2/any segons la distància a la feina i el tipus de vehicle",
+      "pasos": ["Parla amb la persona responsable per acordar el dia de teletreball", "Prepara un espai de feina a casa amb bona connexió", "Registra els dies que t’estalvies el desplaçament", "Comunica al teu equip l’estalvi aconseguit"],
+      "evidencia": "Extracte del calendari laboral amb els dies en remot"
+    },
+    "ECO-MOV-007": {
+      "nombre": "Revisar la pressió dels pneumàtics cada mes",
+      "resumen": "Uns pneumàtics ben inflats redueixen el consum de combustible fins a un 3%",
+      "impactoTexto": "30-80 kg CO2/any en un vehicle de mida mitjana",
+      "pasos": ["Consulta la pressió recomanada al manual del cotxe o a la porta del conductor", "Ves a una benzinera amb compressor (sol ser gratuït)", "Infla els quatre pneumàtics a la pressió correcta", "Repeteix-ho cada 30 dies o abans d’un viatge llarg"],
+      "evidencia": "Foto de la pantalla de pressió a la benzinera"
+    },
+    "ECO-MOV-008": {
+      "nombre": "Conduir de manera eficient (eco-driving)",
+      "resumen": "Canviar de marxa a poques revolucions i mantenir una velocitat constant estalvia fins a un 15% de combustible",
+      "impactoTexto": "100-250 kg CO2/any segons el quilometratge anual",
+      "pasos": ["Puja de marxa abans de les 2.500 rpm", "Mantén la velocitat constant i evita les acceleracions brusques", "Anticipa les frenades i deixa rodar el cotxe", "Apaga el motor si t’has d’aturar més de 60 segons"],
+      "evidencia": "Registre de consum del quadre de comandament del cotxe (litres/100 km)"
+    },
+    "ECO-MOV-009": {
+      "nombre": "Planificar les compres per reduir els desplaçaments en cotxe",
+      "resumen": "Agrupar encàrrecs i compres en un sol viatge redueix quilòmetres i emissions",
+      "impactoTexto": "50-150 kg CO2/any",
+      "pasos": ["Fes una llista de la compra setmanal abans de sortir", "Agrupa les gestions del dia en una sola sortida", "Valora el supermercat del barri en lloc de centres comercials llunyans", "Compra en línia els articles no peribles si l’enviament és més eficient"],
+      "evidencia": "Llista de la compra digital (captura de pantalla)"
+    },
+    "ECO-MOV-010": {
+      "nombre": "Triar un vol directe i compensar les emissions del viatge en avió",
+      "resumen": "Un vol amb escala pot emetre fins a un 50% més que el directe; compensar redueix l’impacte residual",
+      "impactoTexto": "Variable: vol Madrid-Barcelona ≈ 100 kg CO2; Madrid-Nova York ≈ 600 kg CO2",
+      "pasos": ["Busca sempre un vol directe encara que sigui una mica més car", "Calcula les emissions amb la calculadora de l’ICAO o una de similar", "Compensa les emissions en un projecte validat (Gold Standard, VCS)", "Valora si el viatge es pot fer en tren"],
+      "evidencia": "Confirmació de compensació de carboni en un projecte certificat"
+    },
+    "ECO-ENE-001": {
+      "nombre": "Apagar del tot els aparells en mode d’espera",
+      "resumen": "El consum fantasma representa fins al 10% de la factura elèctrica anual",
+      "impactoTexto": "40-80 kg CO2/any; 15-30 € d’estalvi anual",
+      "pasos": ["Identifica els aparells que deixen un llum pilot encès (televisor, encaminador, microones)", "Instal·la regletes amb interruptor individual (< 10 €)", "Apaga la regleta en sortir o quan te’n vagis a dormir", "Desendolla els carregadors quan no els facis servir"],
+      "evidencia": "Factura elèctrica d’abans i de després comparant el consum en kWh"
+    },
+    "ECO-ENE-002": {
+      "nombre": "Canviar totes les bombetes de casa per LED",
+      "resumen": "Les bombetes LED consumeixen fins a un 80% menys que les incandescents i duren 15 vegades més",
+      "impactoTexto": "50-120 kg CO2/any en una llar mitjana; 30-60 € d’estalvi anual",
+      "pasos": ["Fes un inventari de les bombetes actuals (potència i casquet)", "Compra equivalents LED (una bombeta LED de 10W = 60W incandescent)", "Canvia-les totes en una tarda", "Porta les antigues a la deixalleria perquè es reciclin"],
+      "evidencia": "Foto del tiquet de compra de les bombetes LED"
+    },
+    "ECO-ENE-003": {
+      "nombre": "Regular el termòstat a 19-20°C a l’hivern i a 24-25°C a l’estiu",
+      "resumen": "Cada grau de més a la calefacció suposa un 7% més de consum d’energia",
+      "impactoTexto": "80-200 kg CO2/any en un habitatge mitjà",
+      "pasos": ["Instal·la un termòstat programable (des de 20 €) si no en tens cap", "Programa 19°C per a les hores que hi ets i 15°C per dormir o quan no hi ets", "A l’estiu no baixis l’aire condicionat de 24°C", "Abriga’t a casa abans d’apujar la calefacció"],
+      "evidencia": "Foto del termòstat amb la temperatura configurada"
+    },
+    "ECO-ENE-004": {
+      "nombre": "Contractar electricitat 100% d’origen renovable",
+      "resumen": "Canviar de tarifa o de comercialitzadora a energia verda elimina les emissions del consum elèctric",
+      "impactoTexto": "200-500 kg CO2/any segons el consum de la llar",
+      "pasos": ["Consulta el web de la teva comercialitzadora i busca una tarifa verda", "Compara preus al comparador de la CNMC", "Contracta una comercialitzadora certificada (Som Energia, Holaluz, etc.)", "Demana el certificat d’origen renovable"],
+      "evidencia": "Contracte o factura que indiqui energia 100% renovable"
+    },
+    "ECO-ENE-005": {
+      "nombre": "Rentar la roba a 30°C en lloc de 60°C",
+      "resumen": "El 90% del consum d’energia de la rentadora serveix per escalfar l’aigua",
+      "impactoTexto": "30-60 kg CO2/any; 15-25 € d’estalvi en electricitat",
+      "pasos": ["Selecciona el programa de 30°C a la rentadora", "Fes servir un detergent apte per a aigua freda (gairebé tots ho són)", "Omple sempre la rentadora fins a la capacitat màxima", "Reserva els 60°C només per a roba molt bruta o de persones malaltes"],
+      "evidencia": "Foto del selector de temperatura de la rentadora a 30°C"
+    },
+    "ECO-ENE-006": {
+      "nombre": "Estendre la roba a l’aire lliure en lloc de fer servir l’assecadora",
+      "resumen": "L’assecadora consumeix entre 1,5 i 3 kWh per cicle",
+      "impactoTexto": "80-180 kg CO2/any si es fan 200 cicles anuals",
+      "pasos": ["Instal·la un estenedor interior o de balcó si no tens pati", "Planifica la bugada amb prou temps perquè s’assequi a l’aire", "A l’hivern estén a prop d’un radiador però sense contacte directe", "Fes servir l’assecadora només quan sigui imprescindible"],
+      "evidencia": "Foto de l’estenedor en ús"
+    },
+    "ECO-ENE-007": {
+      "nombre": "Posar la rentadora i el rentaplats només amb la càrrega completa",
+      "resumen": "Un cicle a mitja càrrega consumeix gairebé la mateixa energia que un de complet",
+      "impactoTexto": "30-70 kg CO2/any segons els cicles evitats",
+      "pasos": ["No posis la rentadora o el rentaplats amb menys del 80% de la capacitat", "Acumula roba bruta o vaixella fins a tenir la càrrega completa", "Fes servir el mode ECO si l’aparell en té", "Programa el cicle en hores vall (22h-12h) si tens tarifa amb discriminació horària"],
+      "evidencia": "Foto de l’electrodomèstic amb la càrrega completa"
+    },
+    "ECO-ENE-008": {
+      "nombre": "Instal·lar regletes amb interruptor a les zones d’electrònica",
+      "resumen": "Permeten tallar amb un sol clic el consum fantasma de televisors, ordinadors i consoles",
+      "impactoTexto": "30-60 kg CO2/any; cost de la regleta 8-15 €",
+      "pasos": ["Localitza els punts de casa amb diversos aparells electrònics endollats", "Compra regletes amb interruptor individual per presa (< 15 €)", "Endolla-les i endreça els cables", "Apaga tota la regleta en sortir o quan te’n vagis a dormir"],
+      "evidencia": "Foto de la regleta instal·lada i apagada"
+    },
+    "ECO-ENE-009": {
+      "nombre": "Aprofitar la llum natural durant el dia",
+      "resumen": "Organitzar l’espai de feina o d’estudi al costat d’una finestra elimina la despesa en llum artificial",
+      "impactoTexto": "10-30 kg CO2/any",
+      "pasos": ["Col·loca l’escriptori o la zona de feina a prop de la finestra", "Neteja els vidres sovint perquè entri el màxim de llum", "Fes servir cortines o persianes clares que difuminin la llum sense bloquejar-la", "Apaga els llums artificials quan la llum natural sigui suficient"],
+      "evidencia": "Foto de l’espai de feina amb prou llum natural i els llums apagats"
+    },
+    "ECO-ENE-010": {
+      "nombre": "Fer una auditoria energètica bàsica de la llar",
+      "resumen": "Saber on i quant consumeix el teu habitatge és el primer pas per reduir",
+      "impactoTexto": "Varia; permet identificar estalvis potencials de 200-600 kg CO2/any",
+      "pasos": ["Apunta en un full els electrodomèstics i la seva potència (W)", "Estima les hores d’ús diari de cadascun", "Calcula els kWh/any: (potència x hores x 365) / 1000", "Identifica els 3 aparells que més consumeixen i dissenya un pla de reducció", "Compara les factures dels darrers 12 mesos"],
+      "evidencia": "Taula d’auditoria completada amb els 5 aparells que més consumeixen"
+    },
+    "ECO-ALI-001": {
+      "nombre": "Reduir el consum de carn de boví a un màxim d’1 vegada per setmana",
+      "resumen": "La carn de boví emet fins a 27 kg CO2 per kg produït: és l’aliment amb més petjada",
+      "impactoTexto": "300-600 kg CO2/any si es passa d’un consum diari a un de setmanal",
+      "pasos": ["Identifica els dies que menges vedella o bou i quins plats en porten", "Substitueix-los per llegums, pollastre, porc o peix (menys petjada)", "Quan mengis boví, tria producció nacional i extensiva", "Prova receptes noves amb tofu, tempeh o seitan una vegada per setmana"],
+      "evidencia": "Registre de menús setmanals en una app d’alimentació o en una llibreta"
+    },
+    "ECO-ALI-002": {
+      "nombre": "Planificar el menú setmanal abans d’anar a comprar",
+      "resumen": "Planificar evita comprar de més i redueix el malbaratament alimentari, responsable del 8% de les emissions mundials",
+      "impactoTexto": "50-150 kg CO2/any reduint el malbaratament en una llar mitjana",
+      "pasos": ["Cada diumenge dedica 10 minuts a planificar els menús de la setmana", "Fes la llista de la compra a partir del menú", "Compra només el que hi ha a la llista", "Revisa la nevera abans d’anar al súper per aprofitar el que ja tens"],
+      "evidencia": "Foto del menú setmanal escrit o en una app"
+    },
+    "ECO-ALI-003": {
+      "nombre": "Comprar productes de temporada i de proximitat",
+      "resumen": "Els aliments de temporada i locals tenen una petjada entre 3 i 5 vegades menor que els importats fora de temporada",
+      "impactoTexto": "80-200 kg CO2/any substituint el 50% de la compra",
+      "pasos": ["Descarrega’t un calendari de temporada de fruites i verdures de la teva regió", "Prioritza el mercat local o la secció de producte nacional del súper", "Apunta’t a un grup de consum o a una CSA del barri", "Conserva els excedents (congelació, melmelades) quan hi hagi pics de producció"],
+      "evidencia": "Tiquet de compra d’un mercat local o d’una CSA"
+    },
+    "ECO-ALI-004": {
+      "nombre": "Substituir un àpat diari per una opció vegetal o vegetariana",
+      "resumen": "Una dieta d’origen vegetal pot reduir la petjada alimentària personal fins a un 50%",
+      "impactoTexto": "150-400 kg CO2/any segons el punt de partida",
+      "pasos": ["Tria el dinar o el sopar per fer-lo vegetarià", "Explora receptes amb llegums, ou, formatge, tofu o seitan", "Comença amb un dia a la setmana i augmenta progressivament", "Segueix comptes de cuina vegetal per inspirar-te"],
+      "evidencia": "Foto de l’àpat o entrada en una app d’alimentació"
+    },
+    "ECO-ALI-005": {
+      "nombre": "Aprofitar les sobres i restes de menjar en receptes noves",
+      "resumen": "A Espanya es malbaraten 31 kg d’aliments per persona i any; cada kg d’aliment malbaratat genera entre 2 i 5 kg CO2e",
+      "impactoTexto": "30-100 kg CO2/any reduint el malbaratament a la meitat",
+      "pasos": ["Quan acabis de sopar, guarda les sobres en una carmanyola etiquetada amb la data", "Preveu que les sobres siguin el dinar de l’endemà", "Aprèn 3 receptes d’aprofitament (croquetes, sopes, saltats)", "Revisa la nevera cada 3 dies i fes servir el que està a punt de caducar"],
+      "evidencia": "Foto del plat d’aprofitament"
+    },
+    "ECO-ALI-006": {
+      "nombre": "Comprar a granel per reduir envasos de plàstic i el CO2 de l’embalatge",
+      "resumen": "Els envasos representen el 30% del plàstic que es produeix al món; comprar a granel els elimina",
+      "impactoTexto": "2-8 kg de plàstic/any evitats; 10-30 kg CO2/any",
+      "pasos": ["Localitza botigues a granel o seccions a granel als supermercats de la teva zona", "Porta pots o bosses de roba reutilitzables", "Comença pels productes que més consumeixes (llegums, pasta, fruita seca)", "Compara preus: els productes a granel solen ser més econòmics"],
+      "evidencia": "Foto dels pots plens a casa"
+    },
+    "ECO-ALI-007": {
+      "nombre": "Portar carmanyola a la feina en lloc de comprar menjar envasat",
+      "resumen": "Evitar els envasos d’un sol ús en el dinar de la feina redueix el plàstic i el CO2 de producció",
+      "impactoTexto": "5-15 kg de plàstic/any; 10-30 kg CO2/any",
+      "pasos": ["Compra una carmanyola hermètica de vidre o d’acer inoxidable", "Aprofita les sobres del sopar per preparar la carmanyola la nit abans", "Porta coberts reutilitzables", "Explica la iniciativa als companys per generar un efecte multiplicador"],
+      "evidencia": "Foto de la carmanyola preparada"
+    },
+    "ECO-ALI-008": {
+      "nombre": "Reduir el consum d’aliments ultraprocessats",
+      "resumen": "Els ultraprocessats tenen una petjada de producció 2-5 vegades més gran per kg que els aliments frescos equivalents",
+      "impactoTexto": "30-80 kg CO2/any reduint el 50% dels ultraprocessats del carretó",
+      "pasos": ["Llegeix l’etiqueta: si té més de 5 ingredients o ingredients irreconeixibles és un ultraprocessat", "Cuina versions casolanes dels productes que acostumes a comprar processats (pa, salses, aperitius)", "Substitueix els aperitius per fruita fresca o fruita seca", "Redueix les comandes a domicili a un màxim d’1 vegada/setmana"],
+      "evidencia": "Comparativa del carretó de la compra d’abans i de després"
+    },
+    "ECO-CON-001": {
+      "nombre": "Comprar roba de segona mà en lloc de nova",
+      "resumen": "Produir una samarreta de cotó convencional emet 2,1 kg CO2 i consumeix 2.700 litres d’aigua",
+      "impactoTexto": "100-300 kg CO2/any substituint el 50% de les compres de roba",
+      "pasos": ["Abans de comprar roba nova, busca a Vinted, Wallapop o botigues de segona mà de la teva ciutat", "Fixa’t en la qualitat i l’estat de les peces", "Si compres nou, tria marques amb certificació GOTS o de comerç just", "Ven o dona la roba que no facis servir"],
+      "evidencia": "Captura del perfil de Vinted/Wallapop o tiquet d’una botiga de segona mà"
+    },
+    "ECO-CON-002": {
+      "nombre": "Reparar els objectes abans de substituir-los",
+      "resumen": "Reparar allarga la vida útil dels productes i evita les emissions de fabricar-ne un de nou",
+      "impactoTexto": "50-150 kg CO2/any segons el tipus d’objectes reparats",
+      "pasos": ["Quan alguna cosa s’espatlli, busca un tutorial de reparació a YouTube abans de llençar-la", "Ves a un repair café o a un taller del barri per a reparacions elèctriques o de costura", "Prioritza marques que ofereixen peces de recanvi (Fairphone, iFixit)", "Aprèn a cosir botons i a fer apedaçats bàsics"],
+      "evidencia": "Foto de l’objecte reparat, abans i després"
+    },
+    "ECO-CON-003": {
+      "nombre": "Portar sempre una bossa de roba reutilitzable a la compra",
+      "resumen": "Cada bossa de plàstic d’un sol ús emet 0,01-0,04 kg CO2 i triga 500 anys a degradar-se",
+      "impactoTexto": "1-4 kg CO2/any (50-200 bosses de plàstic evitades)",
+      "pasos": ["Guarda una bossa de roba plegable a la bossa o a la motxilla per tenir-la sempre a mà", "Deixa bosses reutilitzables al cotxe o al costat de la porta", "Si t’oblides la bossa, emporta’t els productes sense bossa si és possible", "Fes servir també bosses de malla reutilitzables per a la fruita i la verdura"],
+      "evidencia": "Foto de les bosses reutilitzables en ús al supermercat"
+    },
+    "ECO-CON-004": {
+      "nombre": "Aplicar la regla de les 48 hores abans de qualsevol compra impulsiva",
+      "resumen": "Les compres impulsives generen objectes que no es fan servir i augmenten innecessàriament la petjada de producció",
+      "impactoTexto": "100-400 kg CO2/any evitant compres innecessàries",
+      "pasos": ["Quan sentis l’impuls de comprar alguna cosa, apunta-la en una llista de desitjos", "Espera 48 hores abans de decidir si la compres", "Pregunta’t: ho necessito de debò? Tinc alguna cosa semblant? Ho puc demanar prestat?", "Si al cap de 48h encara ho vols i ho necessites, compra-ho de manera informada"],
+      "evidencia": "Registre de compres evitades a la llista de desitjos (captura)"
+    },
+    "ECO-CON-005": {
+      "nombre": "Fer servir la biblioteca pública en lloc de comprar llibres i DVD nous",
+      "resumen": "Produir un llibre nou emet aproximadament 1 kg CO2; demanar-lo en préstec n’emet pràcticament 0",
+      "impactoTexto": "5-20 kg CO2/any segons el nombre de llibres consumits",
+      "pasos": ["Localitza la biblioteca pública més propera i fes-te el carnet (gratuït)", "Fes servir el catàleg en línia per reservar llibres sense desplaçar-te", "Per als llibres electrònics fes servir Libby o el servei digital de la biblioteca", "Participa en intercanvis de llibres o fes servir BookMooch"],
+      "evidencia": "Carnet de la biblioteca o captura del catàleg digital"
+    },
+    "ECO-CON-006": {
+      "nombre": "Reduir la petjada digital eliminant correus i fitxers innecessaris",
+      "resumen": "Els centres de dades consumeixen l’1-2% de l’electricitat mundial; netejar dades redueix aquesta demanda",
+      "impactoTexto": "5-15 kg CO2/any eliminant 10.000 correus i alliberant 50 GB del núvol",
+      "pasos": ["Elimina els correus massius i els butlletins que no llegeixes", "Baixa de Drive/iCloud els fitxers que no necessitis tenir al núvol", "Dona’t de baixa dels serveis de reproducció en línia que no facis servir", "Ajusta la qualitat de reproducció al que calgui (no sempre 4K)"],
+      "evidencia": "Captura de la safata d’entrada d’abans i de després"
+    },
+    "ECO-CON-007": {
+      "nombre": "Triar productes amb etiqueta ecològica o certificació ambiental",
+      "resumen": "Etiquetes com l’Àngel Blau, l’Ecolabel UE o l’FSC garanteixen criteris ambientals verificats",
+      "impactoTexto": "30-100 kg CO2/any segons el tipus de compres",
+      "pasos": ["Aprèn a reconèixer les etiquetes principals: Ecolabel UE (flor verda), Àngel Blau, FSC, GOTS", "En productes de neteja, busca l’Ecolabel UE", "En fusta i paper, busca FSC o PEFC", "En tèxtil, busca GOTS o OEKO-TEX", "Compara amb productes sense certificació per veure si pots assumir la diferència de preu"],
+      "evidencia": "Foto a casa del producte amb etiqueta ecològica"
+    },
+    "ECO-RES-001": {
+      "nombre": "Separar correctament els residus en les 5 fraccions",
+      "resumen": "Reciclar bé evita que materials valuosos acabin en abocadors i redueix les emissions de producció",
+      "impactoTexto": "30-80 kg CO2/any en una llar de 3 persones que separa correctament",
+      "pasos": ["Instal·la a casa 5 contenidors: orgànica (marró), envasos (groc), paper (blau), vidre (verd) i resta (gris)", "Consulta la guia de reciclatge del teu municipi si tens dubtes", "Fes servir l’app CleanApp o una de similar per localitzar punts de recollida especials", "Porta els residus especials (piles, medicaments, roba) als punts de recollida"],
+      "evidencia": "Foto del sistema de separació instal·lat a casa"
+    },
+    "ECO-RES-002": {
+      "nombre": "Compostar els residus orgànics a casa o en un punt comunitari",
+      "resumen": "El 44% dels residus municipals són orgànics; compostar-los els converteix en adob i evita que es descomponguin en un abocador (metà)",
+      "impactoTexto": "80-200 kg CO2eq/any en una llar de 3 persones",
+      "pasos": ["Aconsegueix un compostador domèstic (a molts municipis els regalen)", "Aprèn què hi va: restes de fruita, verdura, paper i restes de jardí", "Afegeix-ho per capes, alternant humit i sec", "Remou-ho cada setmana i mantén la humitat adequada", "En 3-6 mesos tindràs compost per a les plantes o l’hort"],
+      "evidencia": "Foto del compostador en procés"
+    },
+    "ECO-RES-003": {
+      "nombre": "Substituir l’aigua embotellada per aigua de l’aixeta o filtrada",
+      "resumen": "Produir una ampolla d’aigua de plàstic d’1,5 litres emet 0,3-0,6 kg CO2",
+      "impactoTexto": "35-70 kg CO2/any bevent 2 litres/dia d’aigua filtrada en lloc d’embotellada",
+      "pasos": ["Consulta la qualitat de l’aigua del teu municipi al web de l’ajuntament", "Si en vols millorar el gust, instal·la un filtre de gerra (des de 20 €) o d’aixeta", "Compra una ampolla reutilitzable d’acer inoxidable o de vidre", "Porta sempre l’ampolla a sobre per no haver de comprar aigua en plàstic"],
+      "evidencia": "Foto de l’ampolla reutilitzable i del filtre instal·lat"
+    },
+    "ECO-RES-004": {
+      "nombre": "Substituir els envasos d’un sol ús per reutilitzables per al cafè i el menjar",
+      "resumen": "Els gots de cafè d’un sol ús generen 25.000 tones de residus l’any a Espanya",
+      "impactoTexto": "3-8 kg de plàstic/any; 10-25 kg CO2/any",
+      "pasos": ["Compra un termo o una tassa reutilitzable d’acer (des de 10 €)", "Demana el cafè al teu got a la cafeteria: molts establiments hi apliquen un descompte", "Fes servir una carmanyola reutilitzable per emportar-te el menjar", "Rebutja canyetes, coberts i salses en envàs individual als restaurants"],
+      "evidencia": "Foto del termo o la tassa reutilitzable en ús"
+    },
+    "ECO-RES-005": {
+      "nombre": "Donar o vendre objectes en lloc de llençar-los a les escombraries",
+      "resumen": "Un sofà donat evita l’extracció de matèries primeres i la fabricació d’un de nou (500-1.000 kg CO2)",
+      "impactoTexto": "100-500 kg CO2/any segons el tipus d’objectes",
+      "pasos": ["Abans de llençar un objecte, pregunta’t si algú altre el pot fer servir", "Publica’l a Wallapop, Facebook Marketplace o grups del barri", "Porta’l a botigues de segona mà (Humana, Creu Roja, locals)", "Els objectes de valor, dona’ls a bancs del temps, bancs d’aliments o associacions del barri"],
+      "evidencia": "Foto de l’anunci a la plataforma de segona mà o confirmació de la donació"
+    },
+    "ECO-RES-006": {
+      "nombre": "Evitar les canyetes, els coberts i les bosses de plàstic d’un sol ús",
+      "resumen": "Espanya consumeix 5.000 milions de canyetes l’any; la Llei de Residus les prohibeix, però encara són molt presents",
+      "impactoTexto": "0,5-2 kg de plàstic/any; 2-8 kg CO2/any",
+      "pasos": ["Porta a la bossa o a la motxilla una canyeta reutilitzable de bambú o d’acer", "Quan demanis en bars i restaurants, digues explícitament «sense canyeta»", "Porta coberts metàl·lics reutilitzables", "A fires o esdeveniments, rebutja els coberts d’un sol ús"],
+      "evidencia": "Foto del kit reutilitzable (canyeta + coberts)"
+    },
+    "ECO-AGU-001": {
+      "nombre": "Recollir l’aigua freda de la dutxa mentre s’escalfa",
+      "resumen": "Es perden entre 6 i 12 litres d’aigua abans que surti calenta; aquesta aigua serveix per regar o fregar",
+      "impactoTexto": "2.000-4.000 litres d’aigua/any",
+      "pasos": ["Posa una galleda o un gibrell a la dutxa abans d’obrir l’aixeta", "Quan surti l’aigua calenta, retira la galleda", "Fes servir aquesta aigua per regar les plantes, fregar el terra o buidar-la al vàter", "Repeteix-ho cada vegada que et dutxis"],
+      "evidencia": "Foto de la galleda recollint aigua a la dutxa"
+    },
+    "ECO-AGU-002": {
+      "nombre": "Escurçar la dutxa a menys de 5 minuts",
+      "resumen": "Cada minut de dutxa consumeix entre 9 i 15 litres d’aigua; una dutxa de 10 minuts són 100-150 litres",
+      "impactoTexto": "10.000-30.000 litres/any en una llar de 3 persones",
+      "pasos": ["Posa el temporitzador del mòbil a 5 minuts abans d’entrar a la dutxa", "Mulla’t, tanca l’aixeta per ensabonar-te i torna-la a obrir per esbandir-te", "Instal·la un capçal de dutxa de baix cabal per gastar menys sense perdre confort", "La primera setmana, apunta en un paper el temps que trigues per prendre’n consciència"],
+      "evidencia": "Captura del temporitzador del mòbil després de la dutxa"
+    },
+    "ECO-AGU-003": {
+      "nombre": "Instal·lar un capçal de dutxa de baix cabal",
+      "resumen": "Redueix el cabal de 12-15 litres/minut a 6-8 litres/minut sense notar diferència de confort",
+      "impactoTexto": "15.000-30.000 litres/any; 20-50 € d’estalvi a la factura de l’aigua i la calefacció",
+      "pasos": ["Compra un capçal de baix cabal (< 20 €) a qualsevol ferreteria o a Amazon", "Desmunta el capçal antic amb una clau anglesa", "Posa cinta de tefló a la rosca i cargola-hi el nou", "Comprova que no hi hagi fuites i gaudeix de l’estalvi"],
+      "evidencia": "Foto del capçal de baix cabal instal·lat"
+    },
+    "ECO-AGU-004": {
+      "nombre": "Regar les plantes i el jardí de nit o a trenc d’alba",
+      "resumen": "El reg de dia a l’estiu evapora fins al 30% de l’aigua abans que arribi a les arrels",
+      "impactoTexto": "500-3.000 litres/any segons la mida del jardí o l’hort",
+      "pasos": ["Programa el temporitzador de reg o posa’t una alarma a les 22h o a les 6h", "Rega directament a la base de les plantes, no a les fulles", "Fes servir reg per degoteig si tens jardí o hort", "Comprova la humitat de la terra amb el dit abans de regar; si és humida, espera"],
+      "evidencia": "Foto del reg nocturn o del temporitzador programat"
+    },
+    "ECO-AGU-005": {
+      "nombre": "Revisar i reparar les fuites d’aigua a casa",
+      "resumen": "Una aixeta que degota malbarata fins a 20 litres al dia; una cisterna que perd, fins a 200 litres",
+      "impactoTexto": "3.000-70.000 litres/any segons el tipus de fuita",
+      "pasos": ["Tanca la clau general de casa i comprova si el comptador continua girant; si gira, hi ha una fuita", "Revisa totes les aixetes i cisternes buscant degoteigs", "Posa colorant a la cisterna del vàter per detectar fuites internes", "Repara les juntes i els mecanismes de la cisterna (< 10 € a la ferreteria) o truca a un lampista"],
+      "evidencia": "Foto d’abans i de després de la reparació; lectura del comptador"
+    },
+    "ECO-FIN-001": {
+      "nombre": "Obrir un compte corrent o d’estalvi en una banca ètica",
+      "resumen": "Els bancs convencionals financen combustibles fòssils amb els diners dels clients; la banca ètica no",
+      "impactoTexto": "Impacte indirecte: cada 10.000 € a la banca ètica evita finançar aprox. 10 tones de CO2/any",
+      "pasos": ["Informa’t sobre les opcions de banca ètica a Espanya (Triodos Bank, Fiare, Coop57)", "Compara comissions i productes: solen ser comparables als de la banca convencional", "Obre el compte i domicilia-hi un rebut per mantenir-lo actiu", "Comparteix el canvi amb la família i les amistats per generar un efecte multiplicador"],
+      "evidencia": "Captura de l’obertura del compte o extracte de la banca ètica"
+    },
+    "ECO-FIN-002": {
+      "nombre": "Revisar el fons de pensions i desinvertir en combustibles fòssils",
+      "resumen": "Molts fons de pensions inverteixen en petroli, gas i carbó; hi ha alternatives ISR (inversió socialment responsable)",
+      "impactoTexto": "Impacte indirecte: redirigir 1.000 € de fòssils a renovables equival a evitar 0,1 tones de CO2/any",
+      "pasos": ["Localitza el nom del teu fons de pensions a l’extracte anual", "Consulta la composició de la cartera al web de la gestora", "Si inverteix en fòssils, demana el traspàs a una categoria ISR o sostenible", "Verifica cada any la composició i ajusta-la si cal"],
+      "evidencia": "Extracte anual del fons amb la categoria ISR marcada"
+    },
+    "ECO-OCI-001": {
+      "nombre": "Participar en una neteja comunitària del barri o d’un entorn natural",
+      "resumen": "Les neteges comunitàries retiren residus del medi ambient i generen consciència col·lectiva",
+      "impactoTexto": "Impacte directe: kg de residus retirats de l’entorn; impacte col·lectiu incalculable",
+      "pasos": ["Busca convocatòries de neteges al teu municipi o a les xarxes de l’AHC", "Apunta-t’hi i avisa amistats o veïns per anar-hi en grup", "Porta guants, bosses i roba còmoda", "Fotografia la zona abans i després de netejar-la", "Comparteix-ho a les xarxes per inspirar més persones"],
+      "evidencia": "Foto de la neteja i dels residus recollits"
+    },
+    "ECO-OCI-002": {
+      "nombre": "Compartir amb el veïnat eines i objectes d’ús esporàdic",
+      "resumen": "Produir un trepant emet aprox. 70 kg CO2; compartir-lo entre 10 veïns divideix aquesta petjada per 10",
+      "impactoTexto": "50-200 kg CO2/any per cada objecte compartit en lloc de comprat",
+      "pasos": ["Fes un inventari dels objectes que fas servir menys de 5 vegades l’any (trepant, escala, corró)", "Parla amb veïns de confiança per crear un sistema de préstec informal", "Fes servir grups de WhatsApp del barri o apps com Sharetribe", "Uneix-te a una biblioteca d’objectes o crea’n una a la teva comunitat o associació veïnal"],
+      "evidencia": "Captura de l’acord de préstec o del grup de veïns"
+    }
+  }
+}

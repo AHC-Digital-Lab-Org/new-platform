@@ -10,9 +10,11 @@ export const locationsCities = (req, res) =>
     .json({ cities: searchCities(req.valid.query.country, req.valid.query.q) });
 
 export const register = async (req, res) => {
-  const user = await authService.register(req.valid.body);
+  await authService.register(req.valid.body);
 
-  return res.status(201).json({ user });
+  return res.status(201).json({
+    message: 'Revisa tu correo para continuar con el registro',
+  });
 };
 
 export const login = async (req, res) => {
@@ -42,18 +44,21 @@ export const resendVerification = async (req, res) => {
 };
 
 export const twoFactorSetup = async (req, res) => {
-  const setup = await authService.setupTwoFactor(req.auth.userId);
+  const setup = await authService.setupTwoFactor(
+    req.auth.userId,
+    req.valid.body.password,
+  );
 
   return res.status(200).json(setup);
 };
 
 export const twoFactorEnable = async (req, res) => {
-  const { user, recoveryCodes } = await authService.enableTwoFactor(
+  const { token, user, recoveryCodes } = await authService.enableTwoFactor(
     req.auth.userId,
     req.valid.body.code,
   );
 
-  return res.status(200).json({ user, recoveryCodes });
+  return res.status(200).json({ token, user, recoveryCodes });
 };
 
 export const twoFactorDisable = async (req, res) => {

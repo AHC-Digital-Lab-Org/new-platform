@@ -23,6 +23,7 @@ if (
     [
       'cambia-esto-por-un-secreto-largo',
       'dev-secret-no-usar-en-prod',
+      'dev-secret-no-usar-en-prod-development-only',
       'replace-this-example-with-a-random-secret-before-deploy',
     ].includes(jwtSecret))
 ) {
@@ -76,6 +77,12 @@ export const env = {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
     from: process.env.MAIL_FROM ?? 'no-reply@localhost',
+  },
+  // Chatbot. La clave es opcional: sin ella el chatbot responde 503 y el resto de la API sigue funcionando.
+  gemini: {
+    apiKey: process.env.GEMINI_API_KEY,
+    // Confirma el identificador vigente en https://ai.google.dev/gemini-api/docs/models
+    model: process.env.GEMINI_MODEL ?? 'gemini-3.1-flash-lite',
   },
   trustProxy,
   get databaseUrl() {

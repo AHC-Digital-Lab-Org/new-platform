@@ -43,8 +43,8 @@ export const changePassword = ({ currentPassword, newPassword }) =>
 export const logoutAll = () =>
   api('/auth/logout-all', { method: 'POST' });
 
-export const twoFactorSetup = () =>
-  api('/auth/2fa/setup', { method: 'POST' });
+export const twoFactorSetup = ({ password }) =>
+  api('/auth/2fa/setup', { method: 'POST', body: { password } });
 
 export const twoFactorEnable = (code) =>
   api('/auth/2fa/enable', { method: 'POST', body: { code } });

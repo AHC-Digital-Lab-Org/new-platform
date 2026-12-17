@@ -42,6 +42,15 @@ const emailKey = (req) => sha(normalizedEmail(req));
 const ipAndEmailKey = (req) =>
   `${ipKeyGenerator(req.ip)}:${emailKey(req)}`;
 
+// Red de seguridad para toda la API; cada operación sensible tiene además su propio límite.
+export const apiLimiter = create({ windowMs: MINUTE, limit: 600 });
+
+export const verifyEmailLimiter = create({
+  windowMs: 15 * MINUTE,
+  limit: 10,
+  skipSuccessfulRequests: true,
+});
+
 export const registerLimiter = create({ windowMs: HOUR, limit: 5 });
 export const registerEmailLimiter = create({
   windowMs: HOUR,
@@ -137,4 +146,9 @@ export const changePasswordLimiter = create({
   limit: 5,
   skipSuccessfulRequests: true,
   keyGenerator: (req) => `user:${req.auth.userId}`,
+});
+
+export const chatbotLimiter = create({
+  windowMs: 15 * MINUTE,
+  limit: 30,
 });

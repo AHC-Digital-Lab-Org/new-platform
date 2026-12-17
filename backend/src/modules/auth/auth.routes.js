@@ -16,6 +16,7 @@ import {
   resetPasswordLimiter,
   changePasswordLimiter,
   locationsLimiter,
+  verifyEmailLimiter,
 } from '#middleware/rate-limit.middleware.js';
 import * as authController from './auth.controller.js';
 import {
@@ -23,6 +24,7 @@ import {
   loginSchema,
   verifyEmailSchema,
   resendVerificationSchema,
+  twoFactorSetupSchema,
   twoFactorCodeSchema,
   twoFactorLoginSchema,
   twoFactorDisableSchema,
@@ -85,6 +87,12 @@ router.get(
   authController.locationsCities,
 );
 
+// A partir de aquí las respuestas llevan datos de cuenta o tokens: no se almacenan en caché.
+router.use((_req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
 /**
  * @openapi
  * /api/auth/register:
@@ -106,14 +114,18 @@ router.get(
  *             properties:
  *               alias:
  *                 type: string
+ *                 minLength: 3
+ *                 maxLength: 30
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 191
  *               password:
  *                 type: string
  *                 minLength: 8
  *               nombre:
  *                 type: string
+ *                 maxLength: 191
  *               ciudad:
  *                 type: string
  *               pais:
@@ -122,9 +134,9 @@ router.get(
  *                 type: object
  *     responses:
  *       201:
- *         description: Usuario creado
+ *         description: Solicitud aceptada. La respuesta es la misma tanto si el email ya tenía cuenta como si no
  *       409:
- *         description: Email o alias ya en uso
+ *         description: Alias ya en uso
  *       400:
  *         description: Datos inválidos
  *       429:
@@ -159,15 +171,16 @@ router.post(
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 191
  *               password:
  *                 type: string
  *     responses:
  *       200:
  *         description: Login correcto. Devuelve `token` y `user`; si el usuario tiene 2FA, devuelve `twoFactorRequired` y `twoFactorToken` (usar en `/api/auth/2fa/login`)
  *       401:
- *         description: Credenciales incorrectas
+ *         description: Credenciales incorrectas o email sin verificar (`INVALID_CREDENTIALS`)
  *       403:
- *         description: Email sin verificar (`EMAIL_NOT_VERIFIED`)
+ *         description: Cuenta no activa (`ACCOUNT_INACTIVE`)
  *       400:
  *         description: Datos inválidos
  *       429:
@@ -224,6 +237,7 @@ router.get('/me', authenticate, authController.me);
  */
 router.post(
   '/verify-email',
+  verifyEmailLimiter,
   validate({ body: verifyEmailSchema }),
   authController.verifyEmail,
 );
@@ -247,6 +261,7 @@ router.post(
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 191
  *     responses:
  *       200:
  *         description: Respuesta genérica (no revela si el email existe)
@@ -272,15 +287,37 @@ router.post(
  *     summary: Inicia la configuración del 2FA (devuelve secreto y QR)
  *     security:
  *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - password
+ *             properties:
+ *               password:
+ *                 type: string
+ *                 description: Contraseña actual de la cuenta
  *     responses:
  *       200:
  *         description: Devuelve `secret`, `otpauthUrl` y `qrCode` (data URL). El 2FA aún no está activo
+ *       400:
+ *         description: Contraseña incorrecta (`INVALID_PASSWORD`) o datos inválidos
  *       401:
  *         description: Token ausente, inválido o expirado
  *       409:
  *         description: El 2FA ya está activado
+ *       429:
+ *         description: Demasiados intentos (`TOO_MANY_REQUESTS`). Mira la cabecera `Retry-After`
  */
-router.post('/2fa/setup', authenticate, authController.twoFactorSetup);
+router.post(
+  '/2fa/setup',
+  authenticate,
+  twoFactorManageLimiter,
+  validate({ body: twoFactorSetupSchema }),
+  authController.twoFactorSetup,
+);
 
 /**
  * @openapi
@@ -305,7 +342,7 @@ router.post('/2fa/setup', authenticate, authController.twoFactorSetup);
  *                 example: "123456"
  *     responses:
  *       200:
- *         description: 2FA activado. Devuelve `user` y `recoveryCodes` (10 códigos de un solo uso, se muestran solo esta vez)
+ *         description: 2FA activado y demás sesiones revocadas. Devuelve `token` (nuevo, sustituye al anterior), `user` y `recoveryCodes` (10 códigos de un solo uso, se muestran solo esta vez)
  *       400:
  *         description: Código incorrecto, datos inválidos o setup sin iniciar
  *       401:
@@ -469,6 +506,7 @@ router.post(
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 191
  *     responses:
  *       200:
  *         description: Respuesta genérica (no revela si el email existe)

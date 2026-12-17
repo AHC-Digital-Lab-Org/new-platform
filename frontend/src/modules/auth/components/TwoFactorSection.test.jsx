@@ -13,6 +13,7 @@ import TwoFactorSection from './TwoFactorSection.jsx';
 const auth = vi.hoisted(() => ({
   user: { twoFactorOn: false },
   updateUser: vi.fn(),
+  applySession: vi.fn(),
 }));
 
 vi.mock('../AuthContext.jsx', () => ({
@@ -32,6 +33,9 @@ beforeEach(() => {
   auth.updateUser.mockImplementation((user) => {
     auth.user = user;
   });
+  auth.applySession.mockImplementation((_token, user) => {
+    auth.user = user;
+  });
 });
 
 afterEach(() => {
@@ -46,6 +50,7 @@ describe('TwoFactorSection', () => {
       qrCode: 'data:image/png;base64,qr',
     });
     twoFactorEnable.mockResolvedValue({
+      token: 'token-nuevo',
       user: { twoFactorOn: true },
       recoveryCodes: ['abcd-efgh-jkmn'],
     });
@@ -56,6 +61,11 @@ describe('TwoFactorSection', () => {
         name: 'Activar verificación en dos pasos',
       }),
     );
+    expect(twoFactorSetup).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText(/^Contraseña/), {
+      target: { value: 'correcta123' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
     expect(
       await screen.findByRole('heading', {
         name: 'Activar la verificación en dos pasos',
@@ -70,6 +80,9 @@ describe('TwoFactorSection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Activar' }));
 
     expect(await screen.findByText('abcd-efgh-jkmn')).toBeTruthy();
+    expect(twoFactorSetup.mock.calls[0][0]).toEqual({
+      password: 'correcta123',
+    });
     expect(twoFactorEnable).toHaveBeenCalledWith('123456');
     expect(screen.getByRole('button', { name: 'Terminar' }).disabled).toBe(
       true,
@@ -81,7 +94,56 @@ describe('TwoFactorSection', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Terminar' }));
 
-    expect(await screen.findByText('Verificación en dos pasos activada.')).toBeTruthy();
+    expect(
+      await screen.findByText(/Verificación en dos pasos activada\./),
+    ).toBeTruthy();
+    expect(auth.applySession).toHaveBeenCalledWith('token-nuevo', {
+      twoFactorOn: true,
+    });
+  });
+
+  const enviarContrasena = () => {
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Activar verificación en dos pasos' }),
+    );
+    fireEvent.change(screen.getByLabelText(/^Contraseña/), {
+      target: { value: 'equivocada1' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+  };
+
+  it('no muestra el QR si la contraseña es incorrecta', async () => {
+    twoFactorSetup.mockRejectedValue(
+      new ApiError('Contraseña incorrecta', {
+        status: 400,
+        code: 'INVALID_PASSWORD',
+      }),
+    );
+
+    render(<TwoFactorSection />);
+    enviarContrasena();
+
+    expect(await screen.findByText('La contraseña es incorrecta.')).toBeTruthy();
+    expect(screen.queryByRole('img')).toBeNull();
+  });
+
+  it('refresca el usuario si el 2FA ya estaba activado', async () => {
+    twoFactorSetup.mockRejectedValue(
+      new ApiError('El 2FA ya está activado', {
+        status: 409,
+        code: 'TWO_FACTOR_ALREADY_ENABLED',
+      }),
+    );
+    me.mockResolvedValue({ user: { twoFactorOn: true } });
+
+    render(<TwoFactorSection />);
+    enviarContrasena();
+
+    expect(
+      await screen.findByRole('button', {
+        name: 'Desactivar verificación en dos pasos',
+      }),
+    ).toBeTruthy();
     expect(auth.updateUser).toHaveBeenCalledWith({ twoFactorOn: true });
   });
 
