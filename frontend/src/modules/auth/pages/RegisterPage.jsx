@@ -214,7 +214,7 @@ export default function RegisterPage() {
         <h1 ref={doneHeading} tabIndex={-1} className="text-2xl font-bold outline-none">
           {t('Revisa tu correo')}
         </h1>
-        <p role="status" className="mt-3 text-slate-600">
+        <p role="status" className="mt-3 break-words text-slate-600">
           {t('Si los datos permiten crear la cuenta, hemos enviado un enlace de verificación a {email}. Tienes que verificar tu email antes de poder iniciar sesión. Si ese email ya tenía una cuenta, recibirás un aviso con las opciones para acceder.', { email: doneEmail })}
         </p>
         <p className="mt-4 text-sm text-slate-600">

@@ -137,12 +137,12 @@ export default function ResultadosPage() {
           <section className="mt-6 grid overflow-hidden rounded-[2rem] bg-(--c-superficie) shadow-(--c-sombra) lg:grid-cols-[1fr_1.1fr]">
             <div className="p-7 sm:p-9">
               <p className="text-(--c-tinta-suave)">Cada año emites</p>
-              <p className="mt-1 flex items-baseline gap-3">
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
                 <span className="cifra text-7xl leading-none font-semibold text-(--c-bosque) sm:text-8xl">{formatearToneladas(resultado.totalKg)}</span>
                 <span className="text-lg text-(--c-tinta-suave)">toneladas de CO₂e</span>
               </p>
               <p className="mt-4 text-sm text-(--c-tinta-suave)">
-                Como muchos datos son aproximados, tu huella real estará más o menos entre {formatearToneladas(Math.max(0, resultado.totalKg - resultado.incertidumbreKg))}
+                Como muchos datos son aproximados, tu huella real estará más o menos entre {formatearToneladas(Math.max(0, resultado.totalKg - resultado.incertidumbreKg))}{' '}
                 y {formatearToneladas(resultado.totalKg + resultado.incertidumbreKg)} toneladas.
               </p>
               {resultado.compensacionFotovoltaicaKg > 0 && (
@@ -155,7 +155,7 @@ export default function ResultadosPage() {
               <Planetas valor={resultado.planetas.valor} />
               <p className="max-w-prose text-[17px]">
                 Si toda la humanidad tuviera tu huella, harían falta <strong className="cifra">{decimal(resultado.planetas.valor)} planetas</strong> para
-                cumplir el objetivo climático de 1,5 °C.
+                cumplir el objetivo climático de 1,5&nbsp;°C.
               </p>
             </div>
           </section>
@@ -193,6 +193,17 @@ export default function ResultadosPage() {
             </p>
             <div className="mt-6">
               <Gestos key={clave} gestos={resultado.gestos} combinados={resultado.gestosCombinados} totalKg={resultado.totalKg} presupuestoKg={resultado.planetas.presupuestoKg} />
+            </div>
+          </section>
+
+          <section className="no-imprimir mt-10 rounded-3xl bg-(--c-brote)/60 p-6 sm:p-8" aria-labelledby="titulo-ecogestos">
+            <h2 id="titulo-ecogestos" className="titular text-2xl font-semibold">Pasa a la acción con EcoGestos</h2>
+            <p className="mt-2 max-w-prose text-(--c-tinta-suave)">
+              Elige acciones del catálogo, guárdalas en tu plan y marca tus avances. Para guardar el plan necesitas una cuenta.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link to="/ecogestos" className={botonPrincipal}>Explorar EcoGestos</Link>
+              <Link to="/ecogestos/plan" className={botonSecundario}>Ver mi plan</Link>
             </div>
           </section>
 

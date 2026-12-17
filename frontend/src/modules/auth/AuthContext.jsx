@@ -32,11 +32,18 @@ export function AuthProvider({ children }) {
     statusRef.current = state.status;
   }, [state.status]);
 
-  const endSession = useCallback(() => {
+  // endReason permite que las páginas protegidas expliquen por qué se cerró la
+  // sesión: 'logout' (voluntario), 'loggedOutAll' o 'expired'.
+  const endSession = useCallback((reason) => {
     clearToken();
     setAuthToken(null);
     statusRef.current = 'anonymous';
-    setState({ status: 'anonymous', user: null, error: null });
+    setState({
+      status: 'anonymous',
+      user: null,
+      error: null,
+      endReason: typeof reason === 'string' ? reason : 'logout',
+    });
   }, []);
 
   const applySession = useCallback((token, user) => {
@@ -55,7 +62,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     setSessionInvalidHandler(() => {
       const wasAuthenticated = statusRef.current === 'authenticated';
-      endSession();
+      endSession('expired');
       if (wasAuthenticated) {
         navigate('/login', {
           replace: true,
@@ -89,7 +96,7 @@ export function AuthProvider({ children }) {
       .catch((error) => {
         if (cancelled) return;
         if (SESSION_ERROR_CODES.has(error.code)) {
-          endSession();
+          endSession('expired');
         } else {
           statusRef.current = 'error';
           setState({ status: 'error', user: null, error });
@@ -126,6 +133,7 @@ export function AuthProvider({ children }) {
       status: state.status,
       user: state.user,
       error: state.error,
+      endReason: state.endReason,
       isAuthenticated: state.status === 'authenticated',
       login,
       logout: endSession,

@@ -96,12 +96,14 @@ export default function ResetPasswordPage() {
         <p className="mt-3 text-slate-600">
           {t('Al enlace le falta el código de recuperación. Abre el enlace completo del correo o solicita uno nuevo.')}
         </p>
-        <Link
-          to="/forgot-password"
-          className="mt-4 inline-block text-emerald-700 underline"
-        >
-          {t('Solicitar un enlace nuevo')}
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link to="/forgot-password" className="text-emerald-700 underline">
+            {t('Solicitar un enlace nuevo')}
+          </Link>
+          <Link to="/login" className="text-emerald-700 underline">
+            {t('Volver a iniciar sesión')}
+          </Link>
+        </div>
       </section>
     );
   }
@@ -162,6 +164,11 @@ export default function ResetPasswordPage() {
               : t('Cambiar contraseña')}
         </button>
       </form>
+      <p className="mt-4 text-center text-sm text-slate-600">
+        <Link to="/login" className="text-emerald-700 underline">
+          {t('Volver a iniciar sesión')}
+        </Link>
+      </p>
     </section>
   );
 }

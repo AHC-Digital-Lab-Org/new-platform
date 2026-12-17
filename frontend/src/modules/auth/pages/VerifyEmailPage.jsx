@@ -91,7 +91,7 @@ export default function VerifyEmailPage() {
             {t('Reintentar')}
           </button>
         )}
-        {invalidLink && (
+        {(status === 'missing' || status === 'error') && (
           <>
             <Link to="/resend-verification" className="text-emerald-700 underline">
               {t('Solicitar un enlace nuevo')}
